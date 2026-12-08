@@ -50,6 +50,18 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 - **Note /100** : base 40, bonus et malus réglables dans la section `notation` de `config.yaml`.
   Sur la page, survoler la note affiche son détail.
 
+## Automatisation (GitHub Actions + Pages)
+
+- `.github/workflows/quotidien.yml` tourne chaque jour à **7 h, heure de Paris**. Deux crons UTC sont
+  programmés (5 h et 6 h) et seul celui qui tombe à 7 h locale s'exécute : le changement d'heure est géré.
+  Il collecte les offres, committe `data/seen.json`, puis publie la page sur
+  https://bpb1317.github.io/veille-emploi/
+- Il se relance aussi quand on modifie `config.yaml` ou le code (chaque lancement consomme ~16 appels Adzuna).
+- Lancer à la main : onglet **Actions** du dépôt → « Veille quotidienne » → **Run workflow**,
+  ou `gh workflow run quotidien.yml`.
+- `.github/workflows/tests.yml` lance les tests à chaque envoi de code (sans appel d'API).
+- Les clés sont lues dans les **Secrets** du dépôt (Settings → Secrets and variables → Actions).
+
 ## Renouveler une clé
 
 1. Régénérer la clé sur francetravail.io ou developer.adzuna.com.

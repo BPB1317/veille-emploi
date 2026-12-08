@@ -74,6 +74,7 @@ def fusionner(base, autre) -> None:
         base.teletravail = autre.teletravail
     if autre.date and (not base.date or autre.date < base.date):
         base.date = autre.date                    # date de première publication
+    base.sans_limite_date = base.sans_limite_date or autre.sans_limite_date
     if base.duree_mois is None:
         base.duree_mois = autre.duree_mois
 

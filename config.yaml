@@ -11,6 +11,9 @@ fraicheur:
   premier_lancement: 7   # quand data/seen.json n'existe pas encore
   quotidien: 7           # ensuite (Adzuna : ~16 appels/jour, ~480/mois sur 1000)
   affichage: 7           # la page montre les offres des 7 derniers jours
+  # Pages carrières : afficher toutes les offres encore ouvertes, même anciennes
+  # (beaucoup restent en ligne des mois ; la mémoire marque quand même les vraies nouveautés)
+  carrieres_sans_limite: true
 
 # Mémoire des offres déjà vues (data/seen.json) : id, intitulé, entreprise, dates.
 memoire:

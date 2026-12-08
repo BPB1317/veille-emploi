@@ -31,6 +31,7 @@ class Offre:
     note: int = 0
     nouveau: bool = False
     remarques: list = field(default_factory=list)
+    sans_limite_date: bool = False                   # échappe au filtre de fraîcheur (pages carrières)
     ids: list = field(default_factory=list)          # tous les id fusionnés (doublons)
     detail_note: list = field(default_factory=list)  # ex. ["+20 intitulé exact", "-15 senior"]
 

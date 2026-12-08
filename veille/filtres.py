@@ -79,7 +79,7 @@ def appliquer(offres, config, aujourd_hui: date | None = None) -> list:
     for o in offres:
         if est_exclue(o, config):
             continue
-        if o.date and o.date < limite:
+        if o.date and o.date < limite and not o.sans_limite_date:
             continue
         o.cibles = cibles_de(o, config)
         if not o.cibles:

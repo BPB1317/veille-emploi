@@ -42,6 +42,13 @@ def test_offre_en_france_gardee_meme_sur_site():
     assert o.pays == "FR" and not o.remarques
 
 
+def test_offre_carriere_ancienne_gardee():
+    from veille import filtres
+    o = carrieres._vers_offre(_brut(titre="Trader paris sportifs", lieu="Paris", pays="FR", date="2025-08-06"),
+                              GENIUS, CONFIG)
+    assert [x.id for x in filtres.appliquer([o], CONFIG)] == [o.id]
+
+
 class _FausseSession:
     def __init__(self, contenu):
         self.contenu = contenu

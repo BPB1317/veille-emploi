@@ -64,6 +64,7 @@ def _vers_offre(brut: dict, entreprise: dict, config) -> Offre | None:
         description=brut.get("description", ""),
         description_courte=resume(brut.get("description", "")),
         pays="FR" if est_en_france(brut, config) else "ETRANGER",
+        sans_limite_date=bool(config["fraicheur"].get("carrieres_sans_limite")),
     )
     if offre.pays != "FR":
         if offre.teletravail != "total":

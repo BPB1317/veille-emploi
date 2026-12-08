@@ -1,0 +1,101 @@
+# Veille quotidienne : collecte des offres, mise à jour de la mémoire, publication sur GitHub Pages.
+#
+# Heure : le cron de GitHub est en UTC. 7 h à Paris = 6 h UTC en hiver, 5 h UTC en été.
+# Les deux horaires sont programmés ; l'étape « Heure de Paris » ne garde que celui qui
+# correspond à 7 h locale (les retards de GitHub, fréquents, n'y changent rien).
+name: Veille quotidienne
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # 7 h à Paris en été (UTC+2)
+    - cron: "0 6 * * *"   # 7 h à Paris en hiver (UTC+1)
+  workflow_dispatch:       # bouton « Run workflow » pour lancer à la main
+  push:
+    branches: [main]
+    paths:                 # republier quand le code ou la config change (pas pour le README)
+      - "config.yaml"
+      - "main.py"
+      - "veille/**"
+      - "templates/**"
+      - "static/**"
+      - ".github/workflows/quotidien.yml"
+
+permissions:
+  contents: write          # pour committer data/seen.json
+  pages: write
+  id-token: write
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Heure de Paris
+        id: heure
+        env:
+          CRON: ${{ github.event.schedule }}
+        run: |
+          decalage=$(TZ=Europe/Paris date +%z)        # +0100 (hiver) ou +0200 (été)
+          if [ -z "$CRON" ] \
+             || { [ "$CRON" = "0 5 * * *" ] && [ "$decalage" = "+0200" ]; } \
+             || { [ "$CRON" = "0 6 * * *" ] && [ "$decalage" = "+0100" ]; }; then
+            echo "lancer=oui" >> "$GITHUB_OUTPUT"
+          else
+            echo "Horaire ignoré (Paris $decalage) : l'autre cron correspond à 7 h."
+            echo "lancer=non" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.heure.outputs.lancer == 'oui'
+
+      - uses: actions/setup-python@v7
+        if: steps.heure.outputs.lancer == 'oui'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        if: steps.heure.outputs.lancer == 'oui'
+        run: pip install -r requirements.txt
+
+      - name: Collecter les offres et générer la page
+        if: steps.heure.outputs.lancer == 'oui'
+        env:                                   # clés lues depuis les Secrets du dépôt
+          FT_CLIENT_ID: ${{ secrets.FT_CLIENT_ID }}
+          FT_CLIENT_SECRET: ${{ secrets.FT_CLIENT_SECRET }}
+          FT_SCOPE: ${{ secrets.FT_SCOPE }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+        run: |
+          python main.py
+          cp static/mentions-legales.html site/
+
+      - name: Enregistrer la mémoire (data/seen.json)
+        if: steps.heure.outputs.lancer == 'oui'
+        run: |
+          git config user.name "veille-emploi[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/seen.json
+          if git diff --cached --quiet; then
+            echo "Mémoire inchangée."
+          else
+            git commit -m "Mémoire du $(TZ=Europe/Paris date +%F)"
+            git pull --rebase --quiet
+            git push
+          fi
+
+      - uses: actions/configure-pages@v6
+        if: steps.heure.outputs.lancer == 'oui'
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.heure.outputs.lancer == 'oui'
+        with:
+          path: site
+      - id: deploiement
+        if: steps.heure.outputs.lancer == 'oui'
+        uses: actions/deploy-pages@v5
