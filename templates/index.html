@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Veille emploi</title>
+<style>
+  :root { --fond:#f6f6f4; --carte:#fff; --texte:#1d1d1f; --doux:#6b6b70; --trait:#e3e3e0;
+          --accent:#1f5fbf; --vert:#1e7a46; --rouge:#a33; --jaune:#fff4cc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fond:#151516; --carte:#1f1f21; --texte:#ececec; --doux:#9a9aa0; --trait:#333;
+            --accent:#6ea2ff; --vert:#5fc58b; --rouge:#ff7b7b; --jaune:#3a3420; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+         background:var(--fond); color:var(--texte); }
+  header { padding:16px 16px 4px; max-width:860px; margin:auto; }
+  h1 { font-size:20px; margin:0 0 2px; }
+  .meta { color:var(--doux); font-size:13px; }
+  .filtres { position:sticky; top:0; z-index:2; background:var(--fond); border-bottom:1px solid var(--trait);
+             padding:8px 16px; display:flex; flex-wrap:wrap; gap:6px; max-width:860px; margin:auto; }
+  select { font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--trait); border-radius:8px;
+           background:var(--carte); color:var(--texte); flex:1 1 130px; }
+  main { max-width:860px; margin:auto; padding:8px 16px 40px; }
+  h2 { font-size:16px; margin:22px 0 8px; }
+  h2 small { color:var(--doux); font-weight:normal; }
+  .offre { background:var(--carte); border:1px solid var(--trait); border-radius:12px; padding:12px 14px; margin:8px 0; }
+  .offre.traitee { opacity:.5; }
+  .ligne1 { display:flex; gap:10px; align-items:flex-start; }
+  .note { min-width:38px; text-align:center; font-weight:700; border-radius:8px; padding:2px 4px;
+          background:var(--trait); font-size:14px; }
+  .titre { font-weight:600; font-size:16px; color:var(--accent); text-decoration:none; }
+  .titre:hover { text-decoration:underline; }
+  .infos { color:var(--doux); font-size:13.5px; margin-top:2px; }
+  .badges { margin-top:6px; display:flex; flex-wrap:wrap; gap:4px; }
+  .badge { font-size:12px; padding:1px 7px; border-radius:20px; border:1px solid var(--trait); }
+  .badge.nouveau { background:var(--jaune); font-weight:600; }
+  .desc { font-size:13.5px; margin:6px 0 0; }
+  .actions { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:13px; }
+  button { font:inherit; font-size:13px; padding:4px 10px; border-radius:8px; border:1px solid var(--trait);
+           background:var(--carte); color:var(--texte); cursor:pointer; }
+  button.actif.postule { border-color:var(--vert); color:var(--vert); font-weight:600; }
+  button.actif.ignore { border-color:var(--rouge); color:var(--rouge); font-weight:600; }
+  .liens a { color:var(--accent); margin-right:8px; }
+  .vide { color:var(--doux); font-style:italic; }
+  footer { max-width:860px; margin:auto; padding:0 16px 40px; font-size:13px; color:var(--doux); }
+  .erreur { color:var(--rouge); }
+  details summary { cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Veille emploi</h1>
+  <div class="meta" id="meta"></div>
+</header>
+
+<div class="filtres">
+  <select id="f-cible" aria-label="Cible"><option value="">Toutes les cibles</option></select>
+  <select id="f-zone" aria-label="Lieu"><option value="">Tous les lieux</option></select>
+  <select id="f-tt" aria-label="Télétravail">
+    <option value="">Télétravail : tous</option>
+    <option value="total">Télétravail total</option>
+    <option value="hybride">Hybride</option>
+    <option value="tt">Total ou hybride</option>
+    <option value="aucun">Non mentionné</option>
+  </select>
+  <select id="f-source" aria-label="Source"><option value="">Toutes les sources</option></select>
+  <select id="f-statut" aria-label="Statut">
+    <option value="a_traiter">À traiter</option>
+    <option value="postule">Postulé</option>
+    <option value="ignore">Pas intéressé</option>
+    <option value="">Tout afficher</option>
+  </select>
+</div>
+
+<main>
+  <h2>Nouvelles offres <small id="n-nouveau"></small></h2>
+  <div id="nouveau"></div>
+  <h2>7 derniers jours <small id="n-semaine"></small></h2>
+  <div id="semaine"></div>
+</main>
+
+<footer id="pied"></footer>
+
+<script type="application/json" id="donnees">__DONNEES__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("donnees").textContent);
+const CLE = "veille-emploi:statuts";
+let statuts = {};
+try { statuts = JSON.parse(localStorage.getItem(CLE) || "{}"); } catch (e) { statuts = {}; }
+
+const $ = (id) => document.getElementById(id);
+function el(tag, attrs = {}, texte) {           // création sûre : jamais d'innerHTML avec des données
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  if (texte !== undefined && texte !== null) n.textContent = texte;
+  return n;
+}
+const lienSur = (u) => /^https?:\/\//i.test(u || "") ? u : "#";
+const euros = (x) => Math.round(x / 1000) + " k€";
+function salaire(o) {
+  if (!o.salaire_min && !o.salaire_max) return "";
+  if (o.salaire_min && o.salaire_max && o.salaire_min !== o.salaire_max) return euros(o.salaire_min) + "–" + euros(o.salaire_max);
+  return euros(o.salaire_max || o.salaire_min);
+}
+function dateFr(iso) { if (!iso) return ""; const [a, m, j] = iso.split("-"); return `${j}/${m}`; }
+
+function remplirSelect(id, valeurs, libelle = (v) => v) {
+  const s = $(id);
+  [...new Set(valeurs)].filter(Boolean).sort().forEach((v) => s.appendChild(el("option", { value: v }, libelle(v))));
+}
+remplirSelect("f-cible", D.offres.flatMap((o) => o.cibles), (c) => `${c} · ${D.cibles[c] || ""}`);
+remplirSelect("f-zone", D.offres.map((o) => o.zone));
+remplirSelect("f-source", D.offres.flatMap((o) => o.sources.map((s) => s.source)));
+
+function sauver() { try { localStorage.setItem(CLE, JSON.stringify(statuts)); } catch (e) {} }
+
+function carte(o) {
+  const st = statuts[o.id] || "";
+  const c = el("article", { class: "offre" + (st ? " traitee" : "") });
+  const l1 = el("div", { class: "ligne1" });
+  l1.appendChild(el("div", { class: "note", title: "Note de pertinence" }, o.note ? String(o.note) : "–"));
+  const bloc = el("div");
+  bloc.appendChild(el("a", { class: "titre", href: lienSur(o.url), target: "_blank", rel: "noopener noreferrer" }, o.titre));
+  const infos = [o.entreprise, o.lieu, o.contrat, salaire(o), dateFr(o.date)].filter(Boolean).join(" · ");
+  bloc.appendChild(el("div", { class: "infos" }, infos));
+  l1.appendChild(bloc);
+  c.appendChild(l1);
+
+  const b = el("div", { class: "badges" });
+  if (o.nouveau) b.appendChild(el("span", { class: "badge nouveau" }, "nouveau"));
+  o.cibles.forEach((x) => b.appendChild(el("span", { class: "badge" }, `${x} · ${D.cibles[x] || ""}`)));
+  if (o.teletravail === "total") b.appendChild(el("span", { class: "badge" }, "télétravail total"));
+  if (o.teletravail === "hybride") b.appendChild(el("span", { class: "badge" }, "hybride"));
+  (o.remarques || []).forEach((r) => b.appendChild(el("span", { class: "badge" }, r)));
+  c.appendChild(b);
+
+  if (o.description_courte) c.appendChild(el("p", { class: "desc" }, o.description_courte));
+
+  const a = el("div", { class: "actions" });
+  const liens = el("span", { class: "liens" });
+  o.sources.forEach((s) => liens.appendChild(el("a", { href: lienSur(s.url), target: "_blank", rel: "noopener noreferrer" }, s.source)));
+  a.appendChild(liens);
+  [["postule", "Postulé"], ["ignore", "Pas intéressé"]].forEach(([val, lib]) => {
+    const btn = el("button", { class: val + (st === val ? " actif" : ""), type: "button" }, lib);
+    btn.addEventListener("click", () => {
+      if (statuts[o.id] === val) delete statuts[o.id]; else statuts[o.id] = val;
+      sauver(); afficher();
+    });
+    a.appendChild(btn);
+  });
+  c.appendChild(a);
+  return c;
+}
+
+function garder(o) {
+  const fc = $("f-cible").value, fz = $("f-zone").value, ft = $("f-tt").value,
+        fs = $("f-source").value, fst = $("f-statut").value;
+  if (fc && !o.cibles.includes(fc)) return false;
+  if (fz && o.zone !== fz) return false;
+  if (ft === "total" && o.teletravail !== "total") return false;
+  if (ft === "hybride" && o.teletravail !== "hybride") return false;
+  if (ft === "tt" && !o.teletravail) return false;
+  if (ft === "aucun" && o.teletravail) return false;
+  if (fs && !o.sources.some((s) => s.source === fs)) return false;
+  const st = statuts[o.id] || "";
+  if (fst === "a_traiter" && st) return false;
+  if ((fst === "postule" || fst === "ignore") && st !== fst) return false;
+  return true;
+}
+
+function remplir(id, liste) {
+  const zone = $(id); zone.replaceChildren();
+  if (!liste.length) zone.appendChild(el("p", { class: "vide" }, "Aucune offre."));
+  liste.forEach((o) => zone.appendChild(carte(o)));
+}
+
+function afficher() {
+  const tri = (a, b) => (b.note - a.note) || (b.date || "").localeCompare(a.date || "");
+  const visibles = D.offres.filter(garder);
+  const nouv = visibles.filter((o) => o.nouveau).sort(tri);
+  const sem = visibles.filter((o) => !o.nouveau).sort(tri);
+  remplir("nouveau", nouv); remplir("semaine", sem);
+  $("n-nouveau").textContent = `(${nouv.length})`;
+  $("n-semaine").textContent = `(${sem.length})`;
+}
+
+$("meta").textContent = `Mise à jour le ${D.genere_le} · ${D.offres.length} offres`;
+["f-cible", "f-zone", "f-tt", "f-source", "f-statut"].forEach((id) => $(id).addEventListener("change", afficher));
+
+// Pied de page : erreurs des sources et journal des recherches
+const pied = $("pied");
+if (D.erreurs.length) {
+  pied.appendChild(el("h2", {}, "Erreurs pendant la collecte"));
+  const ul = el("ul");
+  D.erreurs.forEach((e) => ul.appendChild(el("li", { class: "erreur" }, `${e.source} : ${e.message}`)));
+  pied.appendChild(ul);
+} else {
+  pied.appendChild(el("p", {}, "Toutes les sources ont répondu sans erreur."));
+}
+if (D.journal.length) {
+  const det = el("details");
+  det.appendChild(el("summary", {}, "Détail des recherches"));
+  const ul = el("ul");
+  D.journal.forEach((l) => ul.appendChild(el("li", {}, l)));
+  det.appendChild(ul);
+  pied.appendChild(det);
+}
+afficher();
+</script>
+</body>
+</html>

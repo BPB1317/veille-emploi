@@ -1,0 +1,171 @@
+# =====================================================================
+#  Configuration de la veille emploi. Tout se règle ici, rien dans le code.
+#  Les mots sont comparés sans accents ni majuscules, mot entier.
+# =====================================================================
+
+# Fraîcheur des offres (en jours)
+fraicheur:
+  premier_lancement: 7   # quand data/seen.json n'existe pas encore
+  quotidien: 2           # ensuite (marge d'un jour ; la mémoire marque les vraies nouveautés)
+  affichage: 7           # la page montre les offres des 7 derniers jours
+
+# Lieux de référence (coordonnées pour calculer les distances)
+lieux:
+  lyon:
+    nom: Lyon
+    insee: "69123"       # code commune INSEE (France Travail)
+    adzuna_where: Lyon
+    lat: 45.7640
+    lon: 4.8357
+    rayon_km: 40
+  macon:
+    nom: Mâcon
+    insee: "71270"
+    adzuna_where: Mâcon
+    lat: 46.3069
+    lon: 4.8287
+    rayon_km: 80
+
+# Exclusions partout (dans l'intitulé ou le type de contrat)
+exclusions:
+  - stage
+  - stagiaire
+  - alternance
+  - alternant
+  - alternante
+  - apprenti
+  - apprentie
+  - apprentissage
+  - internship
+  - intern
+  - contrat de professionnalisation
+
+# ---------------------------------------------------------------------
+#  Cibles. Une offre appartient à une cible si son INTITULÉ contient un
+#  des "intitules", (pour A) si le texte contient un mot de "contexte" ou
+#  vient d'une entreprise de "entreprises", et si elle est dans une "zone".
+#  Zones possibles : france (toute la France), lyon, macon (rayons ci-dessus),
+#  remote_france (télétravail total en France), remote_monde (étape 4).
+# ---------------------------------------------------------------------
+cibles:
+  A:
+    nom: Paris sportifs
+    intitules:
+      - trader
+      - trading analyst
+      - analyste trading
+      - odds compiler
+      - compilateur de cotes
+      - pricing analyst
+      - analyste pricing
+      - match analyst
+      - analyste match
+    contexte:
+      - paris sportifs
+      - pari sportif
+      - sports betting
+      - betting
+      - sportsbook
+      - bookmaker
+      - bookmakers
+      - football
+      - cotes sportives
+    entreprises:
+      - Unibet
+      - Betclic
+      - Winamax
+      - FDJ
+      - Française des Jeux
+      - PMU
+      - Honoré Gaming
+      - Genius Sports
+      - Superbet
+      - Football Radar
+      - Starlizard
+      - Smartodds
+    zones: [france, remote_monde]
+  B:
+    nom: Pricing & data
+    intitules:
+      - analyste pricing
+      - pricing analyst
+      - charge de pricing
+      - chargee de pricing
+      - revenue analyst
+      - analyste revenue management
+      - data analyst pricing
+      - pricing        # filet large : tout intitulé contenant "pricing" (la note départage)
+    zones: [lyon, macon, remote_france]
+  C:
+    nom: Revenue management
+    intitules:
+      - revenue manager
+      - yield manager
+      - revenue analyst
+      - revenue management
+      - yield
+    zones: [lyon, macon, remote_france]
+
+# Entreprises qui m'intéressent (bonus de note à l'étape 3)
+entreprises_cibles:
+  - Sysco
+  - Interflora
+  - Descours & Cabaud
+  - ENGIE
+  - Opéra Energie
+  - L'olivier Assurance
+  - Unibet
+  - Betclic
+  - Winamax
+  - FDJ
+  - Française des Jeux
+  - PMU
+  - Honoré Gaming
+  - Genius Sports
+  - Superbet
+  - Football Radar
+  - Starlizard
+  - Smartodds
+
+# ---------------------------------------------------------------------
+#  Sources
+# ---------------------------------------------------------------------
+sources:
+  france_travail:
+    actif: true
+    max_offres_par_recherche: 450   # 150 offres par appel, donc 3 appels maximum
+    pause_secondes: 0.2             # politesse envers l'API
+    # mots_cles : séparés par des virgules = tous obligatoires (ex. "paris,sportifs")
+    recherches:
+      - {mots_cles: "trader",            zones: [france]}
+      - {mots_cles: "trading",           zones: [france]}
+      - {mots_cles: "sportsbook",        zones: [france]}
+      - {mots_cles: "paris,sportifs",    zones: [france]}
+      - {mots_cles: "betting",           zones: [france]}
+      - {mots_cles: "odds",              zones: [france]}
+      - {mots_cles: "pricing",           zones: [lyon, macon, france]}
+      - {mots_cles: "revenue",           zones: [lyon, macon, france]}
+      - {mots_cles: "yield",             zones: [lyon, macon, france]}
+
+  adzuna:
+    actif: true
+    pays: fr
+    max_appels: 25          # quota gratuit ~1000/mois → 25 par jour maximum
+    resultats_par_page: 50
+    # Champs possibles : title_only (mots dans l'INTITULÉ, tous obligatoires — le plus précis),
+    #   what (texte intégral), what_or (au moins un des mots), what_phrase (expression exacte).
+    # zones : france, lyon, macon. pages : maximum de pages de 50 offres (arrêt anticipé si moins).
+    # Les recherches identiques sont automatiquement fusionnées.
+    # Budget au pire : 2+1+1+1+1 (A) + 3×(1+1+2) (B/C) = 18 appels ≤ 25.
+    recherches:
+      - {title_only: "trader",                            zones: [france], pages: 2}
+      - {title_only: "trading",                           zones: [france], pages: 1}
+      - {title_only: "odds",                              zones: [france], pages: 1}
+      - {what_or: "sportsbook betting bookmaker bookmakers", zones: [france], pages: 1}
+      - {what_phrase: "paris sportifs",                   zones: [france], pages: 1}
+      - {title_only: "pricing",                           zones: [lyon, macon], pages: 1}
+      - {title_only: "pricing",                           zones: [france], pages: 2}
+      - {title_only: "revenue",                           zones: [lyon, macon], pages: 1}
+      - {title_only: "revenue",                           zones: [france], pages: 2}
+      - {title_only: "yield",                             zones: [lyon, macon], pages: 1}
+      - {title_only: "yield",                             zones: [france], pages: 2}

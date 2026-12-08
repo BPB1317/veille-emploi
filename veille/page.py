@@ -1,0 +1,28 @@
+"""Génère la page HTML statique à partir du modèle templates/index.html."""
+import json
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from .config import RACINE
+
+MODELE = RACINE / "templates" / "index.html"
+MARQUE = "__DONNEES__"
+
+
+def generer(offres, erreurs, config, sortie: Path, journal=None) -> Path:
+    donnees = {
+        "genere_le": datetime.now(ZoneInfo("Europe/Paris")).strftime("%d/%m/%Y à %H:%M"),
+        "cibles": {code: c["nom"] for code, c in config["cibles"].items()},
+        "offres": [o.vers_dict() for o in offres],
+        "erreurs": erreurs,
+        "journal": journal or [],
+    }
+    # Le JSON est placé dans un <script type="application/json"> : on neutralise "<"
+    # pour qu'aucun texte d'offre ne puisse fermer la balise.
+    json_sur = json.dumps(donnees, ensure_ascii=False).replace("<", "\\u003c")
+    html = MODELE.read_text(encoding="utf-8").replace(MARQUE, json_sur)
+    sortie = Path(sortie)
+    sortie.parent.mkdir(parents=True, exist_ok=True)
+    sortie.write_text(html, encoding="utf-8")
+    return sortie

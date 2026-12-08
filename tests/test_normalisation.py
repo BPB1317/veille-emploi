@@ -1,0 +1,78 @@
+from datetime import date
+
+from veille import filtres
+from veille.config import charger_config
+from veille.models import Offre
+from veille.normalisation import (detecter_teletravail, duree_en_mois, normaliser_contrat_adzuna,
+                                  normaliser_contrat_ft, parser_salaire_ft)
+from veille.texte import contient, normaliser
+
+CONFIG = charger_config()
+
+
+def test_normaliser_accents_et_inclusif():
+    assert normaliser("Chargé(e) de Pricing H/F") == "charge de pricing h f"
+    assert contient(normaliser("Analyste Pricing (H/F)"), "analyste pricing")
+    assert not contient(normaliser("International sales"), "intern")   # mot entier
+
+
+def test_salaire_ft():
+    assert parser_salaire_ft("Annuel de 38000.00 Euros à 45000.00 Euros sur 12 mois") == (38000, 45000)
+    assert parser_salaire_ft("Mensuel de 3000.00 Euros sur 13 mois") == (39000, 39000)
+    assert parser_salaire_ft("Selon profil") == (None, None)
+    assert parser_salaire_ft("") == (None, None)
+
+
+def test_contrat_et_duree():
+    assert normaliser_contrat_ft("MIS", "Mission intérimaire") == "Intérim"
+    assert normaliser_contrat_ft("CDI", "") == "CDI"
+    assert duree_en_mois("CDD - 6 Mois") == 6
+    assert duree_en_mois("15 Jour(s)") == 0.5
+    assert normaliser_contrat_adzuna("permanent", "full_time") == "CDI"
+
+
+def test_teletravail():
+    assert detecter_teletravail("Pricing analyst", "Poste en full remote") == "total"
+    assert detecter_teletravail("", "2 jours de télétravail par semaine") == "hybride"
+    assert detecter_teletravail("", "Pas de télétravail possible") == ""
+    assert detecter_teletravail("Analyste", "Bureaux à Lyon") == ""
+
+
+def _offre(**kw):
+    base = dict(id="t-1", titre="Pricing Analyst H/F", source="Test", date=date.today().isoformat(),
+                lat=45.75, lon=4.85)
+    base.update(kw)
+    return Offre(**base)
+
+
+def test_cible_b_a_lyon():
+    o = _offre()
+    assert "B" in filtres.cibles_de(o, CONFIG)
+    assert filtres.etiquette_zone(o, CONFIG) == "Lyon"
+
+
+def test_cible_b_hors_zone_sans_teletravail():
+    o = _offre(lat=43.30, lon=5.37)                      # Marseille
+    assert filtres.cibles_de(o, CONFIG) == []
+    o.teletravail = "total"
+    assert filtres.cibles_de(o, CONFIG) == ["B"]
+
+
+def test_cible_a_exige_le_contexte_paris_sportifs():
+    finance = _offre(titre="Trader actions", description="Banque d'investissement", lat=48.85, lon=2.35)
+    assert filtres.cibles_de(finance, CONFIG) == []
+    sport = _offre(titre="Trader football", description="Sportsbook leader", lat=48.85, lon=2.35)
+    assert filtres.cibles_de(sport, CONFIG) == ["A"]
+    winamax = _offre(titre="Trader", entreprise="Winamax", lat=48.85, lon=2.35)
+    assert filtres.cibles_de(winamax, CONFIG) == ["A"]
+
+
+def test_exclusions():
+    assert filtres.est_exclue(_offre(titre="Stage - Pricing analyst"), CONFIG)
+    assert filtres.est_exclue(_offre(titre="Revenue manager en alternance"), CONFIG)
+    assert not filtres.est_exclue(_offre(titre="International pricing analyst"), CONFIG)
+
+
+def test_fraicheur():
+    vieille = _offre(date="2020-01-01")
+    assert filtres.appliquer([vieille], CONFIG) == []
