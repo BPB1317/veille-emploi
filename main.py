@@ -60,7 +60,7 @@ def main() -> None:
 
     # 6. Page
     sortie = page.generer(uniques, ctx.erreurs, config, args.sortie, ctx.journal,
-                          sans_flux=carrieres.sans_flux(config))
+                          sans_flux=carrieres.sans_flux(config), cles=ctx.cles)
     par_cible = {c: sum(c in o.cibles for o in uniques) for c in config["cibles"]}
     print(f"\n{len(toutes)} offres collectées, {len(gardees)} retenues, {len(uniques)} après doublons "
           f"{par_cible}, {sum(o.nouveau for o in uniques)} nouvelle(s), {len(ctx.erreurs)} erreur(s)."

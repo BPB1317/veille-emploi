@@ -1,4 +1,6 @@
 """Source : API Adzuna (pays configurable, fr par défaut). Quota strict par exécution."""
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+
 import requests
 
 from ..models import Offre
@@ -12,6 +14,13 @@ CHAMPS_RECHERCHE = ("title_only", "what", "what_or", "what_phrase", "what_exclud
 
 class BudgetEpuise(Exception):
     pass
+
+
+def nettoyer_url(url: str) -> str:
+    """Retire les paramètres de suivi (utm_*) : Adzuna y met l'App ID (utm_source)."""
+    morceaux = urlsplit(url or "")
+    params = [(k, v) for k, v in parse_qsl(morceaux.query, keep_blank_values=True) if not k.startswith("utm_")]
+    return urlunsplit(morceaux._replace(query=urlencode(params)))
 
 
 def _vers_offre(o: dict) -> Offre:
@@ -28,7 +37,7 @@ def _vers_offre(o: dict) -> Offre:
         salaire_min=None if predit else o.get("salary_min"),
         salaire_max=None if predit else o.get("salary_max"),
         date=(o.get("created") or "")[:10],
-        source=NOM, url=o.get("redirect_url", ""),
+        source=NOM, url=nettoyer_url(o.get("redirect_url", "")),
         description=description, description_courte=resume(description),
         lat=o.get("latitude"), lon=o.get("longitude"),
     )

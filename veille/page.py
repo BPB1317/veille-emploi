@@ -10,7 +10,7 @@ MODELE = RACINE / "templates" / "index.html"
 MARQUE = "__DONNEES__"
 
 
-def generer(offres, erreurs, config, sortie: Path, journal=None, sans_flux=None) -> Path:
+def generer(offres, erreurs, config, sortie: Path, journal=None, sans_flux=None, cles=None) -> Path:
     donnees = {
         "sans_flux": sans_flux or [],
         "genere_le": datetime.now(ZoneInfo("Europe/Paris")).strftime("%d/%m/%Y à %H:%M"),
@@ -22,6 +22,11 @@ def generer(offres, erreurs, config, sortie: Path, journal=None, sans_flux=None)
     # Le JSON est placé dans un <script type="application/json"> : on neutralise "<"
     # pour qu'aucun texte d'offre ne puisse fermer la balise.
     json_sur = json.dumps(donnees, ensure_ascii=False).replace("<", "\\u003c")
+    # Garde-fou : aucune valeur de clé ne doit jamais apparaître dans la page publiée
+    for nom, valeur in (cles or {}).items():
+        if valeur and len(valeur) >= 4 and valeur in json_sur:
+            json_sur = json_sur.replace(valeur, "")
+            print(f"  [SÉCURITÉ] {nom} trouvée dans les données de la page : effacée")
     html = MODELE.read_text(encoding="utf-8").replace(MARQUE, json_sur)
     sortie = Path(sortie)
     sortie.parent.mkdir(parents=True, exist_ok=True)

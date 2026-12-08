@@ -31,6 +31,19 @@ def test_contrat_et_duree():
     assert normaliser_contrat_adzuna("permanent", "full_time") == "CDI"
 
 
+def test_url_adzuna_sans_app_id():
+    from veille.sources.adzuna import nettoyer_url
+    url = "https://www.adzuna.fr/details/599?utm_medium=api&utm_source=abc123&se=x"
+    assert nettoyer_url(url) == "https://www.adzuna.fr/details/599?se=x"
+
+
+def test_page_efface_toute_cle(tmp_path):
+    from veille import page
+    o = Offre(id="t", titre="Pricing", source="Test", url="https://x.fr/?id=SECRET42")
+    sortie = page.generer([o], [], CONFIG, tmp_path / "index.html", cles={"ADZUNA_APP_ID": "SECRET42"})
+    assert "SECRET42" not in sortie.read_text(encoding="utf-8")
+
+
 def test_teletravail():
     assert detecter_teletravail("Pricing analyst", "Poste en full remote") == "total"
     assert detecter_teletravail("", "2 jours de télétravail par semaine") == "hybride"
