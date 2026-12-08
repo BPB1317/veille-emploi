@@ -39,8 +39,10 @@ def dans_zone(offre, zone: str, config) -> bool:
             return distance_km(float(offre.lat), float(offre.lon), lieu["lat"], lieu["lon"]) <= lieu["rayon_km"]
         except (TypeError, ValueError):
             pass
-    # Pas de coordonnées : on fait confiance à la recherche géographique qui l'a trouvée
-    return zone in offre.zones_requete
+    # Pas de coordonnées : recherche géographique qui l'a trouvée, sinon nom de ville dans le lieu
+    if zone in offre.zones_requete:
+        return True
+    return offre.pays == "FR" and contient_une(normaliser(offre.lieu), lieu.get("villes", [lieu["nom"]]))
 
 
 def cibles_de(offre, config) -> list[str]:

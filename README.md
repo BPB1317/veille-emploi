@@ -28,6 +28,18 @@ Tout est dans `config.yaml` :
 - `sources.france_travail.recherches` / `sources.adzuna.recherches` : requêtes envoyées aux API.
   Adzuna est limité à `max_appels` (25) par exécution.
 
+## Pages carrières
+
+Section `sources.carrieres.entreprises` de `config.yaml`. Pour chaque entreprise : sa plateforme
+(`greenhouse`, `lever`, `teamtailor`, `jazzhr`, `recruiterbox`) et son identifiant, visible dans l'URL de
+ses offres (ex. `jobs.lever.co/winamax` → `winamax`). Sans flux public : `plateforme: aucune` + une
+`raison` ; l'entreprise est alors listée en bas de la page, à consulter à la main.
+Aucune page HTML n'est jamais récupérée, et Welcome to the Jungle est exclu.
+
+À l'étranger, seules les offres en télétravail total sont gardées ; celles réservées à un pays
+(« Remote - Malta », « US only »…) sont écartées ; si le pays n'est pas clair, l'offre est gardée
+avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carrieres.remote`).
+
 ## Doublons, mémoire et note
 
 - **Doublons** : une même offre vue sur plusieurs sources n'apparaît qu'une fois, avec un lien par source

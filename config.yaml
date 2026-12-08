@@ -49,6 +49,10 @@ lieux:
     lat: 45.7640
     lon: 4.8357
     rayon_km: 40
+    # Pour les offres sans coordonnées (pages carrières) : villes reconnues dans le lieu
+    villes: [Lyon, Villeurbanne, Vénissieux, Bron, Écully, Limonest, Saint-Priest, Vaulx-en-Velin,
+             Caluire, Dardilly, Tassin, Oullins, Meyzieu, Décines, Rillieux, Champagne-au-Mont-d'Or,
+             Villefranche-sur-Saône, Givors, Vienne]
   macon:
     nom: Mâcon
     insee: "71270"
@@ -56,6 +60,8 @@ lieux:
     lat: 46.3069
     lon: 4.8287
     rayon_km: 80
+    villes: [Mâcon, Lyon, Villeurbanne, Villefranche-sur-Saône, Bourg-en-Bresse, Chalon-sur-Saône,
+             Tournus, Cluny, Montceau-les-Mines, Le Creusot, Roanne, Beaune]
 
 # Exclusions partout (dans l'intitulé ou le type de contrat)
 exclusions:
@@ -183,6 +189,54 @@ sources:
       - {mots_cles: "pricing",           zones: [lyon, macon, france]}
       - {mots_cles: "revenue",           zones: [lyon, macon, france]}
       - {mots_cles: "yield",             zones: [lyon, macon, france]}
+
+  carrieres:
+    actif: true
+    # Uniquement des flux publics officiels des plateformes de recrutement (jamais de HTML).
+    # plateforme : greenhouse, lever, teamtailor, jazzhr, recruiterbox, ou "aucune" (+ raison).
+    # id : identifiant de l'entreprise sur la plateforme (visible dans l'URL de ses offres).
+    entreprises:
+      - {nom: Genius Sports,  plateforme: greenhouse,   id: geniussports}
+      - {nom: Winamax,        plateforme: lever,        id: winamax}
+      - {nom: PMU,            plateforme: teamtailor,   id: pmu}
+      - {nom: Smartodds,      plateforme: jazzhr,       id: smartodds}
+      - {nom: Football Radar, plateforme: recruiterbox, id: footballradar}
+      - {nom: Betclic,             plateforme: aucune, raison: "offres publiées sur Welcome to the Jungle (exclu)"}
+      - {nom: L'olivier Assurance, plateforme: aucune, raison: "offres publiées sur Welcome to the Jungle (exclu)"}
+      - {nom: Superbet,            plateforme: aucune, raison: "Greenhouse Europe : API publique non accessible (401)"}
+      - {nom: FDJ United (dont Unibet), plateforme: aucune, raison: "site carrières sans flux public"}
+      - {nom: Starlizard,          plateforme: aucune, raison: "aucun flux public trouvé"}
+      - {nom: Honoré Gaming,       plateforme: aucune, raison: "aucun flux public trouvé"}
+      - {nom: Sysco France,        plateforme: aucune, raison: "aucun flux public trouvé (en partie couvert par Adzuna)"}
+      - {nom: Interflora,          plateforme: aucune, raison: "aucun flux public trouvé (en partie couvert par Adzuna)"}
+      - {nom: Descours & Cabaud,   plateforme: aucune, raison: "aucun flux public trouvé (en partie couvert par Adzuna)"}
+      - {nom: ENGIE,               plateforme: aucune, raison: "aucun flux public trouvé (en partie couvert par Adzuna)"}
+      - {nom: Opéra Energie,       plateforme: aucune, raison: "aucun flux public trouvé (en partie couvert par Adzuna)"}
+    # Offres à l'étranger : seulement en télétravail total, et pas réservées à un pays.
+    remote:
+      # Mots qui rendent une offre remote acceptable (lieu ou intitulé)
+      zones_acceptees: [europe, european, emea, eu, france, anywhere, worldwide, cet, cest]
+      # Mots ignorés dans le lieu pour isoler le pays ("Remote - Malta" → "malta")
+      mots_neutres: [remote, fully, full, home, based, from, work, working, or, and, the, any, location, distributed, teletravail, a, distance]
+      # Si le lieu est juste "Remote" : ces phrases dans la description = restriction de pays → exclue
+      restrictions_description:
+        - us only
+        - usa only
+        - uk only
+        - must be based in the uk
+        - must be based in the us
+        - must be located in the us
+        - must reside in the us
+        - must reside in the uk
+        - right to work in the uk
+        - right to work in the us
+        - authorized to work in the united states
+        - uk residents only
+        - us residents only
+        - remote from spain
+        - remote from malta
+        - based in spain
+        - based in malta
 
   adzuna:
     actif: true

@@ -10,8 +10,9 @@ MODELE = RACINE / "templates" / "index.html"
 MARQUE = "__DONNEES__"
 
 
-def generer(offres, erreurs, config, sortie: Path, journal=None) -> Path:
+def generer(offres, erreurs, config, sortie: Path, journal=None, sans_flux=None) -> Path:
     donnees = {
+        "sans_flux": sans_flux or [],
         "genere_le": datetime.now(ZoneInfo("Europe/Paris")).strftime("%d/%m/%Y à %H:%M"),
         "cibles": {code: c["nom"] for code, c in config["cibles"].items()},
         "offres": [o.vers_dict() for o in offres],

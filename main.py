@@ -13,7 +13,7 @@ import os
 from veille import doublons, filtres, memoire, notation, page
 from veille.config import RACINE, charger_cles, charger_config
 from veille.contexte import Contexte
-from veille.sources import SOURCES
+from veille.sources import SOURCES, carrieres
 
 FICHIER_MEMOIRE = RACINE / "data" / "seen.json"
 
@@ -59,7 +59,8 @@ def main() -> None:
         memoire.sauver(FICHIER_MEMOIRE, vues)
 
     # 6. Page
-    sortie = page.generer(uniques, ctx.erreurs, config, args.sortie, ctx.journal)
+    sortie = page.generer(uniques, ctx.erreurs, config, args.sortie, ctx.journal,
+                          sans_flux=carrieres.sans_flux(config))
     par_cible = {c: sum(c in o.cibles for o in uniques) for c in config["cibles"]}
     print(f"\n{len(toutes)} offres collectées, {len(gardees)} retenues, {len(uniques)} après doublons "
           f"{par_cible}, {sum(o.nouveau for o in uniques)} nouvelle(s), {len(ctx.erreurs)} erreur(s)."

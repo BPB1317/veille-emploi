@@ -206,6 +206,14 @@ if (D.erreurs.length) {
 } else {
   pied.appendChild(el("p", {}, "Toutes les sources ont répondu sans erreur."));
 }
+if (D.sans_flux && D.sans_flux.length) {
+  const det = el("details");
+  det.appendChild(el("summary", {}, `Entreprises suivies sans flux public (${D.sans_flux.length}) : à consulter à la main`));
+  const ul = el("ul");
+  D.sans_flux.forEach((e) => ul.appendChild(el("li", {}, `${e.nom} : ${e.raison}`)));
+  det.appendChild(ul);
+  pied.appendChild(det);
+}
 if (D.journal.length) {
   const det = el("details");
   det.appendChild(el("summary", {}, "Détail des recherches"));
