@@ -41,7 +41,7 @@ notation:
   seniorite: -15            # sauf si le mot fait partie de l'intitulé ciblé (ex. "revenue manager")
   cdd_court_mois: 6         # CDD de moins de 6 mois
   cdd_court: -15
-  seuil_alerte: 80          # pour l'e-mail récapitulatif (étape 6)
+  seuil_alerte: 80          # note à partir de laquelle une offre part dans l'e-mail récapitulatif
 
 # Lieux de référence (coordonnées pour calculer les distances)
 lieux:
@@ -218,7 +218,7 @@ sources:
     # Offres à l'étranger : seulement en télétravail total, et pas réservées à un pays.
     remote:
       # Mots qui rendent une offre remote acceptable (lieu ou intitulé)
-      zones_acceptees: [europe, european, emea, eu, france, anywhere, worldwide, cet, cest]
+      zones_acceptees: [europe, european, emea, eu, union europeenne, france, anywhere, worldwide, cet, cest]
       # Mots ignorés dans le lieu pour isoler le pays ("Remote - Malta" → "malta")
       mots_neutres: [remote, fully, full, home, based, from, work, working, or, and, the, any, location, distributed, teletravail, a, distance]
       # Si le lieu est juste "Remote" : ces phrases dans la description = restriction de pays → exclue
@@ -263,3 +263,16 @@ sources:
       - {title_only: "revenue",                           zones: [france], pages: 2}
       - {title_only: "yield",                             zones: [lyon, macon], pages: 1}
       - {title_only: "yield",                             zones: [france], pages: 2}
+
+  linkedin_alertes:
+    # Mes propres e-mails d'alerte emploi LinkedIn, lus dans Gmail en lecture seule
+    # (jamais le site LinkedIn). Clés : GMAIL_ADRESSE et GMAIL_MOT_DE_PASSE_APPLI.
+    actif: true
+    libelle: Alertes LinkedIn                  # libellé Gmail appliqué par le filtre
+    expediteur: jobalerts-noreply@linkedin.com
+
+# E-mail récapitulatif des meilleures offres (note >= notation.seuil_alerte), envoyé
+# à GMAIL_ADRESSE lors de l'exécution quotidienne. Chaque offre n'est envoyée qu'une fois.
+recap:
+  actif: true
+  url_page: https://bpb1317.github.io/veille-emploi/

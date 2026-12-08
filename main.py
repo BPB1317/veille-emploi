@@ -2,7 +2,8 @@
 
 Usage :  python main.py                      (toutes les sources actives)
          python main.py --sources adzuna     (une seule source)
-         python main.py --memoriser          (enregistre aussi data/seen.json)
+         python main.py --memoriser          (enregistre aussi data/seen.json
+                                              et envoie l'e-mail récapitulatif)
 
 La mémoire n'est enregistrée automatiquement que sur GitHub Actions, pour que les
 essais en local ne modifient pas data/seen.json (et n'entrent pas en conflit avec git).
@@ -10,7 +11,7 @@ essais en local ne modifient pas data/seen.json (et n'entrent pas en conflit ave
 import argparse
 import os
 
-from veille import doublons, filtres, memoire, notation, page
+from veille import doublons, filtres, memoire, notation, page, recap
 from veille.config import RACINE, charger_cles, charger_config
 from veille.contexte import Contexte
 from veille.sources import SOURCES, carrieres
@@ -56,6 +57,17 @@ def main() -> None:
     memoire.marquer_nouveautes(uniques, vues)
     if memoriser:
         vues = memoire.mettre_a_jour(uniques, vues, config["memoire"]["conservation_jours"])
+        # E-mail récapitulatif (seulement quand la mémoire est enregistrée : une offre n'est
+        # envoyée qu'une fois, la marque « alerte » étant gardée dans data/seen.json)
+        if config.get("recap", {}).get("actif"):
+            choisies = recap.a_envoyer(uniques, vues, config["notation"]["seuil_alerte"])
+            if choisies:
+                try:
+                    recap.envoyer(choisies, ctx.cles, config["recap"]["url_page"])
+                    recap.marquer_envoyees(choisies, vues)
+                    ctx.noter(f"E-mail récapitulatif : {len(choisies)} offre(s) envoyée(s)")
+                except Exception as e:
+                    ctx.erreur("E-mail récapitulatif", e)
         memoire.sauver(FICHIER_MEMOIRE, vues)
 
     # 6. Page

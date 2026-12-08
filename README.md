@@ -1,7 +1,8 @@
 # Veille emploi
 
-Chaque matin, récupère les nouvelles offres (France Travail, Adzuna, pages carrières),
-les filtre, les note et les affiche sur une page web.
+Chaque matin, récupère les nouvelles offres (France Travail, Adzuna, pages carrières,
+alertes LinkedIn reçues par e-mail), les filtre, les note et les affiche sur une page web.
+Les meilleures offres (note ≥ 80) sont aussi envoyées par e-mail.
 
 ## Lancer en local
 
@@ -62,10 +63,25 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 - `.github/workflows/tests.yml` lance les tests à chaque envoi de code (sans appel d'API).
 - Les clés sont lues dans les **Secrets** du dépôt (Settings → Secrets and variables → Actions).
 
+## Alertes LinkedIn et e-mail récapitulatif
+
+- Le site LinkedIn n'est **jamais** consulté. L'outil lit seulement mes propres e-mails d'alerte
+  emploi LinkedIn dans Gmail, sous le libellé `Alertes LinkedIn` (filtre Gmail sur l'expéditeur
+  `jobalerts-noreply@linkedin.com`). La boîte est ouverte **en lecture seule** : rien n'est supprimé
+  ni marqué comme lu.
+- Les liens des e-mails contiennent des jetons de connexion personnels : seul l'identifiant de
+  l'offre est gardé, et le lien affiché est `https://www.linkedin.com/jobs/view/<id>/`.
+- Ajouter ou modifier une alerte : directement sur LinkedIn (Emplois → recherche → « Alerte emploi »,
+  fréquence quotidienne, par e-mail). Les offres passent ensuite par les mêmes filtres, doublons et note.
+- **E-mail récapitulatif** : les offres dont la note atteint `notation.seuil_alerte` (80) sont
+  envoyées à `GMAIL_ADRESSE` lors de l'exécution quotidienne, une seule fois par offre (marque
+  `alerte` dans `data/seen.json`). Désactiver : `recap: actif: false` dans `config.yaml`.
+- Clés : `GMAIL_ADRESSE` et `GMAIL_MOT_DE_PASSE_APPLI` (mot de passe d'application Google,
+  myaccount.google.com/apppasswords ; nécessite la validation en deux étapes). Révocable à tout moment.
+
 ## Renouveler une clé
 
-1. Régénérer la clé sur francetravail.io ou developer.adzuna.com.
+1. Régénérer la clé sur francetravail.io, developer.adzuna.com ou myaccount.google.com/apppasswords.
 2. Mettre la nouvelle valeur dans `.env`.
 3. Envoyer dans les Secrets GitHub : `gh secret set -f .env` (puis `gh secret list` pour vérifier les noms).
 
-*(Documentation complétée aux étapes suivantes.)*
