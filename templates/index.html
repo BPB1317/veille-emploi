@@ -116,12 +116,21 @@ remplirSelect("f-zone", D.offres.map((o) => o.zone));
 remplirSelect("f-source", D.offres.flatMap((o) => o.sources.map((s) => s.source)));
 
 function sauver() { try { localStorage.setItem(CLE, JSON.stringify(statuts)); } catch (e) {} }
+// Une offre fusionnée a plusieurs id (un par source) : le statut est lu et écrit sur tous
+const ids = (o) => (o.ids && o.ids.length ? o.ids : [o.id]);
+const statutDe = (o) => ids(o).map((i) => statuts[i]).find(Boolean) || "";
+function changerStatut(o, val) {
+  const nouveau = statutDe(o) === val ? "" : val;
+  ids(o).forEach((i) => { if (nouveau) statuts[i] = nouveau; else delete statuts[i]; });
+  sauver();
+}
 
 function carte(o) {
-  const st = statuts[o.id] || "";
+  const st = statutDe(o);
   const c = el("article", { class: "offre" + (st ? " traitee" : "") });
   const l1 = el("div", { class: "ligne1" });
-  l1.appendChild(el("div", { class: "note", title: "Note de pertinence" }, o.note ? String(o.note) : "–"));
+  const detail = ["Note de pertinence"].concat(o.detail_note || []).join("\n");
+  l1.appendChild(el("div", { class: "note", title: detail }, String(o.note)));
   const bloc = el("div");
   bloc.appendChild(el("a", { class: "titre", href: lienSur(o.url), target: "_blank", rel: "noopener noreferrer" }, o.titre));
   const infos = [o.entreprise, o.lieu, o.contrat, salaire(o), dateFr(o.date)].filter(Boolean).join(" · ");
@@ -145,10 +154,7 @@ function carte(o) {
   a.appendChild(liens);
   [["postule", "Postulé"], ["ignore", "Pas intéressé"]].forEach(([val, lib]) => {
     const btn = el("button", { class: val + (st === val ? " actif" : ""), type: "button" }, lib);
-    btn.addEventListener("click", () => {
-      if (statuts[o.id] === val) delete statuts[o.id]; else statuts[o.id] = val;
-      sauver(); afficher();
-    });
+    btn.addEventListener("click", () => { changerStatut(o, val); afficher(); });
     a.appendChild(btn);
   });
   c.appendChild(a);
@@ -165,7 +171,7 @@ function garder(o) {
   if (ft === "tt" && !o.teletravail) return false;
   if (ft === "aucun" && o.teletravail) return false;
   if (fs && !o.sources.some((s) => s.source === fs)) return false;
-  const st = statuts[o.id] || "";
+  const st = statutDe(o);
   if (fst === "a_traiter" && st) return false;
   if ((fst === "postule" || fst === "ignore") && st !== fst) return false;
   return true;
@@ -208,6 +214,12 @@ if (D.journal.length) {
   det.appendChild(ul);
   pied.appendChild(det);
 }
+const credits = el("p");
+credits.appendChild(document.createTextNode("Offres : "));
+credits.appendChild(el("a", { href: "https://www.adzuna.fr", target: "_blank", rel: "noopener noreferrer" }, "Jobs by Adzuna"));
+credits.appendChild(document.createTextNode(" et autres sources officielles · "));
+credits.appendChild(el("a", { href: "mentions-legales.html" }, "Mentions légales et confidentialité"));
+pied.appendChild(credits);
 afficher();
 </script>
 </body>

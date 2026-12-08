@@ -1,0 +1,92 @@
+from datetime import date
+
+from veille import doublons, memoire, notation
+from veille.config import charger_config
+from veille.models import Offre
+
+CONFIG = charger_config()
+
+
+def _offre(**kw):
+    base = dict(id="t-1", titre="Pricing Analyst H/F", entreprise="Acme", source="Test",
+                url="https://exemple.fr/1", date="2026-12-07")
+    base.update(kw)
+    return Offre(**base)
+
+
+# --- Doublons -----------------------------------------------------------------
+def test_meme_offre_sur_deux_sources_fusionnee():
+    ft = _offre(id="ft-1", titre="Analyste Pricing (H/F)", entreprise="ACME SAS", lieu="Lyon 03",
+                source="France Travail", lat=45.76, lon=4.85, salaire_min=40000, salaire_max=45000,
+                cibles=["B"])
+    az = _offre(id="adzuna-9", titre="Analyste pricing H/F", entreprise="Acme", source="Adzuna",
+                lieu="3e Arrondissement, Lyon", lat=45.75, lon=4.86, teletravail="hybride", cibles=["B"],
+                date="2026-12-05")
+    res = doublons.dedoublonner([ft, az], CONFIG)
+    assert len(res) == 1
+    o = res[0]
+    assert o.ids == ["ft-1", "adzuna-9"]
+    assert [s["source"] for s in o.sources] == ["France Travail", "Adzuna"]
+    assert o.salaire_min == 40000 and o.teletravail == "hybride"
+    assert o.date == "2026-12-05"          # première publication
+
+
+def test_pas_de_fusion_si_entreprise_ou_ville_differente():
+    a = _offre(id="a", lieu="Lyon", lat=45.76, lon=4.84)
+    autre_entreprise = _offre(id="b", entreprise="Globex", lieu="Lyon", lat=45.76, lon=4.84)
+    autre_ville = _offre(id="c", lieu="Paris", lat=48.85, lon=2.35)
+    assert len(doublons.dedoublonner([a, autre_entreprise, autre_ville], CONFIG)) == 3
+
+
+def test_pas_de_fusion_si_intitules_differents():
+    a = _offre(id="a", titre="Revenue Manager")
+    b = _offre(id="b", titre="Data Engineer")
+    assert len(doublons.dedoublonner([a, b], CONFIG)) == 2
+
+
+def test_entreprise_inconnue_jamais_fusionnee():
+    assert len(doublons.dedoublonner([_offre(id="a", entreprise=""), _offre(id="b", entreprise="")], CONFIG)) == 2
+
+
+# --- Note -----------------------------------------------------------------------
+def test_note_offre_ideale():
+    o = _offre(titre="Pricing Analyst", entreprise="Betclic", teletravail="total",
+               salaire_max=45000, zone="Télétravail", contrat="CDI")
+    assert notation.noter(o, CONFIG) == 100      # 40+20+15+10+10+10 = 105, borné à 100
+
+
+def test_note_base_et_seniorite():
+    simple = _offre(titre="Chargé de pricing", zone="France (autre)")
+    senior = _offre(titre="Senior Chargé de pricing", zone="France (autre)")
+    assert notation.noter(simple, CONFIG) == 60
+    assert notation.noter(senior, CONFIG) == 45
+    assert any("senior" in d for d in senior.detail_note)
+
+
+def test_revenue_manager_pas_penalise_par_manager():
+    o = _offre(titre="Revenue Manager H/F", zone="Lyon")
+    assert notation.noter(o, CONFIG) == 70       # 40 + 20 intitulé + 10 Lyon, sans malus
+
+
+def test_intitule_large_sans_bonus_et_cdd_court():
+    o = _offre(titre="Pricing & Commercial Performance Manager", contrat="CDD", duree_mois=3, zone="Mâcon")
+    assert notation.noter(o, CONFIG) == 10       # 40 - 15 manager - 15 CDD court
+
+
+# --- Mémoire --------------------------------------------------------------------
+def test_memoire_nouveautes_et_purge():
+    jour = date(2026, 12, 8)
+    vues = {"ft-1": {"titre": "x", "entreprise": "y", "date": "", "vu_le": "2026-12-01"},
+            "vieux": {"titre": "x", "entreprise": "y", "date": "", "vu_le": "2026-10-01"}}
+    deja = _offre(id="adzuna-9", ids=["adzuna-9", "ft-1"])   # fusionnée avec une offre déjà vue
+    neuve = _offre(id="adzuna-10")
+    memoire.marquer_nouveautes([deja, neuve], vues, jour)
+    assert not deja.nouveau and neuve.nouveau
+
+    vues = memoire.mettre_a_jour([deja, neuve], vues, 30, jour)
+    assert "vieux" not in vues                               # purgé (> 30 jours)
+    assert vues["adzuna-10"]["vu_le"] == "2026-12-08"
+    assert set(vues["adzuna-10"]) == {"titre", "entreprise", "date", "vu_le"}   # conservation minimale
+
+    memoire.marquer_nouveautes([neuve], vues, jour)          # relance le même jour
+    assert neuve.nouveau

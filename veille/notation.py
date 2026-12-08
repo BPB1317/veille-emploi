@@ -1,0 +1,53 @@
+"""Note de pertinence sur 100. Toutes les pondérations sont dans config.yaml (section notation)."""
+from .filtres import entreprise_dans
+from .texte import contient, normaliser
+
+
+def _intitule_exact(titre_norm: str, config) -> str:
+    """Le plus long intitulé précis (hors intitules_larges) trouvé dans le titre, ou ''."""
+    trouves = [i for c in config["cibles"].values() for i in c["intitules"] if contient(titre_norm, i)]
+    return max(trouves, key=len, default="")
+
+
+def noter(offre, config) -> int:
+    n = config["notation"]
+    note, detail = n["base"], []
+
+    def ajouter(points, raison):
+        nonlocal note
+        note += points
+        detail.append(f"{points:+d} {raison}")
+
+    titre = normaliser(offre.titre)
+    exact = _intitule_exact(titre, config)
+    if exact:
+        ajouter(n["intitule_exact"], f"intitulé « {exact} »")
+    if entreprise_dans(offre.entreprise, config.get("entreprises_cibles")):
+        ajouter(n["entreprise_cible"], "entreprise ciblée")
+    if offre.teletravail == "total":
+        ajouter(n["teletravail_total"], "télétravail total")
+    elif offre.teletravail == "hybride":
+        ajouter(n["teletravail_hybride"], "hybride")
+    salaire = max(offre.salaire_min or 0, offre.salaire_max or 0)
+    if salaire >= n["salaire_seuil"]:
+        ajouter(n["salaire"], f"salaire ≥ {n['salaire_seuil'] // 1000} k€")
+    if offre.zone in n.get("lieux_preferes", []):
+        ajouter(n["lieu_prefere"], offre.zone)
+
+    # Séniorité : on retire d'abord l'intitulé ciblé ("revenue manager" n'est pas pénalisé)
+    reste = f" {titre} ".replace(f" {normaliser(exact)} ", " ") if exact else titre
+    mots = [m for m in n.get("mots_seniorite", []) if contient(reste, m)]
+    if mots:
+        ajouter(n["seniorite"], mots[0])
+
+    if offre.contrat.startswith("CDD") and offre.duree_mois is not None and offre.duree_mois < n["cdd_court_mois"]:
+        ajouter(n["cdd_court"], f"CDD {offre.duree_mois:g} mois")
+
+    offre.note = max(0, min(100, note))
+    offre.detail_note = detail
+    return offre.note
+
+
+def noter_tout(offres, config) -> None:
+    for o in offres:
+        noter(o, config)

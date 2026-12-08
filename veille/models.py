@@ -31,10 +31,14 @@ class Offre:
     note: int = 0
     nouveau: bool = False
     remarques: list = field(default_factory=list)
+    ids: list = field(default_factory=list)          # tous les id fusionnés (doublons)
+    detail_note: list = field(default_factory=list)  # ex. ["+20 intitulé exact", "-15 senior"]
 
     def __post_init__(self):
         if not self.sources and self.source:
             self.sources = [{"source": self.source, "url": self.url}]
+        if not self.ids:
+            self.ids = [self.id]
 
     def vers_dict(self) -> dict:
         """Ce qui est envoyé à la page HTML (pas la description complète)."""
@@ -46,4 +50,5 @@ class Offre:
             "description_courte": self.description_courte, "sources": self.sources,
             "cibles": self.cibles, "zone": self.zone, "note": self.note,
             "nouveau": self.nouveau, "remarques": self.remarques,
+            "ids": self.ids, "detail_note": self.detail_note,
         }

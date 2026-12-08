@@ -28,6 +28,16 @@ Tout est dans `config.yaml` :
 - `sources.france_travail.recherches` / `sources.adzuna.recherches` : requêtes envoyées aux API.
   Adzuna est limité à `max_appels` (25) par exécution.
 
+## Doublons, mémoire et note
+
+- **Doublons** : une même offre vue sur plusieurs sources n'apparaît qu'une fois, avec un lien par source
+  (même entreprise + intitulé proche + lieu à moins de 15 km). Réglages : section `doublons`.
+- **Mémoire** : `data/seen.json` garde pour chaque offre vue son id, son intitulé, son entreprise, sa date de
+  publication et sa date de première vue (rien d'autre). Purge automatique après 30 jours (`memoire`).
+  Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.
+- **Note /100** : base 40, bonus et malus réglables dans la section `notation` de `config.yaml`.
+  Sur la page, survoler la note affiche son détail.
+
 ## Renouveler une clé
 
 1. Régénérer la clé sur francetravail.io ou developer.adzuna.com.

@@ -5,9 +5,40 @@
 
 # Fraîcheur des offres (en jours)
 fraicheur:
+  # On redemande 7 jours à chaque exécution : la page affiche la semaine sans stocker
+  # le contenu des offres (engagement de conservation minimale). La mémoire sert
+  # uniquement à repérer les offres "nouvelles".
   premier_lancement: 7   # quand data/seen.json n'existe pas encore
-  quotidien: 2           # ensuite (marge d'un jour ; la mémoire marque les vraies nouveautés)
+  quotidien: 7           # ensuite (Adzuna : ~16 appels/jour, ~480/mois sur 1000)
   affichage: 7           # la page montre les offres des 7 derniers jours
+
+# Mémoire des offres déjà vues (data/seen.json) : id, intitulé, entreprise, dates.
+memoire:
+  conservation_jours: 30   # purge automatique au-delà
+
+# Doublons : même entreprise + intitulé proche + même lieu
+doublons:
+  similarite_titre: 0.85   # 0 à 1 (difflib) ; 1 = identique
+  distance_max_km: 15      # deux lieux à moins de 15 km = même lieu
+
+# ---------------------------------------------------------------------
+#  Note de pertinence sur 100 (bornée entre 0 et 100)
+# ---------------------------------------------------------------------
+notation:
+  base: 40
+  intitule_exact: 20        # intitulé contient un "intitules" précis d'une cible (pas un "intitules_larges")
+  entreprise_cible: 15      # entreprise de la liste entreprises_cibles
+  teletravail_total: 10
+  teletravail_hybride: 5
+  salaire_seuil: 38000      # salaire affiché (brut annuel) ≥ seuil
+  salaire: 10
+  lieux_preferes: [Lyon, Télétravail]   # étiquettes de lieu de la page
+  lieu_prefere: 10
+  mots_seniorite: [senior, sr, manager, directeur, directrice, director, head, lead, chief, responsable, vp]
+  seniorite: -15            # sauf si le mot fait partie de l'intitulé ciblé (ex. "revenue manager")
+  cdd_court_mois: 6         # CDD de moins de 6 mois
+  cdd_court: -15
+  seuil_alerte: 80          # pour l'e-mail récapitulatif (étape 6)
 
 # Lieux de référence (coordonnées pour calculer les distances)
 lieux:
@@ -94,7 +125,9 @@ cibles:
       - revenue analyst
       - analyste revenue management
       - data analyst pricing
-      - pricing        # filet large : tout intitulé contenant "pricing" (la note départage)
+    # Filet large : retenus aussi, mais sans le bonus "intitulé exact"
+    intitules_larges:
+      - pricing
     zones: [lyon, macon, remote_france]
   C:
     nom: Revenue management
@@ -102,6 +135,7 @@ cibles:
       - revenue manager
       - yield manager
       - revenue analyst
+    intitules_larges:
       - revenue management
       - yield
     zones: [lyon, macon, remote_france]
