@@ -132,7 +132,10 @@ entreprises_cibles:
 # ---------------------------------------------------------------------
 sources:
   france_travail:
-    actif: true
+    # Désactivée : depuis fin 2026, l'API Offres d'emploi n'est plus en libre-service sur
+    # francetravail.io (accès sur demande via le formulaire de contact). Remettre "true"
+    # quand l'accès est accordé et les identifiants mis à jour (.env + gh secret set -f .env).
+    actif: false
     max_offres_par_recherche: 450   # 150 offres par appel, donc 3 appels maximum
     pause_secondes: 0.2             # politesse envers l'API
     # mots_cles : séparés par des virgules = tous obligatoires (ex. "paris,sportifs")
