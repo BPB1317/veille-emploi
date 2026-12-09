@@ -5,6 +5,19 @@
   "date": "2026-12-05",
   "vu_le": "2026-12-08"
  },
+ "adzuna-5990405441": {
+  "titre": "Analyste Pricing & Market Intelligence H/F",
+  "entreprise": "Sysco France",
+  "date": "2026-12-05",
+  "vu_le": "2026-12-09",
+  "alerte": true
+ },
+ "adzuna-5990405526": {
+  "titre": "Chargé de Pricing H/F",
+  "entreprise": "Opteven",
+  "date": "2026-12-05",
+  "vu_le": "2026-12-09"
+ },
  "adzuna-5992566687": {
   "titre": "SOHOMA - Revenue Manager Multi-Hôtels (H/F)",
   "entreprise": "SOHOMA",
@@ -22,5 +35,11 @@
   "entreprise": "Winamax",
   "date": "2025-08-06",
   "vu_le": "2026-12-08"
+ },
+ "linkedin-4500000968": {
+  "titre": "Superviseur Pricing - Ocean Freight",
+  "entreprise": "Yusen Logistics",
+  "date": "2026-12-08",
+  "vu_le": "2026-12-09"
  }
 }
