@@ -1,0 +1,66 @@
+# Résumés rédigés par Claude Code (mode manuel, voir veille/manuel.py) : quand data/resumes.json
+# est poussé, republie la page avec les résumés (sans refaire la collecte) et envoie un e-mail
+# avec les offres nouvellement résumées.
+# (Les commits du robot quotidien ne déclenchent pas ce workflow : jeton GITHUB_TOKEN.)
+name: Résumés
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/resumes.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write          # marque « envoye » dans data/resumes.json
+  pages: write
+  id-token: write
+
+concurrency:
+  group: veille            # jamais en même temps que le passage quotidien
+  cancel-in-progress: false
+
+jobs:
+  resumes:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main          # dernière version (le passage quotidien a pu committer entre-temps)
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Republier la page avec les résumés
+        env:
+          GMAIL_ADRESSE: ${{ secrets.GMAIL_ADRESSE }}
+          GMAIL_MOT_DE_PASSE_APPLI: ${{ secrets.GMAIL_MOT_DE_PASSE_APPLI }}
+        run: |
+          python main.py --reconstruire
+          cp static/mentions-legales.html site/
+
+      - name: Enregistrer les marques d'envoi
+        run: |
+          git config user.name "veille-emploi[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/resumes.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Résumés envoyés le $(TZ=Europe/Paris date +%F)"
+            git pull --rebase --quiet
+            git push
+          fi
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v5

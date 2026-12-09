@@ -58,9 +58,9 @@ def resume_html(r: dict) -> str:
     return "".join(morceaux)
 
 
-def composer(offres, adresse: str, url_page: str) -> EmailMessage:
+def composer(offres, adresse: str, url_page: str, sujet: str | None = None) -> EmailMessage:
     msg = EmailMessage()
-    msg["Subject"] = f"Veille emploi : {len(offres)} offre(s) à {min(o.note for o in offres)}/100 ou plus"
+    msg["Subject"] = sujet or f"Veille emploi : {len(offres)} offre(s) à {min(o.note for o in offres)}/100 ou plus"
     msg["From"] = msg["To"] = adresse
     lignes, cartes = [], []
     for o in offres:
@@ -80,7 +80,7 @@ def composer(offres, adresse: str, url_page: str) -> EmailMessage:
     return msg
 
 
-def envoyer(offres, cles: dict, url_page: str) -> None:
+def envoyer(offres, cles: dict, url_page: str, sujet: str | None = None) -> None:
     adresse, mdp = cles.get("GMAIL_ADRESSE"), cles.get("GMAIL_MOT_DE_PASSE_APPLI")
     if not (adresse and mdp):
         raise RuntimeError("GMAIL_ADRESSE / GMAIL_MOT_DE_PASSE_APPLI absents")
@@ -89,4 +89,4 @@ def envoyer(offres, cles: dict, url_page: str) -> None:
             smtp.login(adresse, mdp)
         except smtplib.SMTPAuthenticationError:
             raise RuntimeError("connexion Gmail refusée (mot de passe d'application à vérifier)") from None
-        smtp.send_message(composer(offres, adresse, url_page))
+        smtp.send_message(composer(offres, adresse, url_page, sujet))

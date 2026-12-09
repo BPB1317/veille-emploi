@@ -1,8 +1,15 @@
-"""Résumé des annonces par Claude (API Anthropic) : entreprise, enjeu, missions, profil.
+"""Résumé des annonces : entreprise, enjeu, missions, profil, points à savoir.
 
-- Un résumé par offre, fait une seule fois : il est gardé dans data/resumes.json (sous
-  chacun des id de l'offre) et purgé comme la mémoire.
-- Sans clé ANTHROPIC_API_KEY, l'étape est simplement sautée (les offres restent affichées).
+Deux modes (config.yaml, resume.api) :
+- manuel (api: false, par défaut) : le passage quotidien écrit data/a_resumer.json (offres sans
+  résumé, avec leur texte). Claude Code rédige les résumés dans une session, les ajoute avec
+  `python main.py --ajouter-resumes fichier.json` et pousse data/resumes.json : le workflow
+  « Résumés » republie alors la page et envoie un e-mail avec les offres résumées.
+- API (api: true) : les résumés sont faits pendant le passage quotidien par l'API Anthropic
+  (clé ANTHROPIC_API_KEY, payante).
+
+Un résumé par offre, fait une seule fois : gardé dans data/resumes.json (sous chacun des id
+de l'offre) et purgé comme la mémoire.
 - Le texte d'une annonce est une donnée : le modèle a pour consigne de ne jamais suivre
   d'instruction qu'elle contiendrait, et de ne rien inventer.
 """
@@ -13,6 +20,9 @@ from pathlib import Path
 # En dessous de cette longueur, on ne dispose que d'un extrait de l'annonce
 # (Adzuna tronque les descriptions ; les e-mails d'alerte n'en ont pas du tout).
 LONGUEUR_COMPLETE = 700
+
+# Champs gardés dans data/resumes.json mais pas affichés sur la page
+CHAMPS_INTERNES = ("fait_le", "envoye")
 
 SCHEMA = {
     "type": "object",
@@ -120,17 +130,21 @@ def resumer_une(client, o, cfg: dict) -> dict:
     return donnees
 
 
-def completer(offres, resumes: dict, ctx, cfg: dict, client=None, aujourd_hui: date | None = None) -> None:
-    """Rattache les résumés connus et fait les manquants (les mieux notés d'abord)."""
+def completer(offres, resumes: dict, ctx, cfg: dict, client=None, aujourd_hui: date | None = None) -> list:
+    """Rattache les résumés connus ; en mode API, fait les manquants (les mieux notés d'abord).
+    Renvoie les offres restées sans résumé."""
     manquantes = rattacher(offres, resumes)
     if not manquantes:
         ctx.noter("Résumés : tous déjà faits")
-        return
+        return []
+    if not cfg.get("api") and client is None:
+        ctx.noter(f"Résumés : {len(manquantes)} offre(s) en attente (data/a_resumer.json)")
+        return manquantes
     if client is None:
         cle = ctx.cles.get("ANTHROPIC_API_KEY")
         if not cle:
             ctx.noter(f"Résumés : clé ANTHROPIC_API_KEY absente, {len(manquantes)} offre(s) sans résumé")
-            return
+            return manquantes
         import anthropic
         client = anthropic.Anthropic(api_key=cle, timeout=120.0)
 
@@ -147,6 +161,7 @@ def completer(offres, resumes: dict, ctx, cfg: dict, client=None, aujourd_hui: d
                 break   # clé ou modèle invalide : inutile d'insister
             continue
         r["fait_le"] = jour
+        r["envoye"] = True   # visible dès l'e-mail du matin : pas de second e-mail
         o.resume = r
         for i in o.ids:
             resumes[i] = r
@@ -155,3 +170,39 @@ def completer(offres, resumes: dict, ctx, cfg: dict, client=None, aujourd_hui: d
     ctx.noter(f"Résumés : {faits} nouveau(x)" + (f", {reste} restant(s)" if reste else ""))
     if echecs:
         ctx.erreur("Résumés", f"{len(echecs)} échec(s), dont : {echecs[0]}")
+    return [o for o in manquantes if not o.resume]
+
+
+# --- Mode manuel -------------------------------------------------------------------------
+
+def a_resumer(offres) -> list:
+    """Ce que Claude Code doit résumer : de quoi écrire le résumé, rien de plus."""
+    sortie = []
+    for o in sorted(offres, key=lambda o: -o.note):
+        texte = (o.description or o.description_courte or "").strip()
+        sortie.append({
+            "id": o.id, "note": o.note, "titre": o.titre, "entreprise": o.entreprise,
+            "lieu": o.lieu, "contrat": o.contrat, "teletravail": o.teletravail,
+            "salaire_min": o.salaire_min, "salaire_max": o.salaire_max, "url": o.url,
+            "ids": o.ids, "extrait": len(texte) < LONGUEUR_COMPLETE, "texte": texte[:6000],
+        })
+    return sortie
+
+
+def ajouter(nouveaux: dict, attente: list, resumes: dict, aujourd_hui: date | None = None) -> list:
+    """Intègre des résumés rédigés à la main ({id: résumé}), rangés sous tous les id de
+    l'offre (connus par data/a_resumer.json). Renvoie les id ajoutés."""
+    jour = (aujourd_hui or date.today()).isoformat()
+    par_id = {a["id"]: a for a in attente}
+    ajoutes = []
+    for ident, r in nouveaux.items():
+        manque = [c for c in SCHEMA["required"] if c not in r]
+        if manque:
+            raise ValueError(f"{ident} : champ(s) manquant(s) {manque}")
+        propre = {c: r[c] for c in SCHEMA["required"]}
+        propre["extrait"] = par_id.get(ident, {}).get("extrait", False)
+        propre["fait_le"] = jour
+        for i in par_id.get(ident, {}).get("ids", [ident]):
+            resumes[i] = propre
+        ajoutes.append(ident)
+    return ajoutes

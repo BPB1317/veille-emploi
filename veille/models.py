@@ -53,5 +53,5 @@ class Offre:
             "cibles": self.cibles, "zone": self.zone, "note": self.note,
             "nouveau": self.nouveau, "remarques": self.remarques,
             "ids": self.ids, "detail_note": self.detail_note,
-            "resume": {k: v for k, v in self.resume.items() if k != "fait_le"},
+            "resume": {k: v for k, v in self.resume.items() if k not in ("fait_le", "envoye")},
         }

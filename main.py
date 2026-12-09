@@ -3,6 +3,8 @@
 Étapes : collecte, filtres, doublons, note, mémoire, résumés (Claude), e-mail, page.
 
 Usage :  python main.py                      (toutes les sources actives)
+         python main.py --ajouter-resumes f.json  (résumés rédigés à la main, voir veille/manuel.py)
+         python main.py --reconstruire          (republie la page avec les résumés, sans collecte)
          python main.py --sources adzuna     (une seule source)
          python main.py --memoriser          (enregistre aussi data/seen.json
                                               et envoie l'e-mail récapitulatif)
@@ -11,15 +13,18 @@ La mémoire n'est enregistrée automatiquement que sur GitHub Actions, pour que 
 essais en local ne modifient pas data/seen.json (et n'entrent pas en conflit avec git).
 """
 import argparse
+import json
 import os
 
-from veille import doublons, filtres, memoire, notation, page, recap, resume
+from veille import doublons, filtres, manuel, memoire, notation, page, recap, resume
 from veille.config import RACINE, charger_cles, charger_config
 from veille.contexte import Contexte
 from veille.sources import SOURCES, carrieres
 
 FICHIER_MEMOIRE = RACINE / "data" / "seen.json"
 FICHIER_RESUMES = RACINE / "data" / "resumes.json"
+FICHIER_ATTENTE = RACINE / "data" / "a_resumer.json"   # offres sans résumé (mode manuel)
+FICHIER_PAGE = RACINE / "data" / "page.json"           # données de la dernière page publiée
 
 
 def main() -> None:
@@ -27,7 +32,20 @@ def main() -> None:
     parser.add_argument("--sources", help="liste séparée par des virgules (défaut : toutes)")
     parser.add_argument("--sortie", default=str(RACINE / "site" / "index.html"))
     parser.add_argument("--memoriser", action="store_true", help="enregistrer data/seen.json")
+    parser.add_argument("--ajouter-resumes", metavar="FICHIER", help="intégrer des résumés {id: résumé}")
+    parser.add_argument("--reconstruire", action="store_true",
+                        help="republier la page avec les résumés connus (sans collecte)")
     args = parser.parse_args()
+
+    if args.ajouter_resumes:
+        ajoutes = manuel.ajouter_resumes(args.ajouter_resumes, FICHIER_RESUMES, FICHIER_ATTENTE)
+        print(f"{len(ajoutes)} résumé(s) ajouté(s) à {FICHIER_RESUMES.name}")
+        return
+    if args.reconstruire:
+        avec, envoyees = manuel.reconstruire(FICHIER_PAGE, FICHIER_RESUMES, args.sortie,
+                                             charger_config(), charger_cles())
+        print(f"Page republiée : {avec} offre(s) résumée(s) ; e-mail : {envoyees} offre(s)")
+        return
     memoriser = args.memoriser or os.getenv("GITHUB_ACTIONS") == "true"
 
     config = charger_config()
@@ -60,10 +78,10 @@ def main() -> None:
     memoire.marquer_nouveautes(uniques, vues)
 
     # 5 bis. Résumés des annonces par Claude (une seule fois par offre)
-    resumes = resume.charger(FICHIER_RESUMES)
+    resumes, sans_resume = resume.charger(FICHIER_RESUMES), []
     if config.get("resume", {}).get("actif"):
         try:
-            resume.completer(uniques, resumes, ctx, config["resume"])
+            sans_resume = resume.completer(uniques, resumes, ctx, config["resume"])
         except Exception as e:
             ctx.erreur("Résumés", e)
 
@@ -82,10 +100,13 @@ def main() -> None:
                     ctx.erreur("E-mail récapitulatif", e)
         memoire.sauver(FICHIER_MEMOIRE, vues)
         resume.sauver(FICHIER_RESUMES, resume.purger(resumes, config["memoire"]["conservation_jours"]))
+        FICHIER_ATTENTE.write_text(json.dumps(resume.a_resumer(sans_resume), ensure_ascii=False, indent=1)
+                                   + "\n", encoding="utf-8")
 
     # 6. Page
     sortie = page.generer(uniques, ctx.erreurs, config, args.sortie, ctx.journal,
-                          sans_flux=carrieres.sans_flux(config), cles=ctx.cles)
+                          sans_flux=carrieres.sans_flux(config), cles=ctx.cles,
+                          sauvegarde=FICHIER_PAGE if memoriser else None)
     par_cible = {c: sum(c in o.cibles for o in uniques) for c in config["cibles"]}
     print(f"\n{len(toutes)} offres collectées, {len(gardees)} retenues, {len(uniques)} après doublons "
           f"{par_cible}, {sum(o.nouveau for o in uniques)} nouvelle(s), {len(ctx.erreurs)} erreur(s)."

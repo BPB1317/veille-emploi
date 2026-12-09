@@ -382,6 +382,7 @@ sources:
 # profil, points à savoir. Faits une seule fois par offre, gardés dans data/resumes.json.
 resume:
   actif: true
+  api: false                # false : résumés rédigés par Claude Code (voir README) ; true : API payante
   modele: claude-opus-5-5   # claude-haiku-5-5 : ~40 fois moins cher, résumés un peu moins fins
   effort: low               # low suffit pour résumer ; medium / high = plus de réflexion, plus cher
   max_par_jour: 40          # plafond de résumés par passage (maîtrise du coût)

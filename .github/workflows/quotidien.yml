@@ -95,12 +95,12 @@ jobs:
           python main.py
           cp static/mentions-legales.html site/
 
-      - name: Enregistrer la mémoire (data/seen.json, data/resumes.json)
+      - name: Enregistrer la mémoire (seen, résumés, offres à résumer, données de la page)
         if: steps.heure.outputs.lancer == 'oui'
         run: |
           git config user.name "veille-emploi[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/seen.json data/resumes.json 2>/dev/null || git add data/seen.json
+          git add data/seen.json data/resumes.json data/a_resumer.json data/page.json
           if git diff --cached --quiet; then
             echo "Mémoire inchangée."
           else

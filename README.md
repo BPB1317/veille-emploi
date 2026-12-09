@@ -94,16 +94,22 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   🏢 l'entreprise en une phrase, 🎯 l'enjeu du poste, puis 2 à 4 puces « Missions », 2 à 4 puces
   « Profil » (vraies exigences seulement) et jusqu'à 3 puces « À savoir » (salaire, télétravail,
   déplacements…).
-- Fait par l'API Anthropic (`veille/resume.py`), **une seule fois par offre** : les résumés sont gardés
-  dans `data/resumes.json` et purgés comme la mémoire (30 jours).
+- Fait **une seule fois par offre** : les résumés sont gardés dans `data/resumes.json` et purgés
+  comme la mémoire (30 jours).
+- **Mode manuel (actuel, gratuit)** — `resume: api: false` :
+  1. le passage du matin écrit `data/a_resumer.json` (offres sans résumé, avec leur texte) ;
+  2. dans Claude Code : « résume les offres ». Claude lit ce fichier, rédige les résumés dans un
+     fichier `{id: résumé}`, lance `python main.py --ajouter-resumes fichier.json`, puis committe
+     et pousse `data/resumes.json` ;
+  3. ce push déclenche le workflow **Résumés** (`.github/workflows/resumes.yml`) : la page est
+     republiée avec les résumés, sans refaire la collecte, et un e-mail « N offre(s) résumée(s) »
+     est envoyé (une seule fois par offre).
+- **Mode API (payant, automatique)** — `resume: api: true` et clé `ANTHROPIC_API_KEY`
+  (console.anthropic.com → API Keys, crédit prépayé) : les résumés sont faits pendant le passage du
+  matin et figurent dans l'e-mail récapitulatif. Réglages : `modele` (`claude-opus-5-5` ;
+  `claude-haiku-5-5` environ 40 fois moins cher), `effort`, `max_par_jour` (plafond de coût).
 - Beaucoup de sources ne donnent qu'un extrait (Adzuna tronque, les e-mails d'alerte n'ont pas de
-  texte) : le résumé l'indique (« fait à partir d'un extrait ») et le modèle a pour consigne de ne
-  rien inventer.
-- Réglages dans `config.yaml`, section `resume` : `modele` (`claude-opus-5-5` par défaut ;
-  `claude-haiku-5-5` est environ 40 fois moins cher), `effort`, `max_par_jour` (plafond de coût),
-  `actif`.
-- Clé : `ANTHROPIC_API_KEY` (console.anthropic.com → API Keys, crédit prépayé). Sans clé, l'étape
-  est sautée et les offres s'affichent comme avant.
+  texte) : le résumé l'indique (« fait à partir d'un extrait ») et ne doit rien inventer.
 
 ## Renouveler une clé
 
