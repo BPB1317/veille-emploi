@@ -32,7 +32,7 @@ Tout est dans `config.yaml` :
 ## Pages carrières
 
 Section `sources.carrieres.entreprises` de `config.yaml`. Pour chaque entreprise : sa plateforme
-(`greenhouse`, `lever`, `teamtailor`, `jazzhr`, `recruiterbox`) et son identifiant, visible dans l'URL de
+(`greenhouse`, `lever`, `teamtailor`, `jazzhr`, `recruiterbox`, `smartrecruiters`, `ashby`) et son identifiant, visible dans l'URL de
 ses offres (ex. `jobs.lever.co/winamax` → `winamax`). Sans flux public : `plateforme: aucune` + une
 `raison` ; l'entreprise est alors listée en bas de la page, à consulter à la main.
 Aucune page HTML n'est jamais récupérée, et Welcome to the Jungle est exclu.
@@ -53,8 +53,9 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 
 ## Automatisation (GitHub Actions + Pages)
 
-- `.github/workflows/quotidien.yml` tourne chaque jour à **7 h, heure de Paris**. Deux crons UTC sont
-  programmés (5 h et 6 h) et seul celui qui tombe à 7 h locale s'exécute : le changement d'heure est géré.
+- `.github/workflows/quotidien.yml` tourne chaque jour vers **6 h 40, heure de Paris** (minute creuse :
+  GitHub retarde ou saute parfois les crons programmés à l'heure pile). Un créneau de **rattrapage
+  à 9 h 37** ne tourne que si rien n'a été publié depuis minuit. Le changement d'heure est géré.
   Il collecte les offres, committe `data/seen.json`, puis publie la page sur
   https://bpb1317.github.io/veille-emploi/
 - Il se relance aussi quand on modifie `config.yaml` ou le code (chaque lancement consomme ~16 appels Adzuna).

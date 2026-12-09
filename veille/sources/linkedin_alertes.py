@@ -11,7 +11,6 @@ import email
 import imaplib
 import re
 from datetime import date, timedelta
-from email.header import decode_header, make_header
 from email.utils import parsedate_to_datetime
 
 from ..models import Offre
@@ -141,9 +140,8 @@ def collecter(ctx) -> list[Offre]:
             except (TypeError, ValueError):
                 jour = date.today().isoformat()
             bruts = extraire_offres(_texte_du_message(msg))
-            if not bruts:
-                sujet = str(make_header(decode_header(msg.get("Subject", ""))))[:80]
-                ctx.noter(f"{NOM} · e-mail sans offre lisible : « {sujet} »")
+            if not bruts:          # (pas le sujet : il contient le prénom et le journal est public)
+                ctx.noter(f"{NOM} · un e-mail du {jour} sans offre lisible (format à vérifier)")
             for brut in bruts:
                 offre = _vers_offre(brut, jour, ctx.config)
                 if offre and offre.id not in offres:

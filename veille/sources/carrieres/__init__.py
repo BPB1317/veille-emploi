@@ -10,7 +10,7 @@ import requests
 from ...models import Offre
 from ...normalisation import detecter_teletravail
 from ...texte import contient_une, normaliser, resume
-from . import greenhouse, jazzhr, lever, recruiterbox, teamtailor
+from . import ashby, greenhouse, jazzhr, lever, recruiterbox, smartrecruiters, teamtailor
 
 NOM = "Pages carrières"
 PLATEFORMES = {
@@ -19,6 +19,8 @@ PLATEFORMES = {
     "teamtailor": teamtailor,
     "jazzhr": jazzhr,
     "recruiterbox": recruiterbox,
+    "smartrecruiters": smartrecruiters,
+    "ashby": ashby,
 }
 EN_FRANCE = ["france", "fr"]
 

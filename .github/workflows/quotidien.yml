@@ -1,14 +1,17 @@
 # Veille quotidienne : collecte des offres, mise à jour de la mémoire, publication sur GitHub Pages.
 #
-# Heure : le cron de GitHub est en UTC. 7 h à Paris = 6 h UTC en hiver, 5 h UTC en été.
-# Les deux horaires sont programmés ; l'étape « Heure de Paris » ne garde que celui qui
-# correspond à 7 h locale (les retards de GitHub, fréquents, n'y changent rien).
+# Heure : le cron de GitHub est en UTC et ses déclenchements peuvent être retardés, voire
+# sautés aux heures pleines (xx:00). On vise donc 6 h 37 à Paris (minute creuse), avec un
+# créneau de rattrapage à 9 h 37 qui ne tourne que si rien n'a été publié depuis minuit.
+# Changement d'heure : deux crons UTC par créneau, l'étape « Heure de Paris » garde le bon.
 name: Veille quotidienne
 
 on:
   schedule:
-    - cron: "0 5 * * *"   # 7 h à Paris en été (UTC+2)
-    - cron: "0 6 * * *"   # 7 h à Paris en hiver (UTC+1)
+    - cron: "37 4 * * *"   # 6 h 37 à Paris en été (UTC+2)
+    - cron: "37 5 * * *"   # 6 h 37 à Paris en hiver (UTC+1)
+    - cron: "37 7 * * *"   # rattrapage 9 h 37 en été
+    - cron: "37 8 * * *"   # rattrapage 9 h 37 en hiver
   workflow_dispatch:       # bouton « Run workflow » pour lancer à la main
   push:
     branches: [main]
@@ -22,6 +25,7 @@ on:
 
 permissions:
   contents: write          # pour committer data/seen.json
+  deployments: read       # rattrapage : date de la dernière publication
   pages: write
   id-token: write
 
@@ -40,16 +44,28 @@ jobs:
         id: heure
         env:
           CRON: ${{ github.event.schedule }}
+          GH_TOKEN: ${{ github.token }}
+          DEPOT: ${{ github.repository }}
         run: |
           decalage=$(TZ=Europe/Paris date +%z)        # +0100 (hiver) ou +0200 (été)
-          if [ -z "$CRON" ] \
-             || { [ "$CRON" = "0 5 * * *" ] && [ "$decalage" = "+0200" ]; } \
-             || { [ "$CRON" = "0 6 * * *" ] && [ "$decalage" = "+0100" ]; }; then
-            echo "lancer=oui" >> "$GITHUB_OUTPUT"
-          else
-            echo "Horaire ignoré (Paris $decalage) : l'autre cron correspond à 7 h."
-            echo "lancer=non" >> "$GITHUB_OUTPUT"
-          fi
+          case "$CRON|$decalage" in
+            "|"*|"37 4 * * *|+0200"|"37 5 * * *|+0100")
+              echo "lancer=oui" >> "$GITHUB_OUTPUT" ;;
+            "37 7 * * *|+0200"|"37 8 * * *|+0100")
+              # Rattrapage : seulement si aucune publication depuis minuit (heure de Paris)
+              minuit=$(date -u -d "$(TZ=Europe/Paris date +%F) 00:00 $decalage" +%FT%TZ)
+              derniere=$(gh api "repos/$DEPOT/deployments?environment=github-pages&per_page=1" --jq '.[0].created_at // ""')
+              if [[ "$derniere" < "$minuit" ]]; then
+                echo "Pas de publication aujourd'hui : rattrapage."
+                echo "lancer=oui" >> "$GITHUB_OUTPUT"
+              else
+                echo "Déjà publiée aujourd'hui ($derniere) : rattrapage inutile."
+                echo "lancer=non" >> "$GITHUB_OUTPUT"
+              fi ;;
+            *)
+              echo "Horaire ignoré (Paris $decalage) : l'autre cron correspond à l'heure voulue."
+              echo "lancer=non" >> "$GITHUB_OUTPUT" ;;
+          esac
 
       - uses: actions/checkout@v7
         if: steps.heure.outputs.lancer == 'oui'

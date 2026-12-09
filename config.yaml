@@ -100,6 +100,22 @@ cibles:
       - analyste pricing
       - match analyst
       - analyste match
+      - odds
+      - risk trader
+      - sports analyst
+      - football analyst
+      - analyste football
+    # Filet large (contexte paris sportifs toujours exigé), sans le bonus "intitulé exact"
+    intitules_larges:
+      - trading
+      - pricing
+      - cotation
+      - risk analyst
+      - quantitative analyst
+      - quant
+      - modeller
+      - modeler
+      - data scientist
     contexte:
       - paris sportifs
       - pari sportif
@@ -110,6 +126,16 @@ cibles:
       - bookmakers
       - football
       - cotes sportives
+      - sports
+      - igaming
+      - gambling
+      - jeux d argent
+      - paris en ligne
+      - in play
+      - pre match
+      - odds
+      - turf
+      - hippique
     entreprises:
       - Unibet
       - Betclic
@@ -123,6 +149,29 @@ cibles:
       - Football Radar
       - Starlizard
       - Smartodds
+      - Sportradar
+      - Entain
+      - Tipico
+      - Betsson
+      - LeoVegas
+      - Kambi
+      - Stats Perform
+      - Opta
+      - Kindred
+      - Flutter
+      - Betfair
+      - Paddy Power
+      - bet365
+      - William Hill
+      - Pinnacle
+      - Bwin
+      - Betway
+      - ZEturf
+      - Genybet
+      - Parions Sport
+      - Sporting Index
+      - ATASS
+      - Mustard Systems
     zones: [france, remote_monde]
   B:
     nom: Pricing & data
@@ -134,9 +183,17 @@ cibles:
       - revenue analyst
       - analyste revenue management
       - data analyst pricing
+      - price analyst
+      - analyste prix
+      - charge de tarification
+      - chargee de tarification
+      - analyste tarification
     # Filet large : retenus aussi, mais sans le bonus "intitulé exact"
     intitules_larges:
       - pricing
+      - tarification
+      - tarifaire
+      - tarifaires
     zones: [lyon, macon, remote_france]
   C:
     nom: Revenue management
@@ -196,7 +253,8 @@ sources:
   carrieres:
     actif: true
     # Uniquement des flux publics officiels des plateformes de recrutement (jamais de HTML).
-    # plateforme : greenhouse, lever, teamtailor, jazzhr, recruiterbox, ou "aucune" (+ raison).
+    # plateforme : greenhouse, lever, teamtailor, jazzhr, recruiterbox, smartrecruiters, ashby,
+    # ou "aucune" (+ raison).
     # id : identifiant de l'entreprise sur la plateforme (visible dans l'URL de ses offres).
     entreprises:
       - {nom: Genius Sports,  plateforme: greenhouse,   id: geniussports}
@@ -204,6 +262,13 @@ sources:
       - {nom: PMU,            plateforme: teamtailor,   id: pmu}
       - {nom: Smartodds,      plateforme: jazzhr,       id: smartodds}
       - {nom: Football Radar, plateforme: recruiterbox, id: footballradar}
+      - {nom: Sportradar,     plateforme: smartrecruiters, id: sportradar}
+      - {nom: Entain,         plateforme: smartrecruiters, id: entain}
+      - {nom: Tipico,         plateforme: smartrecruiters, id: tipico}
+      - {nom: Betsson,        plateforme: greenhouse,   id: betsson}
+      - {nom: LeoVegas,       plateforme: ashby,        id: leovegasgroup}
+      - {nom: Kambi,          plateforme: teamtailor,   id: kambi}
+      - {nom: Stats Perform,  plateforme: teamtailor,   id: statsperform}
       - {nom: Betclic,             plateforme: aucune, raison: "offres publiées sur Welcome to the Jungle (exclu)"}
       - {nom: L'olivier Assurance, plateforme: aucune, raison: "offres publiées sur Welcome to the Jungle (exclu)"}
       - {nom: Superbet,            plateforme: aucune, raison: "Greenhouse Europe : API publique non accessible (401)"}
@@ -263,6 +328,8 @@ sources:
       - {title_only: "revenue",                           zones: [france], pages: 2}
       - {title_only: "yield",                             zones: [lyon, macon], pages: 1}
       - {title_only: "yield",                             zones: [france], pages: 2}
+      - {title_only: "tarification",                      zones: [lyon, macon], pages: 1}
+      - {title_only: "tarification",                      zones: [france], pages: 1}
 
   linkedin_alertes:
     # Mes propres e-mails d'alerte emploi LinkedIn, lus dans Gmail en lecture seule

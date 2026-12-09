@@ -76,3 +76,54 @@ def test_teamtailor_rss():
     assert b["titre"] == "Trader H/F" and b["date"] == "2026-12-03"
     assert b["lieu"] == "Paris, France" and b["teletravail"] == "hybride"
     assert b["description"] == "Paris sportifs"
+
+
+class _Reponse:
+    def __init__(self, donnees, statut=200):
+        self._d, self.status_code = donnees, statut
+
+    def json(self):
+        return self._d
+
+    def raise_for_status(self):
+        pass
+
+
+class _Session:
+    def __init__(self, reponses):
+        self.reponses = reponses
+
+    def get(self, url, **kw):
+        for debut, donnees in self.reponses.items():
+            if url.endswith(debut):
+                return _Reponse(donnees)
+        return _Reponse({}, 404)
+
+
+def test_smartrecruiters():
+    from veille.sources.carrieres import smartrecruiters
+    liste = {"totalFound": 2, "content": [
+        {"id": "1", "name": "Pricing Analyst", "releasedDate": "2026-12-01T10:00:00Z",
+         "location": {"city": "Vienna", "country": "at", "remote": False},
+         "typeOfEmployment": {"label": "Full-time"}},
+        {"id": "2", "name": "Trader", "releasedDate": "2026-12-02T10:00:00Z",
+         "location": {"city": "", "country": "", "remote": True}}]}
+    detail = {"jobAd": {"sections": {"a": {"text": "<p>Open to EMEA</p>"}}}}
+    bruts = smartrecruiters.recuperer("x", _Session({"/postings": liste, "/postings/2": detail}))
+    assert bruts[0]["teletravail"] == "" and bruts[0]["contrat"] == "CDI" and bruts[0]["description"] == ""
+    assert bruts[1]["teletravail"] == "total" and bruts[1]["lieu"].startswith("Remote")
+    assert "EMEA" in bruts[1]["description"] and bruts[1]["url"].endswith("/x/2")
+
+
+def test_ashby_modalite():
+    from veille.sources.carrieres import ashby
+    donnees = {"jobs": [
+        {"id": "a", "title": "Trader", "location": "Sliema, Malta", "isRemote": True,
+         "workplaceType": "Hybrid", "jobUrl": "https://jobs.ashbyhq.com/x/a", "publishedAt": "2026-12-01T00:00:00Z"},
+        {"id": "b", "title": "Odds Compiler", "location": "Europe", "isRemote": True,
+         "workplaceType": "Remote", "jobUrl": "https://jobs.ashbyhq.com/x/b"}]}
+    bruts = ashby.recuperer("x", _Session({"/x": donnees}))
+    assert bruts[0]["teletravail"] == "hybride"          # isRemote seul ne suffit pas
+    assert bruts[1]["teletravail"] == "total" and bruts[1]["lieu"] == "Remote - Europe"
+    o = carrieres._vers_offre(bruts[1], {"nom": "LeoVegas", "plateforme": "ashby", "id": "x"}, CONFIG)
+    assert o is not None and not o.remarques
