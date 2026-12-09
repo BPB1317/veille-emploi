@@ -37,19 +37,24 @@ SCHEMA = {
     "additionalProperties": False,
 }
 
-SYSTEME = """Tu résumes des offres d'emploi pour un candidat pressé, en français simple et direct.
-Les annonces sont souvent longues et verbeuses : garde seulement ce qui compte pour décider de candidater.
+SYSTEME = """Tu résumes des offres d'emploi pour un candidat, en français simple et direct.
+Les annonces sont souvent longues et verbeuses : rends-les faciles à lire sans perdre d'information utile
+pour décider de candidater.
 
 Rends un objet JSON :
-- entreprise : une phrase (25 mots max) qui présente l'entreprise : activité, taille ou notoriété si tu
-  les connais avec certitude. Si c'est un cabinet de recrutement ou une ESN qui place des consultants,
-  dis-le. Si tu ne la connais pas et que l'annonce n'en dit rien : « Entreprise non présentée dans l'annonce. »
-- enjeu : une phrase (25 mots max) : à quoi sert ce poste, quel problème il règle pour l'entreprise.
-- missions : 2 à 4 puces, 12 mots max chacune, verbes d'action, concrètes (pas de « participer à la dynamique »).
-- profil : 2 à 4 puces, 12 mots max : seulement les vraies exigences (diplôme, années d'expérience,
-  outils, langues). Ignore les qualités génériques (rigueur, curiosité, esprit d'équipe).
-- a_savoir : 0 à 3 puces courtes sur ce qui pèse dans la décision : salaire, télétravail, déplacements,
-  astreintes, horaires décalés, anglais obligatoire, mission en régie chez un client. Liste vide si rien.
+- entreprise : 1 à 3 phrases qui présentent l'entreprise : activité, taille, marché, notoriété, si
+  l'annonce le dit ou si tu le sais avec certitude. Si c'est un cabinet de recrutement ou une ESN qui
+  place des consultants, dis-le et dis ce qu'on sait du client final. Si tu ne sais rien :
+  « Entreprise non présentée dans l'annonce. »
+- enjeu : 2 ou 3 phrases : le contexte du poste (équipe, rattachement, création ou remplacement),
+  à quoi il sert, quel problème il règle pour l'entreprise.
+- missions : 4 à 8 puces, phrases courtes et concrètes (20 mots max), verbes d'action ; garde toutes
+  les missions réelles, regroupe les redites, supprime les formules creuses.
+- profil : 3 à 6 puces : diplôme, années d'expérience, outils, langues, connaissances métier ; marque
+  « (atout) » ce qui est seulement souhaité. Ignore les qualités génériques (rigueur, curiosité…).
+- a_savoir : jusqu'à 6 puces sur ce qui pèse dans la décision : salaire et variable, contrat,
+  télétravail, avantages notables, étapes du recrutement, déplacements, horaires, mission en régie,
+  incohérences de l'annonce. Liste vide si rien.
 
 Règles :
 - N'invente rien. Si l'annonce n'est qu'un extrait, résume ce qu'il y a ; une liste peut être plus courte.
@@ -203,7 +208,7 @@ def ajouter(nouveaux: dict, attente: list, resumes: dict, aujourd_hui: date | No
         lien = str(r.get("lien", ""))
         if lien.startswith("https://www.hellowork.com/"):
             propre["lien"] = lien   # page publique de l'annonce (jamais un lien de suivi)
-        propre["extrait"] = par_id.get(ident, {}).get("extrait", False)
+        propre["extrait"] = bool(r.get("extrait", par_id.get(ident, {}).get("extrait", False)))
         propre["fait_le"] = jour
         for i in par_id.get(ident, {}).get("ids", [ident]):
             resumes[i] = propre
