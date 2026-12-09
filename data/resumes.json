@@ -468,7 +468,8 @@
   ],
   "lien": "https://www.hellowork.com/fr-fr/emplois/81228148.html",
   "extrait": false,
-  "fait_le": "2026-12-09"
+  "fait_le": "2026-12-09",
+  "envoye": true
  },
  "hellowork-513657588d63": {
   "entreprise": "ASI : ESN (société de services informatiques) ; le poste peut s'exercer chez un client.",
@@ -492,7 +493,8 @@
   ],
   "lien": "https://www.hellowork.com/fr-fr/emplois/85742090.html",
   "extrait": false,
-  "fait_le": "2026-12-09"
+  "fait_le": "2026-12-09",
+  "envoye": true
  },
  "hellowork-616e74544935": {
   "entreprise": "JEMS : ESN spécialisée dans la data, plus de 900 consultants placés chez de grands comptes.",
@@ -522,7 +524,8 @@
    "Annonce introuvable sur HelloWork le 09/12 : probablement retirée"
   ],
   "extrait": false,
-  "fait_le": "2026-12-09"
+  "fait_le": "2026-12-09",
+  "envoye": true
  },
  "lever-winamax-fb0f27fa-4f6e-4389-8cb6-aeb372e6f932": {
   "entreprise": "Winamax : leader français du poker et des paris sportifs en ligne, 600 000 parieurs par mois.",
