@@ -28,7 +28,7 @@ def cle_entreprise(nom: str) -> str:
 
 
 def _mots_lieu(lieu: str) -> set:
-    return {m for m in normaliser(lieu).split() if m not in _BRUIT_LIEU and not m.isdigit() and len(m) > 1}
+    return {m for m in normaliser(lieu).split() if m not in _BRUIT_LIEU and not any(c.isdigit() for c in m) and len(m) > 1}
 
 
 def meme_lieu(a, b, distance_max: float) -> bool:
