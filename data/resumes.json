@@ -1,37 +1,51 @@
 {
  "adzuna-5985723015": {
-  "entreprise": "Free-Work (site d'emploi IT), pour une entreprise française reconnue de la santé.",
-  "enjeu": "Faire le lien entre métiers, processus et données pour modéliser un processus existant.",
+  "entreprise": "Free-Work (site d'emploi IT) relaie l'annonce pour une entreprise française reconnue de la santé. C'est très probablement le même poste que l'annonce JEMS (même texte).",
+  "enjeu": "Le poste fait le pont entre les métiers, les processus et la data, avec un état d'esprit « produit ». Il doit modéliser et mettre en place un processus métier à partir des documents et tableaux de bord existants.",
   "missions": [
-   "Analyser les documents et tableaux de bord existants",
-   "Modéliser et mettre en place un processus métier"
+   "Analyser les documents, données et tableaux de bord existants",
+   "Formaliser et cartographier les processus métier",
+   "Concevoir et implémenter les modèles de données",
+   "Définir et suivre les KPI des processus"
   ],
   "profil": [
-   "Data analyst confirmé, esprit « produit »"
+   "Data analyst confirmé (6 ans minimum selon l'annonce JEMS)",
+   "Power BI, SQL, modélisation de données",
+   "Anglais (selon l'annonce JEMS)"
   ],
   "a_savoir": [
-   "CDI à Lyon"
+   "CDI à Lyon",
+   "Doublon probable de l'offre JEMS (50–58 k€)"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "adzuna-5987176050": {
-  "entreprise": "JEMS : ESN spécialisée dans la data, plus de 900 consultants placés chez de grands comptes.",
-  "enjeu": "Analyser les données d'une entreprise cliente en tant que consultant JEMS.",
+  "entreprise": "JEMS est une ESN spécialisée dans la data, qui se présente comme « le premier industriel de la donnée en Europe », avec plus de 900 consultants chez de grands clients. Ici, le client est une entreprise française reconnue du secteur de la santé.",
+  "enjeu": "Le consultant fait le pont entre les métiers, les processus et la data, avec un état d'esprit « produit ». Il doit modéliser et mettre en place un processus métier à partir des documents et tableaux de bord existants.",
   "missions": [
-   "Exploiter et analyser les données du client"
+   "Analyser les documents, données et tableaux de bord existants",
+   "Clarifier et formaliser les processus métier ; les cartographier",
+   "Relier les processus aux données disponibles",
+   "Concevoir et implémenter les modèles de données",
+   "Définir et suivre les KPI des processus",
+   "Traduire les tableaux de bord en enseignements business et repérer les blocages"
   ],
   "profil": [
-   "Expérience confirmée en data analyse"
+   "Bac +5 école d'ingénieur ou université technique",
+   "6 ans minimum comme data analyst ou analytics engineer",
+   "Power BI, SQL, modélisation de données, cartographie de processus",
+   "Anglais obligatoire"
   ],
   "a_savoir": [
-   "50–58 k€ brut annuel, CDI",
-   "Mission chez un client (régie)"
+   "50–58 k€ brut annuel, CDI à Lyon",
+   "Télétravail occasionnel seulement",
+   "Mission chez le client (régie)",
+   "Probablement le même poste que l'annonce Free-Work « santé »"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86048675.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5988266439": {
   "entreprise": "C.H. Robinson : groupe américain, l'un des plus grands commissionnaires de transport au monde.",
@@ -49,50 +63,66 @@
   "envoye": true
  },
  "adzuna-5988281266": {
-  "entreprise": "Alboran : groupe hôtelier français créé en 2016, en forte croissance, qui exploite des hôtels sous grandes marques.",
-  "enjeu": "Piloter les revenus de plusieurs hôtels du groupe.",
+  "entreprise": "Alboran est un groupe hôtelier français créé en 2016 par des hôteliers, en forte croissance. Il exploite des hôtels sous de grandes marques mondiales, en propriété ou pour le compte de tiers.",
+  "enjeu": "Le groupe cherche un revenue manager qui pilote les revenus de plusieurs de ses hôtels.",
   "missions": [
-   "Fixer les prix de plusieurs hôtels"
+   "Fixer et ajuster les prix de plusieurs hôtels",
+   "Suivre la performance de chaque établissement (détail coupé dans l'extrait)"
   ],
-  "profil": [],
+  "profil": [
+   "Expérience en revenue management hôtelier (implicite ; non détaillé dans l'extrait)"
+  ],
   "a_savoir": [
-   "Paris, télétravail partiel"
+   "Paris, télétravail partiel",
+   "Annonce introuvable sur HelloWork : seul un court extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "adzuna-5989200148": {
-  "entreprise": "Entreprise non présentée dans l'annonce (gestionnaire de résidences).",
-  "enjeu": "Optimiser le chiffre d'affaires et la rentabilité d'un portefeuille de résidences.",
+  "entreprise": "Même poste que l'annonce Michael Page « Revenue Manager » à Paris : un acteur international de l'hôtellerie et des résidences urbaines, avec plusieurs centaines d'établissements.",
+  "enjeu": "Rattaché à la Direction Revenue Management, le poste est responsable du chiffre d'affaires et de la rentabilité d'un portefeuille de résidences.",
   "missions": [
-   "Définir la stratégie de prix et de distribution",
-   "Analyser les performances et les tendances du marché",
-   "Ajuster les prix selon la demande, la concurrence et les événements locaux"
+   "Définir et piloter la stratégie de prix et de distribution des établissements",
+   "Analyser les performances, les tendances de marché et les indicateurs clés",
+   "Ajuster prix et conditions de vente selon la demande, la concurrence et les événements locaux",
+   "Construire et challenger forecast, budget et business plan",
+   "Animer les revues de performance avec les directeurs d'établissement",
+   "Optimiser la distribution en ligne et le mix de canaux"
   ],
-  "profil": [],
+  "profil": [
+   "Bac +5 en hôtellerie, tourisme, commerce ou finance",
+   "2 ans d'expérience minimum en revenue management hôtelier",
+   "Indicateurs hôteliers et yield management",
+   "Excel avancé et outils de revenue management",
+   "Anglais professionnel indispensable"
+  ],
   "a_savoir": [
-   "42–47 k€ brut annuel",
-   "Paris, télétravail partiel"
+   "42–47 k€ brut annuel, plus variable, 13e et 14e mois",
+   "CDI à Paris, télétravail partiel",
+   "Doublon : même annonce que la suivante (Michael Page)"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86221029.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5989212430": {
-  "entreprise": "C.H. Robinson : groupe américain, l'un des plus grands commissionnaires de transport au monde.",
-  "enjeu": "Établir les prix du fret aérien au sein de l'équipe européenne.",
+  "entreprise": "C.H. Robinson est un groupe américain centenaire, l'un des plus grands commissionnaires de transport au monde.",
+  "enjeu": "Le poste rejoint l'équipe européenne de cotation du fret aérien : établir les prix des expéditions proposés aux clients.",
   "missions": [
-   "Coter les expéditions de fret aérien"
+   "Coter les expéditions de fret aérien pour les clients",
+   "Travailler avec l'équipe européenne Air Pricing (détail coupé dans l'extrait)"
   ],
-  "profil": [],
+  "profil": [
+   "Profil non détaillé dans l'extrait"
+  ],
   "a_savoir": [
    "26,9–51,6 k€ brut annuel",
-   "Paris, télétravail partiel, temps plein"
+   "Paris, télétravail partiel, temps plein",
+   "Annonce introuvable sur HelloWork : seul un court extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "adzuna-5989547738": {
   "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
@@ -143,194 +173,268 @@
   "envoye": true
  },
  "adzuna-5990054692": {
-  "entreprise": "Mercuri Urval : cabinet de recrutement de cadres ; client non nommé.",
-  "enjeu": "Piloter les prix et la performance commerciale d'une entreprise cliente.",
+  "entreprise": "Mercuri Urval est un cabinet international de recrutement de cadres et de dirigeants. Le client final n'est pas nommé.",
+  "enjeu": "Le client cherche un manager pour piloter ses prix et sa performance commerciale (détail coupé dans l'extrait).",
   "missions": [
-   "Définir la politique de prix",
-   "Suivre la performance commerciale"
+   "Définir et piloter la politique de prix",
+   "Suivre et améliorer la performance commerciale"
   ],
-  "profil": [],
+  "profil": [
+   "Poste de manager (détail coupé dans l'extrait)"
+  ],
   "a_savoir": [
-   "CDI dans le Rhône, poste de manager"
+   "CDI dans le Rhône",
+   "Annonce introuvable sur HelloWork : seul un court extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "adzuna-5990405441": {
-  "entreprise": "Sysco France (ex-Brake) : filiale du leader mondial de la distribution alimentaire pour la restauration.",
-  "enjeu": "Améliorer la rentabilité grâce à une meilleure connaissance des prix du marché et des concurrents.",
+  "entreprise": "Sysco France (ex-Brake) est la filiale française du numéro un mondial de la distribution alimentaire pour la restauration. Elle livre la restauration commerciale, la restauration collective et les grands comptes.",
+  "enjeu": "Le poste renforce l'« intelligence prix » de la direction Pricing & Revenue Management France & Belgique : savoir où se situent les prix de Sysco face aux concurrents, et doter l'équipe de méthodes et d'outils pour fixer les bons prix. C'est un rôle transverse, sur toutes les catégories de produits et tous les segments clients.",
   "missions": [
-   "Construire des benchmarks de prix concurrentiels",
-   "Intégrer des méthodes de pricing dans les outils",
-   "Analyser le marché sur toutes les catégories de produits"
+   "Piloter la veille concurrentielle : collecter et restituer les prix et promotions des concurrents",
+   "Suivre le positionnement prix de Sysco par segment et canal, et alerter sur les écarts",
+   "Analyser l'élasticité et la sensibilité prix des clients",
+   "Challenger les stratégies de prix, remises et conditions commerciales",
+   "Concevoir les règles de pricing : corridors de prix, paliers, répercussion des coûts d'achat",
+   "Construire des outils de simulation prix / volume / marge / mix en Excel et Python",
+   "Être l'expert métier des projets d'automatisation et de modèles de pricing",
+   "Préparer les campagnes tarifaires avec Commerce, IT, Digital et Régions, et mesurer leur impact"
   ],
-  "profil": [],
+  "profil": [
+   "Bac +5 (école de commerce, ingénieur ou université)",
+   "2 ans minimum en pricing, revenue management, analytics, finance ou BI",
+   "Expérience de modélisation des leviers prix, volume, marge et mix",
+   "Excel avancé (Power Query, tableaux croisés dynamiques)",
+   "Python (pandas, numpy) (atout)"
+  ],
   "a_savoir": [
-   "CDI à Limonest, direction Pricing & Revenue Management France-Belgique"
+   "CDI à Limonest, télétravail 2 jours par semaine",
+   "Salaire non indiqué : fixe + prime, intéressement, RTT, titres-restaurant",
+   "3 entretiens : téléphone avec un recruteur, manager, puis RH"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86040234.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5990405526": {
-  "entreprise": "Opteven : assureur spécialisé dans l'assistance et la garantie automobile, basé à Villeurbanne.",
-  "enjeu": "Fixer des prix rentables et compétitifs pour les produits d'Opteven (remplacement d'un départ).",
+  "entreprise": "Opteven est un assureur lyonnais spécialisé dans la garantie et l'assistance automobile, qui vend aux particuliers et aux professionnels.",
+  "enjeu": "Poste à pourvoir en remplacement, à la Direction des Risques. Le chargé de pricing construit la stratégie tarifaire des produits : des prix rentables, compétitifs et adaptés aux clients, en lien avec les équipes commerciales, marketing et finance.",
   "missions": [
-   "Suivre les indicateurs de pricing : rentabilité, positionnement",
-   "Aligner les prix sur les objectifs de rentabilité",
-   "Travailler avec les équipes commerciales, marketing et finance"
+   "Suivre les indicateurs du pricing : rentabilité, positionnement concurrentiel, volume de souscriptions",
+   "Construire des modèles pour simuler l'impact des changements de prix",
+   "Tester des scénarios de prix par segment, produit et canal",
+   "Faire des recommandations chiffrées pour les lancements et ajustements de tarifs",
+   "Présenter les analyses sous PowerPoint pour la décision",
+   "Participer à la construction des offres commerciales",
+   "Vérifier la cohérence des prix dans les outils et documents clients, et le montage juridique et fiscal des produits"
   ],
-  "profil": [],
+  "profil": [
+   "Bac +5 en économie, économétrie ou actuariat",
+   "3 ans d'expérience minimum (l'en-tête dit 2 à 5 ans)",
+   "Techniques de pricing, modélisation financière, analyse de données",
+   "Excel, Tableau, R",
+   "Connaissance des marchés B2B et B2C, idéalement assurance ou services (atout)"
+  ],
   "a_savoir": [
-   "Rattaché à la Direction des Risques"
+   "CDI à Villeurbanne, jusqu'à 10 jours de télétravail par mois",
+   "Salaire non indiqué ; titres-restaurant 9,50 €, mutuelle et transports pris en charge à 90 %",
+   "Recrutement : téléphone, puis entretien avec le manager ; réponse sous 15 jours",
+   "Attention : Opteven publie aussi un stage au même intitulé"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/85390835.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5990508525": {
-  "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
-  "enjeu": "Même poste que l'autre annonce act digital « Data Analyst confirmé » à Lyon, publié deux fois.",
+  "entreprise": "act digital est un groupe international de conseil et d'ingénierie numérique (développement, cybersécurité, data, cloud, IA), présent dans 12 pays avec plus de 7 000 salariés.",
+  "enjeu": "C'est le même poste de data analyst confirmé que l'autre annonce act digital à Lyon, publié une deuxième fois.",
   "missions": [
    "Analyser les données d'un client",
-   "Créer des tableaux de bord"
-  ],
-  "profil": [],
-  "a_savoir": [
-   "Doublon probable de l'offre act digital ci-dessus"
-  ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
- },
- "adzuna-5990509398": {
-  "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
-  "enjeu": "Mission longue de data analyst chez un client, autour du pilotage de la performance.",
-  "missions": [
-   "Recueillir les besoins des métiers",
-   "Structurer et analyser les données",
    "Créer et faire évoluer des tableaux de bord"
   ],
-  "profil": [],
+  "profil": [
+   "Data analyst confirmé"
+  ],
   "a_savoir": [
-   "CDI, mission chez un client (régie)"
+   "Doublon de l'offre act digital ci-dessus"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5990509398": {
+  "entreprise": "act digital est un groupe international de conseil et d'ingénierie numérique, présent dans 12 pays avec plus de 7 000 salariés. Il place des consultants chez ses clients.",
+  "enjeu": "Mission longue chez un client, pour renforcer une équipe data tournée vers le pilotage de la performance.",
+  "missions": [
+   "Recueillir et analyser les besoins des équipes métier",
+   "Structurer et analyser les données pour en tirer des informations utiles",
+   "Concevoir et faire évoluer des tableaux de bord et reportings",
+   "Développer des analyses (détail coupé dans l'extrait)"
+  ],
+  "profil": [
+   "Data analyst confirmé (détail coupé dans l'extrait)"
+  ],
+  "a_savoir": [
+   "CDI à Lyon, mission chez un client (régie)",
+   "Publié deux fois (voir l'annonce « jobPosting »)",
+   "Seul un court extrait est disponible"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5991629503": {
-  "entreprise": "Michael Page (cabinet de recrutement), pour un groupe international d'hôtels et de résidences urbaines.",
-  "enjeu": "Augmenter les revenus d'un portefeuille d'établissements.",
+  "entreprise": "Michael Page, cabinet de recrutement, pour un acteur international de l'hôtellerie et des résidences urbaines (plusieurs centaines d'établissements).",
+  "enjeu": "Rattaché à la Direction Revenue Management, le poste renforce l'équipe : il est responsable du chiffre d'affaires et de la rentabilité d'un portefeuille de résidences.",
   "missions": [
-   "Optimiser le chiffre d'affaires de plusieurs établissements"
+   "Définir et piloter la stratégie de prix et de distribution des établissements",
+   "Analyser les performances, les tendances de marché et les indicateurs clés",
+   "Ajuster prix et conditions de vente selon la demande, la concurrence et les événements locaux",
+   "Construire et challenger forecast, budget et business plan",
+   "Animer les revues de performance avec les directeurs d'établissement",
+   "Optimiser la distribution en ligne et le mix de canaux"
   ],
   "profil": [
-   "Revenue manager expérimenté"
+   "Bac +5 en hôtellerie, tourisme, commerce ou finance",
+   "2 ans d'expérience minimum en revenue management hôtelier",
+   "Indicateurs hôteliers et yield management",
+   "Excel avancé et outils de revenue management",
+   "Anglais professionnel indispensable",
+   "Gestion d'un portefeuille multi-établissements (atout)"
   ],
   "a_savoir": [
-   "Paris, télétravail partiel, CDI"
+   "42–47 k€ brut annuel, plus variable, 13e et 14e mois",
+   "CDI à Paris, télétravail partiel",
+   "L'en-tête dit « débutants acceptés », le texte demande de l'expérience"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86221029.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5992558137": {
-  "entreprise": "SOHOMA : groupe hôtelier français, plus de 1 500 salariés.",
-  "enjeu": "Maximiser les revenus de plusieurs hôtels du groupe depuis Paris.",
+  "entreprise": "SOHOMA est un groupe hôtelier français de plus de 1 500 salariés.",
+  "enjeu": "Le groupe cherche un revenue manager qui gère plusieurs hôtels depuis Paris, pour en maximiser les revenus.",
   "missions": [
-   "Fixer les prix de plusieurs hôtels"
+   "Fixer et ajuster les prix de plusieurs hôtels du groupe",
+   "Suivre la performance commerciale de chaque établissement"
   ],
-  "profil": [],
+  "profil": [
+   "Expérience en revenue management hôtelier (implicite ; non détaillé dans l'extrait)"
+  ],
   "a_savoir": [
    "Paris, télétravail partiel",
-   "Le même poste est aussi proposé à Lyon"
+   "Le même poste est proposé à Lyon",
+   "Annonce introuvable sur HelloWork : seul un court extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "adzuna-5992566687": {
-  "entreprise": "SOHOMA : groupe hôtelier français, plus de 1 500 salariés.",
-  "enjeu": "Maximiser les revenus de plusieurs hôtels du groupe depuis Lyon.",
+  "entreprise": "SOHOMA est un groupe hôtelier français de plus de 1 500 salariés.",
+  "enjeu": "Le groupe cherche un revenue manager qui gère plusieurs hôtels depuis Lyon, pour en maximiser les revenus.",
   "missions": [
-   "Fixer les prix de plusieurs hôtels"
+   "Fixer et ajuster les prix de plusieurs hôtels du groupe",
+   "Suivre la performance commerciale de chaque établissement"
   ],
-  "profil": [],
+  "profil": [
+   "Expérience en revenue management hôtelier (implicite ; non détaillé dans l'extrait)"
+  ],
   "a_savoir": [
-   "Le même poste est aussi proposé à Paris"
+   "Le même poste est proposé à Paris",
+   "Annonce introuvable sur HelloWork : seul un court extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "adzuna-5992910488": {
-  "entreprise": "Annonce publiée par un site d'emploi pour un groupe hôtelier multi-enseignes, non nommé.",
-  "enjeu": "Optimiser le chiffre d'affaires d'un portefeuille d'hôtels au sein d'une équipe Revenue Management à Lyon.",
+  "entreprise": "Annonce relayée par Direct Emploi pour un groupe hôtelier multi-enseignes non nommé, qui exploite des hôtels sous plusieurs marques nationales et internationales. Le même texte est publié par le cabinet Michael Page.",
+  "enjeu": "Renforcer l'équipe Revenue Management basée à Lyon avec un profil en début de carrière. Il s'agit d'augmenter le chiffre d'affaires d'un portefeuille d'hôtels de plusieurs marques.",
   "missions": [
-   "Piloter les prix de plusieurs hôtels",
-   "Analyser la demande et la concurrence"
+   "Analyser revenus, taux d'occupation et tendances de réservation",
+   "Fixer et ajuster prix, restrictions et disponibilités selon la demande",
+   "Suivre les canaux de distribution et la cohérence des offres",
+   "Construire des prévisions de revenus et expliquer les écarts",
+   "Préparer des reportings réguliers",
+   "Repérer les leviers de croissance à l'échelle de plusieurs marques"
   ],
   "profil": [
-   "1 à 2 ans d'expérience en revenue management"
+   "1 à 2 ans d'expérience en revenue management",
+   "Maîtrise de la tarification et des prévisions",
+   "Outils de reporting et de gestion tarifaire",
+   "Anglais (indiqué sur l'annonce Michael Page)"
   ],
   "a_savoir": [
-   "Environnement multi-sites"
+   "40–45 k€ brut annuel selon l'annonce Michael Page",
+   "Poste adapté à un début de carrière, environnement multi-sites",
+   "L'annonce Michael Page équivalente indique Paris 8e : lieu à vérifier"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/85464944.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5993055140": {
-  "entreprise": "Cabinet de recrutement ou société de conseil multi-secteurs ; client final non nommé.",
-  "enjeu": "Analyser de gros volumes de données pour aider un client à décider.",
+  "entreprise": "Annonce d'un cabinet de recrutement ou d'une société de conseil multi-secteurs (automobile, aéronautique, énergie, banque…). Le client final n'est pas nommé.",
+  "enjeu": "Poste de data analyst chez un client, à pourvoir dès que possible : transformer de gros volumes de données en analyses exploitables.",
   "missions": [
-   "Collecter, traiter et analyser des données volumineuses"
-  ],
-  "profil": [],
-  "a_savoir": [
-   "45–55 k€ brut annuel, CDI à Lyon",
-   "Poste chez un client (secteur non précisé)"
-  ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
- },
- "adzuna-5993730502": {
-  "entreprise": "Craftman data : société de prestation data ; client non nommé (« Analytics Factory »).",
-  "enjeu": "Analyser l'efficacité des promotions commerciales d'un grand client.",
-  "missions": [
-   "Analyser les engagements promotionnels",
-   "Requêter en SQL sur BigQuery"
+   "Collecter, traiter et analyser des données volumineuses",
+   "Produire des analyses pour les équipes du client (détail coupé dans l'extrait)"
   ],
   "profil": [
-   "Senior, SQL et BigQuery"
+   "Profil non détaillé dans l'extrait"
   ],
   "a_savoir": [
-   "Mission jusqu'au 31/12/2027",
-   "2 jours par semaine sur site à Massy (télétravail total à confirmer)"
+   "45–55 k€ brut annuel, CDI à Lyon",
+   "Poste chez un client (secteur non précisé)",
+   "Seul un court extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5993730502": {
+  "entreprise": "Craftman data est une société de prestation data. Le client, non nommé, a une « Analytics Factory » qui produit les services analytiques de ses métiers.",
+  "enjeu": "Mission de data analyst pour optimiser les engagements promotionnels du client : mesurer ce que rapportent ses promotions.",
+  "missions": [
+   "Analyser l'efficacité des engagements promotionnels",
+   "Requêter et analyser les données en SQL sur BigQuery",
+   "Fournir des analyses fiables aux équipes métier"
+  ],
+  "profil": [
+   "Profil senior",
+   "SQL et BigQuery"
+  ],
+  "a_savoir": [
+   "Mission (CDD) jusqu'au 31/12/2027, démarrage dès que possible",
+   "2 jours par semaine sur site à Massy ; télétravail total à confirmer",
+   "Seul un court extrait est disponible"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5994621576": {
-  "entreprise": "DomusVi : groupe privé de maisons de retraite (Ehpad) et de résidences seniors.",
-  "enjeu": "Malgré l'intitulé, un poste surtout d'analyse métier et de tableaux de bord, au service de l'équipe Pricing.",
+  "entreprise": "DomusVi est un groupe privé de maisons de retraite (Ehpad), de résidences seniors et d'aide à domicile.",
+  "enjeu": "Malgré l'intitulé, c'est surtout un poste d'analyste métier et BI au sein de la Direction Commercial et Marketing, sous la Responsable Pricing. Il doit améliorer les processus et la performance, et outiller les décisions.",
   "missions": [
-   "Recueillir les besoins des métiers",
-   "Rédiger des spécifications pour les équipes techniques",
-   "Produire des tableaux de bord d'aide à la décision"
+   "Recueillir les besoins des métiers et repérer les axes d'amélioration",
+   "Rédiger des spécifications fonctionnelles et des cahiers des charges pour les équipes techniques",
+   "Analyser les données et produire des tableaux de bord d'aide à la décision",
+   "Définir et suivre les KPI ; modéliser les processus et parcours",
+   "Piloter ou accompagner des projets de transformation et la conduite du changement",
+   "Mesurer les résultats et proposer des actions correctives"
   ],
-  "profil": [],
+  "profil": [
+   "Expérience en BI et en revenue management (années non précisées)",
+   "Excel avancé (VBA, macros), Power BI ou Tableau, SQL",
+   "Outils de gestion de projet",
+   "Expérience dans le secteur (atout)"
+  ],
   "a_savoir": [
-   "Suresnes, télétravail partiel, CDI",
+   "45 k€ fixe + 5 k€ de prime sur objectifs, CDI à Suresnes",
+   "Télétravail 2 jours par semaine après la période d'essai",
    "Plus proche d'un business analyst que d'un revenue manager"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86238271.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "adzuna-5995286005": {
   "entreprise": "Electra : opérateur européen de bornes de recharge rapide, 300 salariés dans 10 pays.",
@@ -350,55 +454,70 @@
   "envoye": true
  },
  "adzuna-5995414742": {
-  "entreprise": "Collective.work : plateforme de missions freelance ; client final non nommé.",
-  "enjeu": "Fournir à une direction financière des rapports Power BI sur son activité.",
+  "entreprise": "Collective.work est une plateforme de missions freelance ; le client est la direction financière d'une entreprise non nommée.",
+  "enjeu": "Le client veut mettre à disposition plusieurs rapports Power BI sur son activité (recouvrement, facturation, contrôle de gestion), en confiant aussi l'écriture des requêtes.",
   "missions": [
-   "Construire des rapports Power BI (recouvrement, facturation…)",
-   "Écrire les requêtes de données"
+   "Construire des rapports Power BI pour la direction financière",
+   "Écrire en autonomie les requêtes de données sous-jacentes",
+   "Organiser et synthétiser les données avec des méthodes statistiques"
   ],
   "profil": [
+   "Niveau junior",
    "Power BI et SQL, en autonomie"
   ],
   "a_savoir": [
-   "Mission freelance (niveau junior)"
+   "Mission freelance, pas un salariat",
+   "Lyon ; seul un court extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "adzuna-5996058649": {
-  "entreprise": "Holenek Ingénierie : société de conseil qui place des consultants ; client final dans les paris sportifs.",
-  "enjeu": "Transformer les données d'un opérateur de paris sportifs en analyses utiles aux métiers.",
+  "entreprise": "Holenek Ingénierie est une société de conseil qui place des consultants. Le client final est un acteur des paris sportifs.",
+  "enjeu": "Le consultant renforce l'équipe data du client : il transforme ses données (CRM et autres) en analyses et solutions utiles aux métiers.",
   "missions": [
-   "Cadrer les besoins métier avec le client",
-   "Explorer des données variées (CRM…)",
-   "Construire des analyses et des modèles"
-  ],
-  "profil": [],
-  "a_savoir": [
-   "45–50 k€ brut annuel, CDI à Paris",
-   "Mission chez le client (régie)"
-  ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
- },
- "adzuna-5996134523": {
-  "entreprise": "Electra : opérateur européen de bornes de recharge rapide, 300 salariés dans 10 pays.",
-  "enjeu": "Fixer les prix de la recharge pour accompagner la croissance du réseau.",
-  "missions": [
-   "Analyser et fixer les tarifs de recharge"
+   "Cadrer les besoins métier avec les équipes du client et les traduire en besoins data",
+   "Explorer et exploiter des données variées (CRM…)",
+   "Construire des analyses et des modèles (détail coupé dans l'extrait)"
   ],
   "profil": [
-   "Profil senior"
+   "Profil data scientist (détail coupé dans l'extrait)"
   ],
   "a_savoir": [
-   "Paris, télétravail partiel, CDI",
-   "Environnement international (anglais probable)"
+   "45–50 k€ brut annuel, CDI à Paris",
+   "Mission chez le client (régie), dans les paris sportifs",
+   "Annonce introuvable sur HelloWork : seul un court extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5996134523": {
+  "entreprise": "Electra est un opérateur de bornes de recharge rapide pour véhicules électriques, créé en 2021. Il compte plus de 300 salariés dans 10 pays et a levé plus d'un milliard d'euros.",
+  "enjeu": "L'équipe Pricing & Roaming du siège à Paris construit les algorithmes qui fixent les prix de la recharge dans chaque pays. Le poste développe un moteur de prix dynamique, mesure l'effet de chaque changement et garantit que les prix affichés sont justes.",
+  "missions": [
+   "Concevoir des algorithmes de prix par pays : élasticité, optimisation",
+   "Construire la chaîne complète, des données d'entrée aux prix publiés",
+   "Mesurer l'effet des changements de prix sur volumes, revenus et marge",
+   "Produire analyses et recommandations pour les équipes pays et la direction",
+   "Garantir les prix affichés et facturés, détecter et corriger les anomalies"
+  ],
+  "profil": [
+   "3 à 5 ans en pricing, revenue management, économie ou data",
+   "Solide formation quantitative (économie, statistiques, ingénierie)",
+   "Statistiques et mesure d'effet causal d'un changement de prix",
+   "Python bon niveau ; R et SQL (atout)",
+   "Français et anglais courants",
+   "Connaissance de la mobilité électrique ; conseil ou stratégie (atout)"
+  ],
+  "a_savoir": [
+   "CDI à Paris 2e, télétravail 2 jours par semaine",
+   "Salaire non indiqué : fixe + variable trimestriel",
+   "25 jours de congés + 12 RTT, titres-restaurant 10 €/jour",
+   "Annonce en anglais ; candidature sur le site d'Electra"
+  ],
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86323610.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "apec-4b3ff413d93c": {
   "entreprise": "Free-Work (site d'emploi IT), pour une entreprise française reconnue de la santé.",
@@ -419,17 +538,16 @@
  },
  "apec-9f4040453d11": {
   "entreprise": "Entreprise non présentée dans l'annonce.",
-  "enjeu": "Data analyst confirmé à Lyon, sans détail dans l'alerte.",
+  "enjeu": "Poste de data analyst confirmé à Lyon, sans détail dans l'alerte APEC.",
   "missions": [],
   "profil": [
    "Expérience confirmée"
   ],
   "a_savoir": [
-   "CDI ; alerte sans texte, voir l'annonce"
+   "CDI ; l'APEC bloque la lecture automatique, voir l'annonce"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "apec-fbfcdbb7d474": {
   "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
@@ -448,53 +566,55 @@
   "envoye": true
  },
  "hellowork-1a78ec6c9d08": {
-  "entreprise": "PwC : l'un des quatre grands cabinets mondiaux d'audit et de conseil ; pôle Deals d'environ 300 personnes.",
-  "enjeu": "Éclairer les rachats et cessions d'entreprises par l'analyse de leurs données, dans l'équipe Deal Analytics.",
+  "entreprise": "PwC est l'un des quatre grands cabinets mondiaux d'audit et de conseil. Son pôle Deals (fusions-acquisitions), environ 300 personnes en France, accompagne rachats, cessions et restructurations.",
+  "enjeu": "L'équipe Deal Analytics, en fort développement, éclaire les opérations de rachat et de cession par l'analyse des données des entreprises concernées. Les projets durent 4 à 8 semaines, au rythme des deals.",
   "missions": [
    "Analyser rentabilité et performance à partir des données de transactions",
-   "Croiser avec des données externes, faire de la dataviz",
-   "Projets courts de 4 à 8 semaines, au rythme des deals"
+   "Faire des analyses prédictives",
+   "Croiser avec des données externes et faire de la dataviz",
+   "Participer au développement de l'équipe, à la formation et à des événements"
   ],
   "profil": [
-   "Bac +5 ingénieur ou commerce, spécialité data",
+   "Bac +5 école d'ingénieur ou de commerce, spécialité data",
    "Bases en finance d'entreprise",
-   "Excel, Power Query/Pivot, Power BI ou Tableau, Alteryx",
+   "Excel, Power Query/Power Pivot, Power BI ou Tableau",
+   "Alteryx (appétence demandée)",
    "Très bon anglais (test en ligne)"
   ],
   "a_savoir": [
-   "Salaire non communiqué (HelloWork estime 36–56 k€)",
-   "Télétravail possible ; 2 entretiens sur place avec étude de cas",
-   "Vérification des antécédents du CV"
+   "CDI à Lyon ; salaire non communiqué (HelloWork estime 36–56 k€)",
+   "Télétravail possible ; mobilité internationale après 12 mois",
+   "Recrutement : test d'anglais, RH, 2 entretiens sur place avec étude de cas, vérification du CV"
   ],
   "lien": "https://www.hellowork.com/fr-fr/emplois/81228148.html",
   "extrait": false,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "hellowork-513657588d63": {
-  "entreprise": "ASI : ESN (société de services informatiques) ; le poste peut s'exercer chez un client.",
-  "enjeu": "Construire et administrer les tableaux de bord Power BI des équipes métier, et les former.",
+  "entreprise": "ASI est une ESN (société de services informatiques) avec une agence à Lyon ; le poste peut s'exercer chez un client. L'annonce met en avant des projets d'IA générative et des équipes pluridisciplinaires.",
+  "enjeu": "Le poste consiste à construire et administrer les tableaux de bord Power BI des équipes métier, à les former et à les accompagner au quotidien.",
   "missions": [
-   "Créer tableaux de bord, modèles sémantiques et KPI Power BI",
-   "Administrer Power BI : espaces, droits, sécurité",
-   "Recueillir les besoins des métiers",
-   "Former les utilisateurs et assurer le support BI"
+   "Créer tableaux de bord, modèles sémantiques et KPI dans Power BI",
+   "Administrer Power BI : espaces de travail, droits, sécurité",
+   "Recueillir et formaliser les besoins des métiers",
+   "Former les utilisateurs et animer des ateliers",
+   "Assurer le support fonctionnel BI",
+   "Améliorer les jeux de données certifiés"
   ],
   "profil": [
-   "Bac +5 informatique",
-   "1 à 3 ans en data analyse sur Power BI",
-   "Power BI avancé, SQL, Excel avancé",
-   "Atouts : DAX, Power Query, SAP"
+   "Bac +5 informatique ou équivalent",
+   "1 à 3 ans comme data analyst sur Power BI",
+   "Power BI avancé, modélisation décisionnelle, SQL, Excel avancé",
+   "SAP, DAX avancé, Power Query, gouvernance des données (atout)"
   ],
   "a_savoir": [
-   "39–44 k€ brut annuel, CDI, télétravail partiel",
-   "Marqué « temps partiel » et « 7 ans d'expérience » : contradictoire avec le texte, à vérifier",
-   "3 entretiens, environ 3 semaines"
+   "39–44 k€ brut annuel, CDI à Lyon, télétravail partiel",
+   "Incohérences de l'annonce : « temps partiel » et « 7 ans d'expérience » dans l'en-tête, à vérifier",
+   "3 entretiens en environ 3 semaines : recruteur, business manager, directeur d'agence"
   ],
   "lien": "https://www.hellowork.com/fr-fr/emplois/85742090.html",
   "extrait": false,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "hellowork-616e74544935": {
   "entreprise": "JEMS : ESN spécialisée dans la data, plus de 900 consultants placés chez de grands comptes.",
@@ -514,52 +634,56 @@
   "envoye": true
  },
  "hellowork-b4c259deef20": {
-  "entreprise": "ARC Europe : réseau européen d'assistance automobile.",
-  "enjeu": "Data analyst rattaché à la finance, à Lyon 9e.",
+  "entreprise": "ARC Europe est un réseau européen d'assistance automobile (dépannage).",
+  "enjeu": "Poste de data analyst rattaché à la finance, à Lyon 9e.",
   "missions": [
    "Analyser les données financières"
   ],
-  "profil": [],
+  "profil": [
+   "Non disponible"
+  ],
   "a_savoir": [
    "Annonce introuvable sur HelloWork le 09/12 : probablement retirée"
   ],
-  "extrait": false,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "extrait": true,
+  "fait_le": "2026-12-09"
  },
  "lever-winamax-fb0f27fa-4f6e-4389-8cb6-aeb372e6f932": {
-  "entreprise": "Winamax : leader français du poker et des paris sportifs en ligne, 600 000 parieurs par mois.",
-  "enjeu": "Lancer et faire tourner l'offre de paris sportifs de Winamax sur le marché italien.",
+  "entreprise": "Winamax est le leader français du poker et des paris sportifs en ligne : 350 000 joueurs et 600 000 parieurs par mois. Déjà présent en Espagne et en Allemagne, il se lance en Italie et au Portugal.",
+  "enjeu": "Winamax recrute des traders pour lancer son offre de paris sportifs en Italie. Le trader fait tourner l'offre au quotidien, au sein d'une équipe d'une cinquantaine de traders qui assure un service 24 h/24.",
   "missions": [
-   "Publier les paris : matchs, cotes, intitulés",
-   "Surveiller et ajuster les cotes avant-match et live",
-   "Valider les mises",
-   "Vérifier les résultats et clôturer les paris"
+   "Publier les paris sur le site : vérifier matchs, cotes et intitulés",
+   "Surveiller et ajuster les cotes avant-match et en live",
+   "Valider les mises des joueurs",
+   "Vérifier les résultats et clôturer les paris",
+   "Adapter l'offre avec l'équipe marketing selon l'actualité et le comportement des joueurs",
+   "Travailler sur des projets avec le support client, l'antifraude, les journalistes et le marketing"
   ],
   "profil": [
-   "Italien indispensable (annonce rédigée en italien)"
+   "Italien indispensable (annonce rédigée en italien, pour le marché italien)",
+   "Connaissance du sport et des paris (implicite ; profil non détaillé dans l'annonce)"
   ],
   "a_savoir": [
-   "Travail en rotation, service actif 24 h/24 et 7 j/7",
-   "Équipe d'une cinquantaine de traders, basée à Paris",
-   "CDI"
+   "CDI à Paris",
+   "Horaires en rotation : service actif 24 h/24 et 7 j/7, donc soirs et week-ends",
+   "Salaire non indiqué"
   ],
   "extrait": false,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  },
  "linkedin-4500000968": {
-  "entreprise": "Yusen Logistics : logisticien international du groupe japonais NYK.",
-  "enjeu": "Encadrer la cotation du fret maritime (prix proposés aux clients).",
+  "entreprise": "Yusen Logistics est un logisticien international, filiale du groupe japonais NYK.",
+  "enjeu": "Le poste encadre la cotation du fret maritime, c'est-à-dire les prix de transport proposés aux clients.",
   "missions": [
    "Superviser l'équipe de cotation fret maritime"
   ],
-  "profil": [],
+  "profil": [
+   "Non disponible : l'alerte LinkedIn ne contient pas le texte"
+  ],
   "a_savoir": [
-   "Alerte LinkedIn sans texte : voir l'annonce"
+   "Voir l'annonce sur LinkedIn (je ne consulte pas LinkedIn)"
   ],
   "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "fait_le": "2026-12-09"
  }
 }
