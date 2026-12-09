@@ -448,36 +448,51 @@
   "envoye": true
  },
  "hellowork-1a78ec6c9d08": {
-  "entreprise": "PwC : l'un des quatre grands cabinets mondiaux d'audit et de conseil.",
-  "enjeu": "Analyser des données pour des opérations de fusion-acquisition, à Lyon.",
+  "entreprise": "PwC : l'un des quatre grands cabinets mondiaux d'audit et de conseil ; pôle Deals d'environ 300 personnes.",
+  "enjeu": "Éclairer les rachats et cessions d'entreprises par l'analyse de leurs données, dans l'équipe Deal Analytics.",
   "missions": [
-   "Analyser les données des entreprises en vente ou rachetées"
+   "Analyser rentabilité et performance à partir des données de transactions",
+   "Croiser avec des données externes, faire de la dataviz",
+   "Projets courts de 4 à 8 semaines, au rythme des deals"
   ],
   "profil": [
-   "Profil senior"
+   "Bac +5 ingénieur ou commerce, spécialité data",
+   "Bases en finance d'entreprise",
+   "Excel, Power Query/Pivot, Power BI ou Tableau, Alteryx",
+   "Très bon anglais (test en ligne)"
   ],
   "a_savoir": [
-   "CDI ; alerte sans texte, voir l'annonce"
+   "Salaire non communiqué (HelloWork estime 36–56 k€)",
+   "Télétravail possible ; 2 entretiens sur place avec étude de cas",
+   "Vérification des antécédents du CV"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/81228148.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "hellowork-513657588d63": {
-  "entreprise": "ASI : ESN (conseil en informatique).",
-  "enjeu": "Poste de data analyst orienté Power BI à Lyon, sans détail dans l'alerte.",
+  "entreprise": "ASI : ESN (société de services informatiques) ; le poste peut s'exercer chez un client.",
+  "enjeu": "Construire et administrer les tableaux de bord Power BI des équipes métier, et les former.",
   "missions": [
-   "Construire des rapports Power BI"
+   "Créer tableaux de bord, modèles sémantiques et KPI Power BI",
+   "Administrer Power BI : espaces, droits, sécurité",
+   "Recueillir les besoins des métiers",
+   "Former les utilisateurs et assurer le support BI"
   ],
   "profil": [
-   "Power BI"
+   "Bac +5 informatique",
+   "1 à 3 ans en data analyse sur Power BI",
+   "Power BI avancé, SQL, Excel avancé",
+   "Atouts : DAX, Power Query, SAP"
   ],
   "a_savoir": [
-   "39–44 k€ brut annuel, CDI"
+   "39–44 k€ brut annuel, CDI, télétravail partiel",
+   "Marqué « temps partiel » et « 7 ans d'expérience » : contradictoire avec le texte, à vérifier",
+   "3 entretiens, environ 3 semaines"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "lien": "https://www.hellowork.com/fr-fr/emplois/85742090.html",
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "hellowork-616e74544935": {
   "entreprise": "JEMS : ESN spécialisée dans la data, plus de 900 consultants placés chez de grands comptes.",
@@ -504,11 +519,10 @@
   ],
   "profil": [],
   "a_savoir": [
-   "CDI ; alerte sans texte, voir l'annonce"
+   "Annonce introuvable sur HelloWork le 09/12 : probablement retirée"
   ],
-  "extrait": true,
-  "fait_le": "2026-12-09",
-  "envoye": true
+  "extrait": false,
+  "fait_le": "2026-12-09"
  },
  "lever-winamax-fb0f27fa-4f6e-4389-8cb6-aeb372e6f932": {
   "entreprise": "Winamax : leader français du poker et des paris sportifs en ligne, 600 000 parieurs par mois.",
