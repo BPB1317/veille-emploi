@@ -1,1 +1,514 @@
-{}
+{
+ "adzuna-5985723015": {
+  "entreprise": "Free-Work (site d'emploi IT), pour une entreprise française reconnue de la santé.",
+  "enjeu": "Faire le lien entre métiers, processus et données pour modéliser un processus existant.",
+  "missions": [
+   "Analyser les documents et tableaux de bord existants",
+   "Modéliser et mettre en place un processus métier"
+  ],
+  "profil": [
+   "Data analyst confirmé, esprit « produit »"
+  ],
+  "a_savoir": [
+   "CDI à Lyon"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5987176050": {
+  "entreprise": "JEMS : ESN spécialisée dans la data, plus de 900 consultants placés chez de grands comptes.",
+  "enjeu": "Analyser les données d'une entreprise cliente en tant que consultant JEMS.",
+  "missions": [
+   "Exploiter et analyser les données du client"
+  ],
+  "profil": [
+   "Expérience confirmée en data analyse"
+  ],
+  "a_savoir": [
+   "50–58 k€ brut annuel, CDI",
+   "Mission chez un client (régie)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5988266439": {
+  "entreprise": "C.H. Robinson : groupe américain, l'un des plus grands commissionnaires de transport au monde.",
+  "enjeu": "Établir les prix du fret aérien au sein de l'équipe européenne.",
+  "missions": [
+   "Coter les expéditions de fret aérien"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "26,9–51,6 k€ brut annuel",
+   "Paris, télétravail partiel, temps plein"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5988281266": {
+  "entreprise": "Alboran : groupe hôtelier français créé en 2016, en forte croissance, qui exploite des hôtels sous grandes marques.",
+  "enjeu": "Piloter les revenus de plusieurs hôtels du groupe.",
+  "missions": [
+   "Fixer les prix de plusieurs hôtels"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "Paris, télétravail partiel"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5989200148": {
+  "entreprise": "Entreprise non présentée dans l'annonce (gestionnaire de résidences).",
+  "enjeu": "Optimiser le chiffre d'affaires et la rentabilité d'un portefeuille de résidences.",
+  "missions": [
+   "Définir la stratégie de prix et de distribution",
+   "Analyser les performances et les tendances du marché",
+   "Ajuster les prix selon la demande, la concurrence et les événements locaux"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "42–47 k€ brut annuel",
+   "Paris, télétravail partiel"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5989212430": {
+  "entreprise": "C.H. Robinson : groupe américain, l'un des plus grands commissionnaires de transport au monde.",
+  "enjeu": "Établir les prix du fret aérien au sein de l'équipe européenne.",
+  "missions": [
+   "Coter les expéditions de fret aérien"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "26,9–51,6 k€ brut annuel",
+   "Paris, télétravail partiel, temps plein"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5989547738": {
+  "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
+  "enjeu": "Mission longue de data analyst chez un client, autour du pilotage de la performance.",
+  "missions": [
+   "Recueillir les besoins des métiers",
+   "Structurer et analyser les données",
+   "Créer et faire évoluer des tableaux de bord"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "CDI, mission chez un client (régie)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5989601213": {
+  "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
+  "enjeu": "Mission longue de data analyst chez un client, autour du pilotage de la performance.",
+  "missions": [
+   "Recueillir les besoins des métiers",
+   "Structurer et analyser les données",
+   "Créer et faire évoluer des tableaux de bord"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "CDI, mission chez un client (régie)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5989638844": {
+  "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
+  "enjeu": "Mission longue de data analyst chez un client, autour du pilotage de la performance.",
+  "missions": [
+   "Recueillir les besoins des métiers",
+   "Structurer et analyser les données",
+   "Créer et faire évoluer des tableaux de bord"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "CDI, mission chez un client (régie)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5990054692": {
+  "entreprise": "Mercuri Urval : cabinet de recrutement de cadres ; client non nommé.",
+  "enjeu": "Piloter les prix et la performance commerciale d'une entreprise cliente.",
+  "missions": [
+   "Définir la politique de prix",
+   "Suivre la performance commerciale"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "CDI dans le Rhône, poste de manager"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5990405441": {
+  "entreprise": "Sysco France (ex-Brake) : filiale du leader mondial de la distribution alimentaire pour la restauration.",
+  "enjeu": "Améliorer la rentabilité grâce à une meilleure connaissance des prix du marché et des concurrents.",
+  "missions": [
+   "Construire des benchmarks de prix concurrentiels",
+   "Intégrer des méthodes de pricing dans les outils",
+   "Analyser le marché sur toutes les catégories de produits"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "CDI à Limonest, direction Pricing & Revenue Management France-Belgique"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5990405526": {
+  "entreprise": "Opteven : assureur spécialisé dans l'assistance et la garantie automobile, basé à Villeurbanne.",
+  "enjeu": "Fixer des prix rentables et compétitifs pour les produits d'Opteven (remplacement d'un départ).",
+  "missions": [
+   "Suivre les indicateurs de pricing : rentabilité, positionnement",
+   "Aligner les prix sur les objectifs de rentabilité",
+   "Travailler avec les équipes commerciales, marketing et finance"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "Rattaché à la Direction des Risques"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5990508525": {
+  "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
+  "enjeu": "Même poste que l'autre annonce act digital « Data Analyst confirmé » à Lyon, publié deux fois.",
+  "missions": [
+   "Analyser les données d'un client",
+   "Créer des tableaux de bord"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "Doublon probable de l'offre act digital ci-dessus"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5990509398": {
+  "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
+  "enjeu": "Mission longue de data analyst chez un client, autour du pilotage de la performance.",
+  "missions": [
+   "Recueillir les besoins des métiers",
+   "Structurer et analyser les données",
+   "Créer et faire évoluer des tableaux de bord"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "CDI, mission chez un client (régie)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5991629503": {
+  "entreprise": "Michael Page (cabinet de recrutement), pour un groupe international d'hôtels et de résidences urbaines.",
+  "enjeu": "Augmenter les revenus d'un portefeuille d'établissements.",
+  "missions": [
+   "Optimiser le chiffre d'affaires de plusieurs établissements"
+  ],
+  "profil": [
+   "Revenue manager expérimenté"
+  ],
+  "a_savoir": [
+   "Paris, télétravail partiel, CDI"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5992558137": {
+  "entreprise": "SOHOMA : groupe hôtelier français, plus de 1 500 salariés.",
+  "enjeu": "Maximiser les revenus de plusieurs hôtels du groupe depuis Paris.",
+  "missions": [
+   "Fixer les prix de plusieurs hôtels"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "Paris, télétravail partiel",
+   "Le même poste est aussi proposé à Lyon"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5992566687": {
+  "entreprise": "SOHOMA : groupe hôtelier français, plus de 1 500 salariés.",
+  "enjeu": "Maximiser les revenus de plusieurs hôtels du groupe depuis Lyon.",
+  "missions": [
+   "Fixer les prix de plusieurs hôtels"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "Le même poste est aussi proposé à Paris"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5992910488": {
+  "entreprise": "Annonce publiée par un site d'emploi pour un groupe hôtelier multi-enseignes, non nommé.",
+  "enjeu": "Optimiser le chiffre d'affaires d'un portefeuille d'hôtels au sein d'une équipe Revenue Management à Lyon.",
+  "missions": [
+   "Piloter les prix de plusieurs hôtels",
+   "Analyser la demande et la concurrence"
+  ],
+  "profil": [
+   "1 à 2 ans d'expérience en revenue management"
+  ],
+  "a_savoir": [
+   "Environnement multi-sites"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5993055140": {
+  "entreprise": "Cabinet de recrutement ou société de conseil multi-secteurs ; client final non nommé.",
+  "enjeu": "Analyser de gros volumes de données pour aider un client à décider.",
+  "missions": [
+   "Collecter, traiter et analyser des données volumineuses"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "45–55 k€ brut annuel, CDI à Lyon",
+   "Poste chez un client (secteur non précisé)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5993730502": {
+  "entreprise": "Craftman data : société de prestation data ; client non nommé (« Analytics Factory »).",
+  "enjeu": "Analyser l'efficacité des promotions commerciales d'un grand client.",
+  "missions": [
+   "Analyser les engagements promotionnels",
+   "Requêter en SQL sur BigQuery"
+  ],
+  "profil": [
+   "Senior, SQL et BigQuery"
+  ],
+  "a_savoir": [
+   "Mission jusqu'au 31/12/2027",
+   "2 jours par semaine sur site à Massy (télétravail total à confirmer)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5994621576": {
+  "entreprise": "DomusVi : groupe privé de maisons de retraite (Ehpad) et de résidences seniors.",
+  "enjeu": "Malgré l'intitulé, un poste surtout d'analyse métier et de tableaux de bord, au service de l'équipe Pricing.",
+  "missions": [
+   "Recueillir les besoins des métiers",
+   "Rédiger des spécifications pour les équipes techniques",
+   "Produire des tableaux de bord d'aide à la décision"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "Suresnes, télétravail partiel, CDI",
+   "Plus proche d'un business analyst que d'un revenue manager"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5995286005": {
+  "entreprise": "Electra : opérateur européen de bornes de recharge rapide, 300 salariés dans 10 pays.",
+  "enjeu": "Fixer les prix de la recharge pour accompagner la croissance du réseau.",
+  "missions": [
+   "Analyser et fixer les tarifs de recharge"
+  ],
+  "profil": [
+   "Profil senior"
+  ],
+  "a_savoir": [
+   "Paris, télétravail partiel, CDI",
+   "Environnement international (anglais probable)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5995414742": {
+  "entreprise": "Collective.work : plateforme de missions freelance ; client final non nommé.",
+  "enjeu": "Fournir à une direction financière des rapports Power BI sur son activité.",
+  "missions": [
+   "Construire des rapports Power BI (recouvrement, facturation…)",
+   "Écrire les requêtes de données"
+  ],
+  "profil": [
+   "Power BI et SQL, en autonomie"
+  ],
+  "a_savoir": [
+   "Mission freelance (niveau junior)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5996058649": {
+  "entreprise": "Holenek Ingénierie : société de conseil qui place des consultants ; client final dans les paris sportifs.",
+  "enjeu": "Transformer les données d'un opérateur de paris sportifs en analyses utiles aux métiers.",
+  "missions": [
+   "Cadrer les besoins métier avec le client",
+   "Explorer des données variées (CRM…)",
+   "Construire des analyses et des modèles"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "45–50 k€ brut annuel, CDI à Paris",
+   "Mission chez le client (régie)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "adzuna-5996134523": {
+  "entreprise": "Electra : opérateur européen de bornes de recharge rapide, 300 salariés dans 10 pays.",
+  "enjeu": "Fixer les prix de la recharge pour accompagner la croissance du réseau.",
+  "missions": [
+   "Analyser et fixer les tarifs de recharge"
+  ],
+  "profil": [
+   "Profil senior"
+  ],
+  "a_savoir": [
+   "Paris, télétravail partiel, CDI",
+   "Environnement international (anglais probable)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "apec-4b3ff413d93c": {
+  "entreprise": "Free-Work (site d'emploi IT), pour une entreprise française reconnue de la santé.",
+  "enjeu": "Faire le lien entre métiers, processus et données pour modéliser un processus existant.",
+  "missions": [
+   "Analyser les documents et tableaux de bord existants",
+   "Modéliser et mettre en place un processus métier"
+  ],
+  "profil": [
+   "Data analyst confirmé, esprit « produit »"
+  ],
+  "a_savoir": [
+   "CDI à Lyon"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "apec-9f4040453d11": {
+  "entreprise": "Entreprise non présentée dans l'annonce.",
+  "enjeu": "Data analyst confirmé à Lyon, sans détail dans l'alerte.",
+  "missions": [],
+  "profil": [
+   "Expérience confirmée"
+  ],
+  "a_savoir": [
+   "CDI ; alerte sans texte, voir l'annonce"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "apec-fbfcdbb7d474": {
+  "entreprise": "act digital : groupe international de conseil numérique, plus de 7 000 salariés dans 12 pays.",
+  "enjeu": "Mission longue de data analyst chez un client, autour du pilotage de la performance.",
+  "missions": [
+   "Recueillir les besoins des métiers",
+   "Structurer et analyser les données",
+   "Créer et faire évoluer des tableaux de bord"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "CDI, mission chez un client (régie)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "hellowork-1a78ec6c9d08": {
+  "entreprise": "PwC : l'un des quatre grands cabinets mondiaux d'audit et de conseil.",
+  "enjeu": "Analyser des données pour des opérations de fusion-acquisition, à Lyon.",
+  "missions": [
+   "Analyser les données des entreprises en vente ou rachetées"
+  ],
+  "profil": [
+   "Profil senior"
+  ],
+  "a_savoir": [
+   "CDI ; alerte sans texte, voir l'annonce"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "hellowork-513657588d63": {
+  "entreprise": "ASI : ESN (conseil en informatique).",
+  "enjeu": "Poste de data analyst orienté Power BI à Lyon, sans détail dans l'alerte.",
+  "missions": [
+   "Construire des rapports Power BI"
+  ],
+  "profil": [
+   "Power BI"
+  ],
+  "a_savoir": [
+   "39–44 k€ brut annuel, CDI"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "hellowork-616e74544935": {
+  "entreprise": "JEMS : ESN spécialisée dans la data, plus de 900 consultants placés chez de grands comptes.",
+  "enjeu": "Analyser les données d'une entreprise cliente en tant que consultant JEMS.",
+  "missions": [
+   "Exploiter et analyser les données du client"
+  ],
+  "profil": [
+   "Expérience confirmée en data analyse"
+  ],
+  "a_savoir": [
+   "50–58 k€ brut annuel, CDI",
+   "Mission chez un client (régie)"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "hellowork-b4c259deef20": {
+  "entreprise": "ARC Europe : réseau européen d'assistance automobile.",
+  "enjeu": "Data analyst rattaché à la finance, à Lyon 9e.",
+  "missions": [
+   "Analyser les données financières"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "CDI ; alerte sans texte, voir l'annonce"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ },
+ "lever-winamax-fb0f27fa-4f6e-4389-8cb6-aeb372e6f932": {
+  "entreprise": "Winamax : leader français du poker et des paris sportifs en ligne, 600 000 parieurs par mois.",
+  "enjeu": "Lancer et faire tourner l'offre de paris sportifs de Winamax sur le marché italien.",
+  "missions": [
+   "Publier les paris : matchs, cotes, intitulés",
+   "Surveiller et ajuster les cotes avant-match et live",
+   "Valider les mises",
+   "Vérifier les résultats et clôturer les paris"
+  ],
+  "profil": [
+   "Italien indispensable (annonce rédigée en italien)"
+  ],
+  "a_savoir": [
+   "Travail en rotation, service actif 24 h/24 et 7 j/7",
+   "Équipe d'une cinquantaine de traders, basée à Paris",
+   "CDI"
+  ],
+  "extrait": false,
+  "fait_le": "2026-12-09"
+ },
+ "linkedin-4500000968": {
+  "entreprise": "Yusen Logistics : logisticien international du groupe japonais NYK.",
+  "enjeu": "Encadrer la cotation du fret maritime (prix proposés aux clients).",
+  "missions": [
+   "Superviser l'équipe de cotation fret maritime"
+  ],
+  "profil": [],
+  "a_savoir": [
+   "Alerte LinkedIn sans texte : voir l'annonce"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-09"
+ }
+}
