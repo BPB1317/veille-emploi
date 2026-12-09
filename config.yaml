@@ -23,6 +23,10 @@ memoire:
 doublons:
   similarite_titre: 0.85   # 0 à 1 (difflib) ; 1 = identique
   distance_max_km: 15      # deux lieux à moins de 15 km = même lieu
+  # Sites d'emploi qui republient des offres sous leur propre nom : lors d'une fusion,
+  # le nom du vrai recruteur est préféré
+  sites_emploi: [Direct Emploi, jobPosting, Free-Work, Collective.work, Jobgether, Hosco,
+                 Talent.com, Jooble, Michael Page, Hays, Robert Half, Indeed, HelloWork]
 
 # ---------------------------------------------------------------------
 #  Note de pertinence sur 100 (bornée entre 0 et 100)

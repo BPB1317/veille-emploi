@@ -1,9 +1,10 @@
 """Fusion des doublons : même offre trouvée par plusieurs sources (ou plusieurs fois).
 
 Deux offres sont la même si :
-  - même entreprise (nom normalisé, sans SAS/SARL/Groupe…),
   - intitulés proches (identiques une fois nettoyés, ou similarité ≥ seuil),
-  - même lieu (moins de N km, ou une ville en commun, ou un lieu inconnu).
+  - même lieu (moins de N km, ou une ville en commun, ou un lieu vague : inconnu, département…),
+  - et même entreprise (nom normalisé, sans SAS/SARL/Groupe…) OU descriptions quasi identiques
+    (cas des sites d'emploi qui republient une offre sous leur propre nom).
 """
 from difflib import SequenceMatcher
 
@@ -30,30 +31,52 @@ def _mots_lieu(lieu: str) -> set:
 
 
 def meme_lieu(a, b, distance_max: float) -> bool:
+    ma, mb = _mots_lieu(a.lieu), _mots_lieu(b.lieu)
+    if not ma or not mb:
+        return True                       # lieu vague ("Rhône, Auvergne-Rhône-Alpes") : coordonnées imprécises
     if None not in (a.lat, a.lon, b.lat, b.lon):
         try:
             return distance_km(float(a.lat), float(a.lon), float(b.lat), float(b.lon)) <= distance_max
         except (TypeError, ValueError):
             pass
-    ma, mb = _mots_lieu(a.lieu), _mots_lieu(b.lieu)
-    return not ma or not mb or bool(ma & mb)
+    return bool(ma & mb)
+
+
+_DEBUTS_DESCRIPTION = ("description du poste", "description de l offre", "entreprise", "poste")
+
+
+def descriptions_proches(a, b, seuil: float = 0.8) -> bool:
+    def cle(o):
+        t = normaliser(o.description or o.description_courte)
+        for debut in _DEBUTS_DESCRIPTION:
+            if t.startswith(debut):
+                t = t[len(debut):].strip()
+        return t[:300]
+    da, db = cle(a), cle(b)
+    if len(da) < 80 or len(db) < 80:
+        return False
+    return SequenceMatcher(None, da, db).ratio() >= seuil
 
 
 def sont_doublons(a, b, config) -> bool:
     reglages = config.get("doublons", {})
-    ea, eb = cle_entreprise(a.entreprise), cle_entreprise(b.entreprise)
-    if not ea or not eb:
-        return False                      # entreprise inconnue : trop risqué de fusionner
-    if ea != eb and SequenceMatcher(None, ea, eb).ratio() < 0.9:
-        return False
     ta, tb = cle_titre(a.titre), cle_titre(b.titre)
     if ta != tb and SequenceMatcher(None, ta, tb).ratio() < reglages.get("similarite_titre", 0.85):
         return False
-    return meme_lieu(a, b, reglages.get("distance_max_km", 15))
+    if not meme_lieu(a, b, reglages.get("distance_max_km", 15)):
+        return False
+    ea, eb = cle_entreprise(a.entreprise), cle_entreprise(b.entreprise)
+    if ea and eb and (ea == eb or SequenceMatcher(None, ea, eb).ratio() >= 0.9):
+        return True
+    # Entreprises différentes ou inconnues : seulement si le texte de l'offre est le même
+    return descriptions_proches(a, b)
 
 
-def fusionner(base, autre) -> None:
+def fusionner(base, autre, sites_emploi=()) -> None:
     """Ajoute à 'base' les informations de 'autre' (sources, id, champs manquants)."""
+    noms_sites = {cle_entreprise(s) for s in sites_emploi}
+    if cle_entreprise(base.entreprise) in noms_sites and cle_entreprise(autre.entreprise) not in noms_sites:
+        base.entreprise = autre.entreprise        # le vrai recruteur plutôt que le site d'emploi
     for s in autre.sources:
         if s not in base.sources:
             base.sources.append(s)
@@ -85,7 +108,7 @@ def dedoublonner(offres, config) -> list:
     for o in offres:
         for g in gardees:
             if sont_doublons(g, o, config):
-                fusionner(g, o)
+                fusionner(g, o, config.get("doublons", {}).get("sites_emploi", []))
                 break
         else:
             gardees.append(o)

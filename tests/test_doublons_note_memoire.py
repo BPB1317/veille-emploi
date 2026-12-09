@@ -105,3 +105,18 @@ def test_paris_seulement_en_hybride():
     notation.noter(lyon, CONFIG)
     assert "-10 Paris (hybride)" in hybride.detail_note
     assert lyon.note > hybride.note
+
+
+def test_offre_republiee_par_un_site_emploi():
+    texte = ("Dans le cadre du renforcement d'une équipe Data, nous recherchons un Data Analyst pour "
+             "intervenir sur des projets de pilotage de la performance et de reporting.")
+    site = _offre(id="s1", titre="Data Analyst confirmé", entreprise="Direct Emploi",
+                  lieu="1er-Arrondissement, Lyon", description="Description du poste : " + texte)
+    vrai = _offre(id="s2", titre="Data Analyst confirmé F/H", entreprise="ACT DIGITAL FRANCE",
+                  lieu="Rhône, Auvergne-Rhône-Alpes", description=texte)
+    autre = _offre(id="s3", titre="Data Analyst confirmé", entreprise="JEMS", lieu="Lyon",
+                   description="Nous sommes le premier industriel de la donnée en Europe, notre métier "
+                               "est de créer, manager et exploiter le patrimoine data de nos clients.")
+    res = doublons.dedoublonner([site, vrai, autre], CONFIG)
+    assert len(res) == 2
+    assert res[0].entreprise == "ACT DIGITAL FRANCE" and res[0].ids == ["s1", "s2"]
