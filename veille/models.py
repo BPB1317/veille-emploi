@@ -34,6 +34,7 @@ class Offre:
     sans_limite_date: bool = False                   # échappe au filtre de fraîcheur (pages carrières)
     ids: list = field(default_factory=list)          # tous les id fusionnés (doublons)
     detail_note: list = field(default_factory=list)  # ex. ["+20 intitulé exact", "-15 senior"]
+    resume: dict = field(default_factory=dict)       # résumé Claude (veille/resume.py)
 
     def __post_init__(self):
         if not self.sources and self.source:
@@ -52,4 +53,5 @@ class Offre:
             "cibles": self.cibles, "zone": self.zone, "note": self.note,
             "nouveau": self.nouveau, "remarques": self.remarques,
             "ids": self.ids, "detail_note": self.detail_note,
+            "resume": {k: v for k, v in self.resume.items() if k != "fait_le"},
         }

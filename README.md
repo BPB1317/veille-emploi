@@ -88,9 +88,27 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 - Clés : `GMAIL_ADRESSE` et `GMAIL_MOT_DE_PASSE_APPLI` (mot de passe d'application Google,
   myaccount.google.com/apppasswords ; nécessite la validation en deux étapes). Révocable à tout moment.
 
+## Résumés des annonces (Claude)
+
+- Chaque offre retenue reçoit un résumé court, affiché sur la page **et** dans l'e-mail récapitulatif :
+  🏢 l'entreprise en une phrase, 🎯 l'enjeu du poste, puis 2 à 4 puces « Missions », 2 à 4 puces
+  « Profil » (vraies exigences seulement) et jusqu'à 3 puces « À savoir » (salaire, télétravail,
+  déplacements…).
+- Fait par l'API Anthropic (`veille/resume.py`), **une seule fois par offre** : les résumés sont gardés
+  dans `data/resumes.json` et purgés comme la mémoire (30 jours).
+- Beaucoup de sources ne donnent qu'un extrait (Adzuna tronque, les e-mails d'alerte n'ont pas de
+  texte) : le résumé l'indique (« fait à partir d'un extrait ») et le modèle a pour consigne de ne
+  rien inventer.
+- Réglages dans `config.yaml`, section `resume` : `modele` (`claude-opus-5-5` par défaut ;
+  `claude-haiku-5-5` est environ 40 fois moins cher), `effort`, `max_par_jour` (plafond de coût),
+  `actif`.
+- Clé : `ANTHROPIC_API_KEY` (console.anthropic.com → API Keys, crédit prépayé). Sans clé, l'étape
+  est sautée et les offres s'affichent comme avant.
+
 ## Renouveler une clé
 
-1. Régénérer la clé sur francetravail.io, developer.adzuna.com ou myaccount.google.com/apppasswords.
+1. Régénérer la clé sur francetravail.io, developer.adzuna.com, myaccount.google.com/apppasswords
+   ou console.anthropic.com.
 2. Mettre la nouvelle valeur dans `.env`.
 3. Envoyer dans les Secrets GitHub : `gh secret set -f .env` (puis `gh secret list` pour vérifier les noms).
 

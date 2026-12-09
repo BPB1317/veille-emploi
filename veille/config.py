@@ -7,7 +7,8 @@ from dotenv import load_dotenv
 
 RACINE = Path(__file__).resolve().parent.parent
 NOMS_CLES = ["FT_CLIENT_ID", "FT_CLIENT_SECRET", "FT_SCOPE", "ADZUNA_APP_ID", "ADZUNA_APP_KEY",
-             "GMAIL_ADRESSE", "GMAIL_MOT_DE_PASSE_APPLI"]
+             "GMAIL_ADRESSE", "GMAIL_MOT_DE_PASSE_APPLI",
+             "ANTHROPIC_API_KEY"]
 
 
 def charger_config(chemin: Path | str = RACINE / "config.yaml") -> dict:

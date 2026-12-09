@@ -378,6 +378,14 @@ sources:
 
 # E-mail récapitulatif des meilleures offres (note >= notation.seuil_alerte), envoyé
 # à GMAIL_ADRESSE lors de l'exécution quotidienne. Chaque offre n'est envoyée qu'une fois.
+# Résumés des annonces par Claude (clé ANTHROPIC_API_KEY) : entreprise, enjeu, missions,
+# profil, points à savoir. Faits une seule fois par offre, gardés dans data/resumes.json.
+resume:
+  actif: true
+  modele: claude-opus-5-5   # claude-haiku-5-5 : ~40 fois moins cher, résumés un peu moins fins
+  effort: low               # low suffit pour résumer ; medium / high = plus de réflexion, plus cher
+  max_par_jour: 40          # plafond de résumés par passage (maîtrise du coût)
+
 recap:
   actif: true
   url_page: https://bpb1317.github.io/veille-emploi/

@@ -90,16 +90,17 @@ jobs:
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           GMAIL_ADRESSE: ${{ secrets.GMAIL_ADRESSE }}
           GMAIL_MOT_DE_PASSE_APPLI: ${{ secrets.GMAIL_MOT_DE_PASSE_APPLI }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           python main.py
           cp static/mentions-legales.html site/
 
-      - name: Enregistrer la mémoire (data/seen.json)
+      - name: Enregistrer la mémoire (data/seen.json, data/resumes.json)
         if: steps.heure.outputs.lancer == 'oui'
         run: |
           git config user.name "veille-emploi[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/seen.json
+          git add data/seen.json data/resumes.json 2>/dev/null || git add data/seen.json
           if git diff --cached --quiet; then
             echo "Mémoire inchangée."
           else

@@ -37,6 +37,12 @@
   .badge { font-size:12px; padding:1px 7px; border-radius:20px; border:1px solid var(--trait); }
   .badge.nouveau { background:var(--jaune); font-weight:600; }
   .desc { font-size:13.5px; margin:6px 0 0; }
+  .resume { font-size:13.5px; margin:8px 0 0; line-height:1.4; }
+  .resume p { margin:0 0 3px; }
+  .resume .enjeu { font-weight:600; }
+  .resume .rubrique { font-size:12px; opacity:.7; margin-top:4px; }
+  .resume ul { margin:1px 0 3px; padding-left:20px; }
+  .resume .extrait { font-size:12px; opacity:.6; }
   .actions { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; font-size:13px; }
   button { font:inherit; font-size:13px; padding:4px 10px; border-radius:8px; border:1px solid var(--trait);
            background:var(--carte); color:var(--texte); cursor:pointer; }
@@ -146,7 +152,21 @@ function carte(o) {
   (o.remarques || []).forEach((r) => b.appendChild(el("span", { class: "badge" }, r)));
   c.appendChild(b);
 
-  if (o.description_courte) c.appendChild(el("p", { class: "desc" }, o.description_courte));
+  const r = o.resume || {};
+  if (r.enjeu) {
+    const z = el("div", { class: "resume" });
+    if (r.entreprise) z.appendChild(el("p", {}, "🏢 " + r.entreprise));
+    z.appendChild(el("p", { class: "enjeu" }, "🎯 " + r.enjeu));
+    [["Missions", r.missions], ["Profil", r.profil], ["À savoir", r.a_savoir]].forEach(([titre, puces]) => {
+      if (!puces || !puces.length) return;
+      z.appendChild(el("div", { class: "rubrique" }, titre));
+      const ul = el("ul");
+      puces.forEach((x) => ul.appendChild(el("li", {}, x)));
+      z.appendChild(ul);
+    });
+    if (r.extrait) z.appendChild(el("div", { class: "extrait" }, "Résumé fait à partir d'un extrait de l'annonce."));
+    c.appendChild(z);
+  } else if (o.description_courte) c.appendChild(el("p", { class: "desc" }, o.description_courte));
 
   const a = el("div", { class: "actions" });
   const liens = el("span", { class: "liens" });

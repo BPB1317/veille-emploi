@@ -1,5 +1,7 @@
 """Point d'entrée : collecte → filtres → doublons → note → mémoire → page HTML.
 
+Étapes : collecte, filtres, doublons, note, mémoire, résumés (Claude), e-mail, page.
+
 Usage :  python main.py                      (toutes les sources actives)
          python main.py --sources adzuna     (une seule source)
          python main.py --memoriser          (enregistre aussi data/seen.json
@@ -11,12 +13,13 @@ essais en local ne modifient pas data/seen.json (et n'entrent pas en conflit ave
 import argparse
 import os
 
-from veille import doublons, filtres, memoire, notation, page, recap
+from veille import doublons, filtres, memoire, notation, page, recap, resume
 from veille.config import RACINE, charger_cles, charger_config
 from veille.contexte import Contexte
 from veille.sources import SOURCES, carrieres
 
 FICHIER_MEMOIRE = RACINE / "data" / "seen.json"
+FICHIER_RESUMES = RACINE / "data" / "resumes.json"
 
 
 def main() -> None:
@@ -55,6 +58,15 @@ def main() -> None:
 
     # 5. Mémoire : nouveautés, puis enregistrement (avec purge)
     memoire.marquer_nouveautes(uniques, vues)
+
+    # 5 bis. Résumés des annonces par Claude (une seule fois par offre)
+    resumes = resume.charger(FICHIER_RESUMES)
+    if config.get("resume", {}).get("actif"):
+        try:
+            resume.completer(uniques, resumes, ctx, config["resume"])
+        except Exception as e:
+            ctx.erreur("Résumés", e)
+
     if memoriser:
         vues = memoire.mettre_a_jour(uniques, vues, config["memoire"]["conservation_jours"])
         # E-mail récapitulatif (seulement quand la mémoire est enregistrée : une offre n'est
@@ -69,6 +81,7 @@ def main() -> None:
                 except Exception as e:
                     ctx.erreur("E-mail récapitulatif", e)
         memoire.sauver(FICHIER_MEMOIRE, vues)
+        resume.sauver(FICHIER_RESUMES, resume.purger(resumes, config["memoire"]["conservation_jours"]))
 
     # 6. Page
     sortie = page.generer(uniques, ctx.erreurs, config, args.sortie, ctx.journal,
