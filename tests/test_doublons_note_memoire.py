@@ -90,3 +90,18 @@ def test_memoire_nouveautes_et_purge():
 
     memoire.marquer_nouveautes([neuve], vues, jour)          # relance le même jour
     assert neuve.nouveau
+
+
+def test_paris_seulement_en_hybride():
+    from veille import filtres
+    sur_site = Offre(id="p1", titre="Pricing Analyst", lieu="Paris 8e", date=date.today().isoformat())
+    hybride = Offre(id="p2", titre="Pricing Analyst", lieu="Paris (Hybride)", teletravail="hybride",
+                    date=date.today().isoformat())
+    lyon = Offre(id="p3", titre="Pricing Analyst", lieu="Lyon", date=date.today().isoformat())
+    gardees = filtres.appliquer([sur_site, hybride, lyon], CONFIG)
+    assert [o.id for o in gardees] == ["p2", "p3"]
+    assert hybride.zone == "Paris (hybride)"
+    notation.noter(hybride, CONFIG)
+    notation.noter(lyon, CONFIG)
+    assert "-10 Paris (hybride)" in hybride.detail_note
+    assert lyon.note > hybride.note

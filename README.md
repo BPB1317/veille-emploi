@@ -48,6 +48,8 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 - **Mémoire** : `data/seen.json` garde pour chaque offre vue son id, son intitulé, son entreprise, sa date de
   publication et sa date de première vue (rien d'autre). Purge automatique après 30 jours (`memoire`).
   Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.
+- **Paris** : retenu pour les cibles B et C seulement en **hybride** (zone `paris_hybride`), avec un malus de 10 points
+  (`notation.malus_lieux`) pour que Lyon et le télétravail restent devant.
 - **Note /100** : base 40, bonus et malus réglables dans la section `notation` de `config.yaml`.
   Sur la page, survoler la note affiche son détail.
 

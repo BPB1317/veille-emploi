@@ -37,6 +37,8 @@ notation:
   salaire: 10
   lieux_preferes: [Lyon, Télétravail]   # étiquettes de lieu de la page
   lieu_prefere: 10
+  malus_lieux:              # étiquette de lieu → points (négatif = malus)
+    Paris (hybride): -10
   mots_seniorite: [senior, sr, manager, directeur, directrice, director, head, lead, chief, responsable, vp]
   seniorite: -15            # sauf si le mot fait partie de l'intitulé ciblé (ex. "revenue manager")
   cdd_court_mois: 6         # CDD de moins de 6 mois
@@ -65,6 +67,18 @@ lieux:
     rayon_km: 80
     villes: [Mâcon, Lyon, Villeurbanne, Villefranche-sur-Saône, Bourg-en-Bresse, Chalon-sur-Saône,
              Tournus, Cluny, Montceau-les-Mines, Le Creusot, Roanne, Beaune]
+  paris:
+    # Utilisé seulement en zone "paris_hybride" : Paris et proche banlieue, télétravail partiel
+    nom: Paris
+    insee: "75056"
+    adzuna_where: Paris
+    lat: 48.8566
+    lon: 2.3522
+    rayon_km: 25
+    villes: [Paris, La Défense, Boulogne-Billancourt, Issy-les-Moulineaux, Courbevoie, Puteaux,
+             Nanterre, Neuilly-sur-Seine, Levallois-Perret, Clichy, Saint-Ouen, Saint-Denis,
+             Montreuil, Vincennes, Ivry-sur-Seine, Montrouge, Suresnes, Rueil-Malmaison,
+             Saint-Cloud, Malakoff, Pantin, Charenton-le-Pont, Gentilly]
 
 # Exclusions partout (dans l'intitulé ou le type de contrat)
 exclusions:
@@ -84,8 +98,9 @@ exclusions:
 #  Cibles. Une offre appartient à une cible si son INTITULÉ contient un
 #  des "intitules", (pour A) si le texte contient un mot de "contexte" ou
 #  vient d'une entreprise de "entreprises", et si elle est dans une "zone".
-#  Zones possibles : france (toute la France), lyon, macon (rayons ci-dessus),
-#  remote_france (télétravail total en France), remote_monde (étape 4).
+#  Zones possibles : france (toute la France), lyon, macon, paris (rayons ci-dessus),
+#  remote_france (télétravail total en France), remote_monde (remote à l'étranger),
+#  <lieu>_hybride (ex. paris_hybride : le lieu ET un télétravail partiel mentionné).
 # ---------------------------------------------------------------------
 cibles:
   A:
@@ -200,7 +215,7 @@ cibles:
       - analyste data
       - analyste de donnees
       - analyste donnees
-    zones: [lyon, macon, remote_france]
+    zones: [lyon, macon, remote_france, paris_hybride]
   C:
     nom: Revenue management
     intitules:
@@ -210,7 +225,7 @@ cibles:
     intitules_larges:
       - revenue management
       - yield
-    zones: [lyon, macon, remote_france]
+    zones: [lyon, macon, remote_france, paris_hybride]
 
 # Entreprises qui m'intéressent (bonus de note à l'étape 3)
 entreprises_cibles:
@@ -337,6 +352,10 @@ sources:
       - {title_only: "tarification",                      zones: [lyon, macon], pages: 1}
       - {title_only: "tarification",                      zones: [france], pages: 1}
       - {title_only: "data analyst",                      zones: [lyon, macon], pages: 1}
+      # Paris : seulement les offres qui parlent de télétravail (texte complet chez Adzuna).
+      # teletravail_suppose : si notre extrait tronqué ne le montre pas, on suppose « hybride ».
+      - {title_only: "pricing", what_or: "télétravail hybride remote", zones: [paris], pages: 1, teletravail_suppose: hybride}
+      - {title_only: "revenue", what_or: "télétravail hybride remote", zones: [paris], pages: 1, teletravail_suppose: hybride}
       - {title_only: "data analyst", what_or: "télétravail remote", zones: [france], pages: 1}
 
   linkedin_alertes:

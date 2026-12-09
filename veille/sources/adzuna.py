@@ -114,6 +114,8 @@ def collecter(ctx) -> list[Offre]:
                 for o in bruts:
                     offre = offres.setdefault(f"adzuna-{o['id']}", _vers_offre(o))
                     offre.zones_requete.add(zone)
+                    if recherche.get("teletravail_suppose") and not offre.teletravail:
+                        offre.teletravail = recherche["teletravail_suppose"]
                 ctx.noter(f"{NOM} · {etiquette} : {len(bruts)} offres (total annoncé {total})")
     except BudgetEpuise:
         ctx.erreur(NOM, f"budget de {compteur.budget} appels atteint, recherches suivantes sautées")

@@ -33,6 +33,8 @@ def noter(offre, config) -> int:
         ajouter(n["salaire"], f"salaire ≥ {n['salaire_seuil'] // 1000} k€")
     if offre.zone in n.get("lieux_preferes", []):
         ajouter(n["lieu_prefere"], offre.zone)
+    if offre.zone in n.get("malus_lieux", {}):
+        ajouter(n["malus_lieux"][offre.zone], offre.zone)
 
     # Séniorité : on retire d'abord l'intitulé ciblé ("revenue manager" n'est pas pénalisé)
     reste = f" {titre} ".replace(f" {normaliser(exact)} ", " ") if exact else titre

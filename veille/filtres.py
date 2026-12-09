@@ -31,6 +31,8 @@ def dans_zone(offre, zone: str, config) -> bool:
         return offre.pays == "FR" and offre.teletravail == "total"
     if zone == "remote_monde":
         return offre.teletravail == "total" and offre.pays != "FR"   # pages carrières (étape 4)
+    if zone.endswith("_hybride"):                                    # ex. paris_hybride
+        return offre.teletravail == "hybride" and dans_zone(offre, zone[:-len("_hybride")], config)
     lieu = config["lieux"].get(zone)
     if not lieu:
         return False
@@ -69,6 +71,8 @@ def etiquette_zone(offre, config) -> str:
             return config["lieux"][code]["nom"]
     if offre.teletravail == "total":
         return "Télétravail"
+    if "paris" in config["lieux"] and offre.teletravail == "hybride" and dans_zone(offre, "paris", config):
+        return "Paris (hybride)"
     return "France (autre)" if offre.pays == "FR" else "Étranger"
 
 
