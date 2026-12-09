@@ -15,7 +15,8 @@ _BRUIT_TITRE = {"h", "f", "hf", "fh", "m", "w", "x", "cdi", "cdd", "homme", "fem
 _BRUIT_ENTREPRISE = {"sa", "sas", "sasu", "sarl", "eurl", "groupe", "group", "france", "ltd",
                      "limited", "inc", "gmbh", "plc", "the", "et", "and"}
 _BRUIT_LIEU = {"arrondissement", "er", "eme", "e", "cedex", "france", "auvergne", "rhone", "alpes",
-               "ile", "de", "bourgogne", "franche", "comte"}
+               "ile", "de", "bourgogne", "franche", "comte", "saint", "sainte", "sur", "sous",
+               "le", "la", "les", "en", "du", "des", "aux", "mont", "ville", "region", "metropole"}
 
 
 def cle_titre(titre: str) -> str:
@@ -32,14 +33,14 @@ def _mots_lieu(lieu: str) -> set:
 
 def meme_lieu(a, b, distance_max: float) -> bool:
     ma, mb = _mots_lieu(a.lieu), _mots_lieu(b.lieu)
-    if not ma or not mb:
-        return True                       # lieu vague ("Rhône, Auvergne-Rhône-Alpes") : coordonnées imprécises
+    if not ma or not mb or ma & mb:
+        return True                       # lieu vague ("Rhône, Auvergne-Rhône-Alpes") ou ville en commun
     if None not in (a.lat, a.lon, b.lat, b.lon):
         try:
             return distance_km(float(a.lat), float(a.lon), float(b.lat), float(b.lon)) <= distance_max
         except (TypeError, ValueError):
             pass
-    return bool(ma & mb)
+    return False
 
 
 _DEBUTS_DESCRIPTION = ("description du poste", "description de l offre", "entreprise", "poste")
