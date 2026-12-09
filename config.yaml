@@ -194,6 +194,12 @@ cibles:
       - tarification
       - tarifaire
       - tarifaires
+      # Data analyst généraliste (ajouté le 9/12) : retenu, mais classé sous le pricing
+      - data analyst
+      - data analyste
+      - analyste data
+      - analyste de donnees
+      - analyste donnees
     zones: [lyon, macon, remote_france]
   C:
     nom: Revenue management
@@ -330,6 +336,8 @@ sources:
       - {title_only: "yield",                             zones: [france], pages: 2}
       - {title_only: "tarification",                      zones: [lyon, macon], pages: 1}
       - {title_only: "tarification",                      zones: [france], pages: 1}
+      - {title_only: "data analyst",                      zones: [lyon, macon], pages: 1}
+      - {title_only: "data analyst", what_or: "télétravail remote", zones: [france], pages: 1}
 
   linkedin_alertes:
     # Mes propres e-mails d'alerte emploi LinkedIn, lus dans Gmail en lecture seule
