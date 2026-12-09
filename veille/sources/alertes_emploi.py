@@ -144,6 +144,7 @@ def lire_apec(html: str) -> list[dict]:
 # --- Liens publics (sans suivi) -----------------------------------------------
 def lien_hellowork(o: dict) -> str:
     ville = _LIEU.match(o["lieu"]).group(1) if _LIEU.match(o["lieu"]) else ""
+    ville = re.sub(r"\s+\d+\s*(er|e|ème)?$", "", ville)   # « Lyon 9e » : HelloWork ne trouve rien
     return "https://www.hellowork.com/fr-fr/emploi/recherche.html?" + urlencode(
         {"k": f'{o["titre"]} {o["entreprise"]}'.strip(), "l": ville})
 

@@ -104,6 +104,10 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   3. ce push déclenche le workflow **Résumés** (`.github/workflows/resumes.yml`) : la page est
      republiée avec les résumés, sans refaire la collecte, et un e-mail « N offre(s) résumée(s) »
      est envoyé (une seule fois par offre).
+  - Offres HelloWork venues des alertes (sans texte) : en session, Claude lit la **page publique**
+    de l'annonce (sans compte, jamais le lien de suivi de l'e-mail, une page par offre) et ajoute
+    au résumé un lien « Annonce complète ». L'APEC refuse ce type d'accès (403) ; LinkedIn, Indeed
+    et WTTJ ne sont jamais consultés.
 - **Mode API (payant, automatique)** — `resume: api: true` et clé `ANTHROPIC_API_KEY`
   (console.anthropic.com → API Keys, crédit prépayé) : les résumés sont faits pendant le passage du
   matin et figurent dans l'e-mail récapitulatif. Réglages : `modele` (`claude-opus-5-5` ;

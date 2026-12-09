@@ -165,6 +165,7 @@ function carte(o) {
       z.appendChild(ul);
     });
     if (r.extrait) z.appendChild(el("div", { class: "extrait" }, "Résumé fait à partir d'un extrait de l'annonce."));
+    if (r.lien) z.appendChild(el("a", { href: lienSur(r.lien), target: "_blank", rel: "noopener noreferrer" }, "Annonce complète"));
     c.appendChild(z);
   } else if (o.description_courte) c.appendChild(el("p", { class: "desc" }, o.description_courte));
 

@@ -200,6 +200,9 @@ def ajouter(nouveaux: dict, attente: list, resumes: dict, aujourd_hui: date | No
         if manque:
             raise ValueError(f"{ident} : champ(s) manquant(s) {manque}")
         propre = {c: r[c] for c in SCHEMA["required"]}
+        lien = str(r.get("lien", ""))
+        if lien.startswith("https://www.hellowork.com/"):
+            propre["lien"] = lien   # page publique de l'annonce (jamais un lien de suivi)
         propre["extrait"] = par_id.get(ident, {}).get("extrait", False)
         propre["fait_le"] = jour
         for i in par_id.get(ident, {}).get("ids", [ident]):

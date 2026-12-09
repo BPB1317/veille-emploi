@@ -46,3 +46,15 @@ def test_reconstruire_republie_et_envoie_une_fois(tmp_path, monkeypatch):
     # Deuxième fois : page republiée, mais pas de second e-mail
     assert manuel.reconstruire(f_page, f_res, sortie, config, {}) == (1, 0)
     assert len(envois) == 1
+
+
+def test_lien_annonce_garde_seulement_si_page_publique_hellowork():
+    res = {}
+    resume.ajouter({"a": {**R, "lien": "https://www.hellowork.com/fr-fr/emplois/1.html"},
+                    "b": {**R, "lien": "https://suivi.exemple/clic?token=SECRET"}}, [], res)
+    assert res["a"]["lien"].endswith("/1.html") and "lien" not in res["b"]
+
+
+def test_lien_hellowork_sans_arrondissement():
+    from veille.sources.alertes_emploi import lien_hellowork
+    assert lien_hellowork({"titre": "T", "entreprise": "E", "lieu": "Lyon 9e - 69"}).endswith("&l=Lyon")

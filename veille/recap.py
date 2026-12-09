@@ -39,6 +39,8 @@ def resume_texte(r: dict) -> str:
             lignes += [f"   • {x}" for x in r[cle]]
     if r.get("extrait"):
         lignes.append("  (résumé fait à partir d'un extrait de l'annonce)")
+    if r.get("lien"):
+        lignes.append(f"  Annonce complète : {r['lien']}")
     return "\n".join(lignes) + "\n"
 
 
@@ -55,6 +57,9 @@ def resume_html(r: dict) -> str:
     if r.get("extrait"):
         morceaux.append('<div style="font-size:12px;color:#888">'
                         "Résumé fait à partir d'un extrait de l'annonce.</div>")
+    if r.get("lien"):
+        morceaux.append(f'<div style="font-size:13px"><a href="{escape(r["lien"], quote=True)}">'
+                        "Annonce complète</a></div>")
     return "".join(morceaux)
 
 
