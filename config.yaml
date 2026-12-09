@@ -369,6 +369,13 @@ sources:
     libelle: Alertes LinkedIn                  # libellé Gmail appliqué par le filtre
     expediteur: jobalerts-noreply@linkedin.com
 
+  alertes_emploi:
+    # Mes e-mails d'alerte HelloWork, APEC… (filtre Gmail sur l'expéditeur → libellé ci-dessous).
+    # Un lecteur par site dans veille/sources/alertes_emploi.py ; les autres e-mails sont ignorés.
+    # Les liens de suivi des e-mails ne sont jamais repris (lien de recherche public à la place).
+    actif: true
+    libelle: Alertes emploi
+
 # E-mail récapitulatif des meilleures offres (note >= notation.seuil_alerte), envoyé
 # à GMAIL_ADRESSE lors de l'exécution quotidienne. Chaque offre n'est envoyée qu'une fois.
 recap:

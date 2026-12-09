@@ -7,18 +7,14 @@ Les liens des e-mails contiennent des jetons personnels (otpToken, midToken…) 
 permettraient de se connecter au compte : on ne garde que l'identifiant de l'offre
 et on reconstruit un lien propre https://www.linkedin.com/jobs/view/<id>/.
 """
-import email
-import imaplib
 import re
-from datetime import date, timedelta
-from email.utils import parsedate_to_datetime
 
+from .. import gmail
 from ..models import Offre
 from ..texte import contient_une, normaliser
 from .carrieres import classer_remote
 
 NOM = "LinkedIn (alerte)"
-SERVEUR_IMAP = "imap.gmail.com"
 
 _LIEN_OFFRE = re.compile(r"linkedin\.com/(?:comm/)?jobs/view/(\d+)")
 _SEPARATEUR = re.compile(r"^-{5,}\s*$")
@@ -101,55 +97,17 @@ def _vers_offre(brut: dict, jour: str, config) -> Offre | None:
     return offre
 
 
-def _texte_du_message(msg) -> str:
-    for partie in msg.walk():
-        if partie.get_content_type() == "text/plain":
-            brut = partie.get_payload(decode=True) or b""
-            return brut.decode(partie.get_content_charset() or "utf-8", "replace")
-    return ""
-
-
 def collecter(ctx) -> list[Offre]:
     cfg = ctx.config["sources"]["linkedin_alertes"]
-    adresse, mdp = ctx.cles.get("GMAIL_ADRESSE"), ctx.cles.get("GMAIL_MOT_DE_PASSE_APPLI")
-    if not (adresse and mdp):
-        raise RuntimeError("GMAIL_ADRESSE / GMAIL_MOT_DE_PASSE_APPLI absents")
-    depuis = (date.today() - timedelta(days=ctx.jours)).strftime("%d-%b-%Y")
+    messages = gmail.lire_messages(ctx.cles, cfg["libelle"], ctx.jours, cfg["expediteur"])
     offres: dict[str, Offre] = {}
-    nb_mails = 0
-
-    imap = imaplib.IMAP4_SSL(SERVEUR_IMAP, 993, timeout=60)
-    try:
-        try:
-            imap.login(adresse, mdp)
-        except imaplib.IMAP4.error:
-            raise RuntimeError("connexion Gmail refusée (mot de passe d'application à vérifier)") from None
-        typ, _ = imap.select(f'"{cfg["libelle"]}"', readonly=True)
-        if typ != "OK":
-            raise RuntimeError(f"libellé Gmail « {cfg['libelle']} » introuvable")
-        typ, donnees = imap.search(None, "SINCE", depuis, "FROM", f'"{cfg["expediteur"]}"')
-        numeros = donnees[0].split() if typ == "OK" else []
-        for numero in numeros:
-            typ, d = imap.fetch(numero, "(BODY.PEEK[])")       # PEEK : ne marque pas comme lu
-            if typ != "OK" or not d or not isinstance(d[0], tuple):
-                continue
-            msg = email.message_from_bytes(d[0][1])
-            nb_mails += 1
-            try:
-                jour = parsedate_to_datetime(msg["Date"]).date().isoformat()
-            except (TypeError, ValueError):
-                jour = date.today().isoformat()
-            bruts = extraire_offres(_texte_du_message(msg))
-            if not bruts:          # (pas le sujet : il contient le prénom et le journal est public)
-                ctx.noter(f"{NOM} · un e-mail du {jour} sans offre lisible (format à vérifier)")
-            for brut in bruts:
-                offre = _vers_offre(brut, jour, ctx.config)
-                if offre and offre.id not in offres:
-                    offres[offre.id] = offre
-    finally:
-        try:
-            imap.logout()
-        except Exception:
-            pass
-    ctx.noter(f"{NOM} : {nb_mails} e-mail(s) d'alerte depuis {ctx.jours} jour(s), {len(offres)} offre(s)")
+    for msg, jour in messages:
+        bruts = extraire_offres(gmail.partie(msg, "text/plain"))
+        if not bruts:          # (pas le sujet : il contient le prénom et le journal est public)
+            ctx.noter(f"{NOM} · un e-mail du {jour} sans offre lisible (format à vérifier)")
+        for brut in bruts:
+            offre = _vers_offre(brut, jour, ctx.config)
+            if offre and offre.id not in offres:
+                offres[offre.id] = offre
+    ctx.noter(f"{NOM} : {len(messages)} e-mail(s) d'alerte depuis {ctx.jours} jour(s), {len(offres)} offre(s)")
     return list(offres.values())

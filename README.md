@@ -76,6 +76,12 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   l'offre est gardé, et le lien affiché est `https://www.linkedin.com/jobs/view/<id>/`.
 - Ajouter ou modifier une alerte : directement sur LinkedIn (Emplois → recherche → « Alerte emploi »,
   fréquence quotidienne, par e-mail). Les offres passent ensuite par les mêmes filtres, doublons et note.
+- **Autres sites (HelloWork, APEC…)** : même principe avec le libellé `Alertes emploi` (filtre Gmail
+  sur `welcometothejungle.com OR indeed.com OR apec.fr OR hellowork.com`). Un lecteur par site dans
+  `veille/sources/alertes_emploi.py` (`LECTEURS`) ; les e-mails non reconnus sont ignorés. Les liens
+  de ces e-mails sont des redirections de suivi liées au compte : ils ne sont jamais repris, la page
+  affiche un lien de recherche public (intitulé + entreprise). Indeed et WTTJ : lecteurs à écrire
+  quand leurs premiers e-mails seront arrivés.
 - **E-mail récapitulatif** : les offres dont la note atteint `notation.seuil_alerte` (80) sont
   envoyées à `GMAIL_ADRESSE` lors de l'exécution quotidienne, une seule fois par offre (marque
   `alerte` dans `data/seen.json`). Désactiver : `recap: actif: false` dans `config.yaml`.
