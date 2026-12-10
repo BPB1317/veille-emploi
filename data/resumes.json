@@ -510,6 +510,34 @@
   "fait_le": "2026-12-09",
   "envoye": true
  },
+ "adzuna-5996126955": {
+  "entreprise": "Michael Page (cabinet de recrutement) pour une ETI familiale en développement, basée à l'est de Lyon, près de Saint-Priest. Le client structure ses outils et son organisation.",
+  "enjeu": "Création d'un rôle de référent data de l'entreprise, rattaché au Responsable IT (DSI de 5 personnes). Le poste sert toutes les directions métier, avec beaucoup d'autonomie et de visibilité sur les sujets stratégiques.",
+  "missions": [
+   "Recueillir et formaliser les besoins des directions : commerce, marketing, achats, supply chain, finance, RH",
+   "Développer et maintenir les tableaux de bord sous Qlik Sense",
+   "Écrire des requêtes SQL pour extraire, consolider et analyser les données",
+   "Concevoir et faire évoluer les modèles de données, en garantir la fiabilité",
+   "Proposer des évolutions de l'environnement data (SQL, Qlik, Power BI, Python)",
+   "Accompagner les utilisateurs métier dans l'usage des données"
+  ],
+  "profil": [
+   "Bac +5 informatique, data ou décisionnel",
+   "3 ans minimum comme data analyst",
+   "SQL et modélisation de données",
+   "Qlik Sense ou un autre outil de dataviz",
+   "Python ; expérience en PME ou ETI (atout)"
+  ],
+  "a_savoir": [
+   "40–45 k€ brut annuel + prime sur objectifs, participation",
+   "CDI, télétravail 2 jours par semaine, 25 congés + 10 RTT",
+   "Poste chez le client (est lyonnais), pas chez Michael Page",
+   "L'en-tête dit « débutants acceptés », le texte demande 3 ans"
+  ],
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86308324.html",
+  "extrait": true,
+  "fait_le": "2026-12-10"
+ },
  "adzuna-5996134523": {
   "entreprise": "Electra est un opérateur de bornes de recharge rapide pour véhicules électriques, créé en 2021. Il compte plus de 300 salariés dans 10 pays et a levé plus d'un milliard d'euros.",
   "enjeu": "L'équipe Pricing & Roaming du siège à Paris construit les algorithmes qui fixent les prix de la recharge dans chaque pays. Le poste développe un moteur de prix dynamique, mesure l'effet de chaque changement et garantit que les prix affichés sont justes.",
@@ -538,6 +566,82 @@
   "extrait": false,
   "fait_le": "2026-12-09",
   "envoye": true
+ },
+ "adzuna-5996247698": {
+  "entreprise": "Kaluza est un éditeur de logiciels pour les fournisseurs d'énergie, issu du groupe britannique OVO.",
+  "enjeu": "Poste senior de product manager dans l'équipe Energy Commerce, rattaché au Head of Product : il fait évoluer les fonctions produits et tarification de la plateforme Kaluza.",
+  "missions": [
+   "Définir et faire évoluer les fonctionnalités « produits et tarifs » de la plateforme",
+   "Travailler avec les équipes techniques et les clients fournisseurs d'énergie (détail coupé dans l'extrait)"
+  ],
+  "profil": [
+   "Niveau senior en product management",
+   "Français et anglais",
+   "Droit de travailler dans l'UE et résidence en France"
+  ],
+  "a_savoir": [
+   "55–65 k€ brut annuel, CDI à Paris",
+   "Hybride : 3 jours par semaine au bureau",
+   "Poste de product manager plutôt que d'analyste pricing",
+   "Annonce introuvable sur HelloWork : seul un extrait est disponible"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-10"
+ },
+ "adzuna-5996649510": {
+  "entreprise": "Michael Page (cabinet de recrutement) pour une ETI familiale en développement, basée à l'est de Lyon, près de Saint-Priest. Le client structure ses outils et son organisation.",
+  "enjeu": "Création d'un rôle de référent data de l'entreprise, rattaché au Responsable IT (DSI de 5 personnes). Le poste sert toutes les directions métier, avec beaucoup d'autonomie et de visibilité sur les sujets stratégiques.",
+  "missions": [
+   "Recueillir et formaliser les besoins des directions : commerce, marketing, achats, supply chain, finance, RH",
+   "Développer et maintenir les tableaux de bord sous Qlik Sense",
+   "Écrire des requêtes SQL pour extraire, consolider et analyser les données",
+   "Concevoir et faire évoluer les modèles de données, en garantir la fiabilité",
+   "Proposer des évolutions de l'environnement data (SQL, Qlik, Power BI, Python)",
+   "Accompagner les utilisateurs métier dans l'usage des données"
+  ],
+  "profil": [
+   "Bac +5 informatique, data ou décisionnel",
+   "3 ans minimum comme data analyst",
+   "SQL et modélisation de données",
+   "Qlik Sense ou un autre outil de dataviz",
+   "Python ; expérience en PME ou ETI (atout)"
+  ],
+  "a_savoir": [
+   "40–45 k€ brut annuel + prime sur objectifs, participation",
+   "CDI, télétravail 2 jours par semaine, 25 congés + 10 RTT",
+   "Poste chez le client (est lyonnais), pas chez Michael Page",
+   "L'en-tête dit « débutants acceptés », le texte demande 3 ans"
+  ],
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86308324.html",
+  "extrait": true,
+  "fait_le": "2026-12-10"
+ },
+ "adzuna-5996834411": {
+  "entreprise": "Selektiv'RH, agence de recrutement lyonnaise, pour une entreprise familiale de Bourg-en-Bresse en très forte croissance depuis 6 ans, qui vend ses produits en ligne.",
+  "enjeu": "Le poste, au siège, gère la présence et les prix des produits sur les marketplaces et le site marchand. C'est un mélange de pricing, de gestion de catalogue et de marketing digital.",
+  "missions": [
+   "Analyser prix, marges et coûts de revient des produits",
+   "Faire la veille des prix concurrents, en France et à l'étranger",
+   "Proposer des ajustements de prix et suivre leur impact (marge, volumes)",
+   "Créer et optimiser les fiches produits sur les marketplaces et le site",
+   "Activer ou désactiver les produits selon les canaux de vente",
+   "Gérer les campagnes Google Ads et les outils marketing",
+   "Produire les reportings pour la direction et suivre les relations avec les marketplaces"
+  ],
+  "profil": [
+   "Bac +2 minimum (marketing, finance, commerce)",
+   "2 à 3 ans en pricing ou en commerce",
+   "Excel avancé",
+   "Anglais (atout)"
+  ],
+  "a_savoir": [
+   "35–45 k€ brut annuel, CDI à Bourg-en-Bresse",
+   "Télétravail non précisé",
+   "Poste plus opérationnel (catalogue, Google Ads) que pur pricing"
+  ],
+  "lien": "https://www.hellowork.com/fr-fr/emplois/81737663.html",
+  "extrait": true,
+  "fait_le": "2026-12-10"
  },
  "apec-4b3ff413d93c": {
   "entreprise": "Free-Work (site d'emploi IT), pour une entreprise française reconnue de la santé.",
