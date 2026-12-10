@@ -141,6 +141,25 @@ def lire_apec(html: str) -> list[dict]:
     return offres
 
 
+_WTTJ_CONTRAT_LIEU = re.compile(r"^(.+?)\s+-\s+(.+)$")   # "CDI - Montgermont"
+
+
+def lire_wttj(html: str) -> list[dict]:
+    """Alertes « entreprises favorites » de Welcome to the Jungle.
+    Bloc : entreprise (lien), intitulé (lien), « CDI - Ville » (texte)."""
+    jetons = jetons_html(html)
+    offres = []
+    for i, (t, l) in enumerate(jetons):
+        m = _WTTJ_CONTRAT_LIEU.match(t)
+        if l is not None or not m or i < 2 or not _contrat(m.group(1)):
+            continue
+        (entreprise, l1), (titre, l2) = jetons[i - 2], jetons[i - 1]
+        if l1 and l2:
+            offres.append({"titre": titre, "entreprise": entreprise, "lieu": m.group(2),
+                           "contrat": _contrat(m.group(1)), "salaire": (None, None)})
+    return offres
+
+
 # --- Liens publics (sans suivi) -----------------------------------------------
 def lien_hellowork(o: dict) -> str:
     ville = _LIEU.match(o["lieu"]).group(1) if _LIEU.match(o["lieu"]) else ""
@@ -154,9 +173,15 @@ def lien_apec(o: dict) -> str:
         {"motsCles": f'{o["titre"]} {o["entreprise"]}'.strip()})
 
 
+def lien_wttj(o: dict) -> str:
+    return "https://www.welcometothejungle.com/fr/jobs?" + urlencode(
+        {"query": f'{o["titre"]} {o["entreprise"]}'.strip()})
+
+
 LECTEURS = {   # domaine de l'expéditeur → (nom de la source, lecteur, lien public)
     "hellowork.com": ("HelloWork (alerte)", lire_hellowork, lien_hellowork),
     "apec.fr": ("APEC (alerte)", lire_apec, lien_apec),
+    "welcometothejungle.com": ("WTTJ (alerte)", lire_wttj, lien_wttj),
 }
 
 

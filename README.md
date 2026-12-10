@@ -80,8 +80,9 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   sur `welcometothejungle.com OR indeed.com OR apec.fr OR hellowork.com`). Un lecteur par site dans
   `veille/sources/alertes_emploi.py` (`LECTEURS`) ; les e-mails non reconnus sont ignorés. Les liens
   de ces e-mails sont des redirections de suivi liées au compte : ils ne sont jamais repris, la page
-  affiche un lien de recherche public (intitulé + entreprise). Indeed et WTTJ : lecteurs à écrire
-  quand leurs premiers e-mails seront arrivés.
+  affiche un lien de recherche public (intitulé + entreprise). WTTJ : alertes « entreprises
+  favorites » lues (le site n'est jamais consulté). Indeed : lecteur à écrire quand ses premiers
+  e-mails seront arrivés.
 - **E-mail récapitulatif** : les offres dont la note atteint `notation.seuil_alerte` (80) sont
   envoyées à `GMAIL_ADRESSE` lors de l'exécution quotidienne, une seule fois par offre (marque
   `alerte` dans `data/seen.json`). Désactiver : `recap: actif: false` dans `config.yaml`.

@@ -47,3 +47,25 @@ def test_expediteurs():
     assert ae._lecteur("notification@emails.hellowork.com")[0] == "HelloWork (alerte)"
     assert ae._lecteur("offres@diffusion.apec.fr")[0] == "APEC (alerte)"
     assert ae._lecteur("candidatures@indeed.com") is None
+
+
+WTTJ = """<html><body>
+<p>9 nouveaux jobs pour vos entreprises favorites</p>
+<a href="https://t.welcometothejungle.com/c/SECRET1">Sysco France</a>
+<a href="https://t.welcometothejungle.com/c/SECRET2">Voir le profil</a>
+<p>Un nouveau job</p>
+<table><tr><td><a href="https://t.welcometothejungle.com/c/SECRET3">Sysco France</a></td></tr>
+<tr><td><a href="https://t.welcometothejungle.com/c/SECRET4">Contrôleur de gestion FP&amp;A H/F</a></td></tr>
+<tr><td>CDI - Paris</td></tr></table>
+<a href="https://t.welcometothejungle.com/c/SECRET5">Gérer mes notifications</a>
+</body></html>"""
+
+
+def test_lire_wttj():
+    from veille.sources.alertes_emploi import lien_wttj, lire_wttj, _lecteur
+    offres = lire_wttj(WTTJ)
+    assert offres == [{"titre": "Contrôleur de gestion FP&A H/F", "entreprise": "Sysco France",
+                       "lieu": "Paris", "contrat": "CDI", "salaire": (None, None)}]
+    lien = lien_wttj(offres[0])
+    assert lien.startswith("https://www.welcometothejungle.com/fr/jobs?") and "SECRET" not in lien
+    assert _lecteur("alerts@welcometothejungle.com")[0] == "WTTJ (alerte)"
