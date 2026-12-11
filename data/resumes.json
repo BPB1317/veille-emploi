@@ -663,7 +663,8 @@
    "Annonce introuvable sur HelloWork : seul un extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-11"
+  "fait_le": "2026-12-11",
+  "envoye": true
  },
  "adzuna-5998158093": {
   "entreprise": "Carrier Global est un leader mondial des solutions de chauffage, climatisation, qualité de l'air et transport frigorifique.",
@@ -681,7 +682,8 @@
    "Annonce introuvable sur HelloWork : seul un extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-11"
+  "fait_le": "2026-12-11",
+  "envoye": true
  },
  "adzuna-5998501762": {
   "entreprise": "Craftman data est une société de prestation data. Le client est Carrefour, via sa « Digital Factory Référentiel », qui gère les données de référence (produits, fournisseurs, sites) en France et pour le groupe.",
@@ -701,7 +703,8 @@
    "Seul un extrait est disponible"
   ],
   "extrait": true,
-  "fait_le": "2026-12-11"
+  "fait_le": "2026-12-11",
+  "envoye": true
  },
  "adzuna-5998915375": {
   "entreprise": "XR Groupe est un cabinet de recrutement et d'intérim fondé en 2007, spécialisé dans le transport et la logistique. Le client, non nommé, est un commissionnaire de transport qui développe ses flux industriels.",
@@ -729,7 +732,8 @@
   ],
   "lien": "https://www.hellowork.com/fr-fr/emplois/85344107.html",
   "extrait": true,
-  "fait_le": "2026-12-11"
+  "fait_le": "2026-12-11",
+  "envoye": true
  },
  "apec-4b3ff413d93c": {
   "entreprise": "Free-Work (site d'emploi IT), pour une entreprise française reconnue de la santé.",
