@@ -647,6 +647,90 @@
   "fait_le": "2026-12-10",
   "envoye": true
  },
+ "adzuna-5998128150": {
+  "entreprise": "L'Opéra national de Paris est un établissement public (Palais Garnier, Opéra Bastille), avec environ 1 500 salariés.",
+  "enjeu": "CDD de coordinateur au service technique des ventes, avec un volet revenue management : la billetterie et les prix des places.",
+  "missions": [
+   "Coordonner le service technique des ventes (billetterie)",
+   "Contribuer au revenue management : prix et remplissage des salles (détail coupé dans l'extrait)"
+  ],
+  "profil": [
+   "Non détaillé dans l'extrait"
+  ],
+  "a_savoir": [
+   "CDD à Paris, télétravail partiel",
+   "Poste de coordination plutôt que d'analyse",
+   "Annonce introuvable sur HelloWork : seul un extrait est disponible"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-11"
+ },
+ "adzuna-5998158093": {
+  "entreprise": "Carrier Global est un leader mondial des solutions de chauffage, climatisation, qualité de l'air et transport frigorifique.",
+  "enjeu": "Poste d'analyste qui mêle stratégie de prix et opérations commerciales, sur le site de Miribel (Ain, au nord-est de Lyon). Le détail des missions est coupé dans l'extrait.",
+  "missions": [
+   "Analyser et proposer la stratégie de prix (détail coupé dans l'extrait)",
+   "Appuyer les opérations commerciales : outils, données, suivi des ventes (intitulé)"
+  ],
+  "profil": [
+   "Non détaillé dans l'extrait"
+  ],
+  "a_savoir": [
+   "43–86 k€ brut annuel selon Adzuna (fourchette très large)",
+   "Miribel (01), à environ 20 km de Lyon",
+   "Annonce introuvable sur HelloWork : seul un extrait est disponible"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-11"
+ },
+ "adzuna-5998501762": {
+  "entreprise": "Craftman data est une société de prestation data. Le client est Carrefour, via sa « Digital Factory Référentiel », qui gère les données de référence (produits, fournisseurs, sites) en France et pour le groupe.",
+  "enjeu": "Mission de data analyst pour unifier et fiabiliser les données de référence de Carrefour, dans le cadre de la modernisation de ses architectures data.",
+  "missions": [
+   "Analyser et fiabiliser les données de référence : produits, fournisseurs, tiers, sites",
+   "Requêter en SQL sur BigQuery",
+   "Construire des visualisations de données (détail coupé dans l'extrait)"
+  ],
+  "profil": [
+   "Data analyst expérimenté",
+   "SQL, BigQuery, outils de dataviz"
+  ],
+  "a_savoir": [
+   "Télétravail total, mission jusqu'au 31/12/2027, démarrage dès que possible",
+   "C'est de la sous-traitance : tarif journalier maximum 480 € (Paris) ou 436 € (province)",
+   "Seul un extrait est disponible"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-11"
+ },
+ "adzuna-5998915375": {
+  "entreprise": "XR Groupe est un cabinet de recrutement et d'intérim fondé en 2007, spécialisé dans le transport et la logistique. Le client, non nommé, est un commissionnaire de transport qui développe ses flux industriels.",
+  "enjeu": "Le poste chiffre les offres de transport maritime, et aussi aérien, pour des clients industriels, y compris les marchandises hors gabarit. C'est un rôle d'expert en tarification et en réponse aux appels d'offres, sans management.",
+  "missions": [
+   "Analyser les demandes de cotation et les cahiers des charges des clients",
+   "Calculer les coûts selon les contraintes, les capacités et les objectifs de marge",
+   "Préparer les offres tarifaires et les réponses aux appels d'offres",
+   "Négocier les tarifs avec armateurs, compagnies aériennes et prestataires",
+   "Construire des solutions pour les marchandises hors gabarit",
+   "Tenir à jour grilles tarifaires et outils de chiffrage ; suivre le marché"
+  ],
+  "profil": [
+   "Formation en commerce international, transport ou supply chain",
+   "3 à 5 ans en pricing ou cotation dans le transport maritime",
+   "Excel et outils de chiffrage ; calcul des coûts et des marges",
+   "Anglais professionnel indispensable",
+   "Fret aérien et hors gabarit (atout)"
+  ],
+  "a_savoir": [
+   "Salaire selon profil (HelloWork estime 39–64 k€)",
+   "CDI à Roissy-en-France (95), 1 jour de télétravail, horaires 9 h–17 h 30",
+   "Navigo à 100 %, titres-restaurant 12,50 €, 1 RTT par mois",
+   "L'en-tête dit « 7 ans d'expérience », le texte 3 à 5 ans"
+  ],
+  "lien": "https://www.hellowork.com/fr-fr/emplois/85344107.html",
+  "extrait": true,
+  "fait_le": "2026-12-11"
+ },
  "apec-4b3ff413d93c": {
   "entreprise": "Free-Work (site d'emploi IT), pour une entreprise française reconnue de la santé.",
   "enjeu": "Faire le lien entre métiers, processus et données pour modéliser un processus existant.",
