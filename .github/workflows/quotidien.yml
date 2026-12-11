@@ -1,17 +1,15 @@
 # Veille quotidienne : collecte des offres, mise à jour de la mémoire, publication sur GitHub Pages.
 #
-# Heure : le cron de GitHub est en UTC et ses déclenchements peuvent être retardés, voire
-# sautés aux heures pleines (xx:00). On vise donc 6 h 37 à Paris (minute creuse), avec un
-# créneau de rattrapage à 9 h 37 qui ne tourne que si rien n'a été publié depuis minuit.
-# Changement d'heure : deux crons UTC par créneau, l'étape « Heure de Paris » garde le bon.
+# Heure : le cron de GitHub est en UTC, et ses déclenchements arrivent souvent avec des heures de
+# retard, voire jamais. On en programme donc un par heure (minute creuse :37) ; chacun regarde
+# l'heure réelle à Paris et le fichier data/dernier_passage.txt : la collecte ne tourne que s'il
+# est au moins 6 h à Paris et qu'aucun passage n'a encore eu lieu ce jour-là. Les autres
+# déclenchements s'arrêtent en quelques secondes.
 name: Veille quotidienne
 
 on:
   schedule:
-    - cron: "37 4 * * *"   # 6 h 37 à Paris en été (UTC+2)
-    - cron: "37 5 * * *"   # 6 h 37 à Paris en hiver (UTC+1)
-    - cron: "37 7 * * *"   # rattrapage 9 h 37 en été
-    - cron: "37 8 * * *"   # rattrapage 9 h 37 en hiver
+    - cron: "37 4-12 * * *"   # toutes les heures de 5 h 37 à 13 h 37 (hiver) / 6 h 37 à 14 h 37 (été)
   workflow_dispatch:       # bouton « Run workflow » pour lancer à la main
   push:
     branches: [main]
@@ -25,7 +23,6 @@ on:
 
 permissions:
   contents: write          # pour committer data/seen.json
-  deployments: read       # rattrapage : date de la dernière publication
   pages: write
   id-token: write
 
@@ -40,35 +37,29 @@ jobs:
       name: github-pages
       url: ${{ steps.deploiement.outputs.page_url }}
     steps:
-      - name: Heure de Paris
+      - uses: actions/checkout@v7
+
+      - name: Faut-il lancer la collecte ?
         id: heure
         env:
-          CRON: ${{ github.event.schedule }}
-          GH_TOKEN: ${{ github.token }}
-          DEPOT: ${{ github.repository }}
+          EVENEMENT: ${{ github.event_name }}
         run: |
-          decalage=$(TZ=Europe/Paris date +%z)        # +0100 (hiver) ou +0200 (été)
-          case "$CRON|$decalage" in
-            "|"*|"37 4 * * *|+0200"|"37 5 * * *|+0100")
-              echo "lancer=oui" >> "$GITHUB_OUTPUT" ;;
-            "37 7 * * *|+0200"|"37 8 * * *|+0100")
-              # Rattrapage : seulement si aucune publication depuis minuit (heure de Paris)
-              minuit=$(date -u -d "$(TZ=Europe/Paris date +%F) 00:00 $decalage" +%FT%TZ)
-              derniere=$(gh api "repos/$DEPOT/deployments?environment=github-pages&per_page=1" --jq '.[0].created_at // ""')
-              if [[ "$derniere" < "$minuit" ]]; then
-                echo "Pas de publication aujourd'hui : rattrapage."
-                echo "lancer=oui" >> "$GITHUB_OUTPUT"
-              else
-                echo "Déjà publiée aujourd'hui ($derniere) : rattrapage inutile."
-                echo "lancer=non" >> "$GITHUB_OUTPUT"
-              fi ;;
-            *)
-              echo "Horaire ignoré (Paris $decalage) : l'autre cron correspond à l'heure voulue."
-              echo "lancer=non" >> "$GITHUB_OUTPUT" ;;
-          esac
-
-      - uses: actions/checkout@v7
-        if: steps.heure.outputs.lancer == 'oui'
+          aujourd_hui=$(TZ=Europe/Paris date +%F)
+          heure=$(TZ=Europe/Paris date +%H)
+          dernier=$(cat data/dernier_passage.txt 2>/dev/null || echo "")
+          if [ "$EVENEMENT" != "schedule" ]; then
+            echo "Lancement manuel ou modification du code : collecte."
+            echo "lancer=oui" >> "$GITHUB_OUTPUT"
+          elif [ "$dernier" = "$aujourd_hui" ]; then
+            echo "Passage déjà fait aujourd'hui ($aujourd_hui) : rien à faire."
+            echo "lancer=non" >> "$GITHUB_OUTPUT"
+          elif [ "$heure" -lt 6 ]; then
+            echo "Il est ${heure} h à Paris : trop tôt, on attend 6 h."
+            echo "lancer=non" >> "$GITHUB_OUTPUT"
+          else
+            echo "Premier passage du $aujourd_hui (${heure} h à Paris) : collecte."
+            echo "lancer=oui" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-python@v7
         if: steps.heure.outputs.lancer == 'oui'
@@ -100,7 +91,8 @@ jobs:
         run: |
           git config user.name "veille-emploi[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/seen.json data/resumes.json data/a_resumer.json data/page.json
+          TZ=Europe/Paris date +%F > data/dernier_passage.txt
+          git add data/seen.json data/resumes.json data/a_resumer.json data/page.json data/dernier_passage.txt
           if git diff --cached --quiet; then
             echo "Mémoire inchangée."
           else
