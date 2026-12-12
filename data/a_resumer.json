@@ -1,1 +1,75 @@
-[]
+[
+ {
+  "id": "hellowork-a033d1e27e2a",
+  "note": 70,
+  "titre": "Chargé de Pricing H/F",
+  "entreprise": "Opteven",
+  "lieu": "Villeurbanne - 69",
+  "contrat": "CDI",
+  "teletravail": "",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.hellowork.com/fr-fr/emploi/recherche.html?k=Charg%C3%A9+de+Pricing+H%2FF+Opteven&l=Villeurbanne",
+  "ids": [
+   "hellowork-a033d1e27e2a"
+  ],
+  "extrait": true,
+  "texte": ""
+ },
+ {
+  "id": "adzuna-6000642299",
+  "note": 60,
+  "titre": "Data Analyst H/F (IT)",
+  "entreprise": "MICHAEL PAGE INTERNATIONAL FRANCE",
+  "lieu": "Saint-Priest, Lyon",
+  "contrat": "CDI",
+  "teletravail": "",
+  "salaire_min": 40000,
+  "salaire_max": 45000,
+  "url": "https://www.adzuna.fr/details/6000642299",
+  "ids": [
+   "adzuna-6000642299",
+   "adzuna-5999839355",
+   "adzuna-5997884658",
+   "adzuna-5995649662"
+  ],
+  "extrait": true,
+  "texte": "Description du poste : En tant que Data Analyst, en CDI, vous rejoignez une DSI de 5 personnes et êtes rattaché·e au Responsable IT. Véritable référent·e Data de l'entreprise, vous intervenez auprès de l'ensemble des directions métiers dans l'analyse, la structuration et la valorisation des données. Ce poste offre une forte autonomie, un périmètre transverse et une visibilité importante sur les enjeux stratégiques de l'entreprise. Vos missions seront les suivantes : Recueillir, challenger et fo…"
+ },
+ {
+  "id": "adzuna-6000361709",
+  "note": 60,
+  "titre": "Data Analyst H/F (CDI)",
+  "entreprise": "MICHAEL PAGE",
+  "lieu": "Saint-Priest, Lyon",
+  "contrat": "CDI",
+  "teletravail": "",
+  "salaire_min": 40000.0,
+  "salaire_max": 45000.0,
+  "url": "https://www.adzuna.fr/details/6000361709",
+  "ids": [
+   "adzuna-6000361709",
+   "adzuna-5999008603",
+   "hellowork-300179fdae79"
+  ],
+  "extrait": true,
+  "texte": "Notre client est une ETI familiale en développement, qui poursuit la structuration de ses outils et de son organisation. Basée à l'est de Lyon (à proximité de Saint-Priest), elle recrute un·e Data Analyst afin de devenir le référent des sujets Data au sein de l'entreprise. Rattaché·e au Responsable IT, vous intervenez auprès de l'ensemble des directions métiers. Vous disposez d'une réelle autonomie pour recueillir les besoins, structurer et fiabiliser les données, développer les outils de repor…"
+ },
+ {
+  "id": "adzuna-5999166157",
+  "note": 50,
+  "titre": "Pricing Strategy & Sales Operations Analyst H/F",
+  "entreprise": "Carrier",
+  "lieu": "Montluel, Bourg-en-Bresse",
+  "contrat": "",
+  "teletravail": "",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/land/ad/5999166157?se=HilWQ2f28RGtX7yeciEipw&v=92BCF6532A5AB4CA8DFDC6C6FCFEC8E52BA73D7B",
+  "ids": [
+   "adzuna-5999166157"
+  ],
+  "extrait": true,
+  "texte": "À propos de Carrier Carrier Global Corporation, leader mondial des solutions intelligentes pour le climat et l'énergie, s'engage à développer des innovations qui apportent confort, sécurité et durabilité au quotidien. Grâce à des avancées de pointe dans des solutions climatiques telles que le contrôle de la température, la qualité de l'air et le transport, nous améliorons la vie, soutenons des secteurs essentiels et assurons le transport sécurisé des denrées alimentaires, des médicaments vitaux…"
+ }
+]
