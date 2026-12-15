@@ -234,7 +234,7 @@ cibles:
       - analyste data
       - analyste de donnees
       - analyste donnees
-    zones: [france]
+    zones: [lyon, macon, paris, remote_france]
   C:
     nom: Revenue management
     intitules:
@@ -265,7 +265,7 @@ cibles:
       - data manager
       - statisticien
       - statisticienne
-    zones: [france]
+    zones: [lyon, macon, paris, remote_france]
 
 # Entreprises qui m'intéressent (bonus de note à l'étape 3)
 entreprises_cibles:

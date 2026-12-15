@@ -66,12 +66,12 @@ def test_cible_b_a_lyon():
 
 def test_zones_b_c_d():
     marseille = dict(lat=43.30, lon=5.37)
-    assert filtres.cibles_de(_offre(**marseille), CONFIG) == ["B"]           # B : toute la France
-    assert filtres.cibles_de(_offre(titre="Data steward", **marseille), CONFIG) == ["D"]
-    rm = _offre(titre="Revenue Manager", **marseille)                        # C : zones proches
-    assert filtres.cibles_de(rm, CONFIG) == []
-    rm.teletravail = "total"
-    assert filtres.cibles_de(rm, CONFIG) == ["C"]
+    for titre, cible in (("Pricing Analyst", "B"), ("Revenue Manager", "C"), ("Data steward", "D")):
+        assert filtres.cibles_de(_offre(titre=titre), CONFIG) == [cible]     # Lyon
+        o = _offre(titre=titre, **marseille)
+        assert filtres.cibles_de(o, CONFIG) == []                            # trop loin…
+        o.teletravail = "total"
+        assert filtres.cibles_de(o, CONFIG) == [cible]                       # … sauf en télétravail total
 
 
 def test_data_analyst_paris_sportifs_dans_la_cible_a():

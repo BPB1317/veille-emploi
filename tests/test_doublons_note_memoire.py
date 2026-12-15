@@ -110,7 +110,7 @@ def test_paris_sur_site_et_hybride():
     lyon = Offre(id="p3", titre="Revenue Manager", lieu="Lyon", date=jour)
     toulouse = Offre(id="p4", titre="Pricing Analyst", lieu="Toulouse", date=jour)
     gardees = filtres.appliquer([sur_site, hybride, lyon, toulouse], CONFIG)
-    assert [o.zone for o in gardees] == ["Paris", "Paris (hybride)", "Lyon", "France (autre)"]
+    assert [o.zone for o in gardees] == ["Paris", "Paris (hybride)", "Lyon"]
     notation.noter_tout(gardees, CONFIG)
     assert lyon.note > hybride.note > sur_site.note
 
