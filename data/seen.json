@@ -1,9 +1,87 @@
 {
+ "adzuna-5970332588": {
+  "titre": "Responsable performance F/H",
+  "entreprise": "Kuehne + Nagel",
+  "date": "2026-11-18",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5971223199": {
+  "titre": "Responsable performance / Data Analyst H/F",
+  "entreprise": "Kuehne+Nagel",
+  "date": "2026-11-19",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5971787359": {
+  "titre": "Contrôleur de gestion industriel H/F (CDI)",
+  "entreprise": "Talents Finance",
+  "date": "2026-11-19",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5974795639": {
+  "titre": "Team Leader Performance et support F/H",
+  "entreprise": "Kuehne + Nagel",
+  "date": "2026-11-22",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5976140666": {
+  "titre": "Team Leader Performance et support F/H",
+  "entreprise": "Kuehne + Nagel",
+  "date": "2026-11-22",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5983871866": {
+  "titre": "Responsable pilotage transport 3PL",
+  "entreprise": "Fed Group",
+  "date": "2026-12-01",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5983885543": {
+  "titre": "Data Analyst Sénior/Power BI - LYON H/F - CDI F/H",
+  "entreprise": "Collective",
+  "date": "2026-12-01",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5984698758": {
+  "titre": "Data Analyst Sénior/Power BI - LYON H/F - CDI F/H",
+  "entreprise": "Collective",
+  "date": "2026-12-01",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5984701287": {
+  "titre": "Responsable pilotage transport 3PL F/H",
+  "entreprise": "Fed Supply",
+  "date": "2026-12-01",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5985506973": {
+  "titre": "Gestionnaire Sinistres Multiproduits - H/F",
+  "entreprise": "ETIK Assurance",
+  "date": "2026-12-02",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5985577309": {
+  "titre": "Contrôleur de gestion H/F",
+  "entreprise": "SIRIUS RECRUTEMENT",
+  "date": "2026-12-02",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5985609209": {
+  "titre": "Responsable pilotage transport 3PL",
+  "entreprise": "Fed Group",
+  "date": "2026-12-01",
+  "vu_le": "2026-12-15"
+ },
  "adzuna-5985723015": {
   "titre": "Data Analyst Confirmé H/F (IT)",
   "entreprise": "Free-Work",
   "date": "2026-12-02",
   "vu_le": "2026-12-09"
+ },
+ "adzuna-5986429505": {
+  "titre": "Analyste Support Fonctionnel F/H (CDI)",
+  "entreprise": "ALLIADE HABITAT",
+  "date": "2026-12-02",
+  "vu_le": "2026-12-15"
  },
  "adzuna-5987176050": {
   "titre": "Data Analyst Confirmé F/H (CDI)",
@@ -11,17 +89,42 @@
   "date": "2026-12-03",
   "vu_le": "2026-12-09"
  },
+ "adzuna-5987279254": {
+  "titre": "Chargé d'études - Référent Technique Informatique (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-03",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5987467744": {
+  "titre": "Contrôleur de gestion H/F",
+  "entreprise": "SIRIUS RECRUTEMENT",
+  "date": "2026-12-02",
+  "vu_le": "2026-12-15"
+ },
  "adzuna-5988266439": {
   "titre": "Air Freight Pricing Specialist",
   "entreprise": "C.H. Robinson",
   "date": "2026-12-03",
   "vu_le": "2026-12-09"
  },
+ "adzuna-5988276628": {
+  "titre": "Chargé(e) de pilotage de gestion formation F/H",
+  "entreprise": "Groupe APICIL",
+  "date": "2026-12-03",
+  "vu_le": "2026-12-15",
+  "alerte": true
+ },
  "adzuna-5988281266": {
   "titre": "Revenue Manager multi-sites",
   "entreprise": "Alboran Management",
   "date": "2026-12-03",
   "vu_le": "2026-12-09"
+ },
+ "adzuna-5989052505": {
+  "titre": "Gestionnaire Sinistres Gestion de Loyers Impayés F/H/X",
+  "entreprise": "jobPosting",
+  "date": "2026-12-04",
+  "vu_le": "2026-12-15"
  },
  "adzuna-5989200148": {
   "titre": "Revenue Manager H/F",
@@ -35,6 +138,12 @@
   "date": "2026-12-03",
   "vu_le": "2026-12-09"
  },
+ "adzuna-5989230882": {
+  "titre": "Analyste Supports et Tests Applicatifs H/F",
+  "entreprise": "UAF LIFE Patrimoine",
+  "date": "2026-12-04",
+  "vu_le": "2026-12-15"
+ },
  "adzuna-5989547738": {
   "titre": "Data Analyst confirmé",
   "entreprise": "ACT DIGITAL FRANCE",
@@ -46,6 +155,27 @@
   "entreprise": "ACT DIGITAL FRANCE",
   "date": "2026-12-04",
   "vu_le": "2026-12-09"
+ },
+ "adzuna-5989617590": {
+  "titre": "Gestionnaire de Sinistres Entreprises confirmé H/F",
+  "entreprise": "FAB Group",
+  "date": "2026-12-04",
+  "vu_le": "2026-12-15",
+  "alerte": true
+ },
+ "adzuna-5989617859": {
+  "titre": "Gestionnaire de Sinistres Entreprises confirmé H/F",
+  "entreprise": "FAB Group",
+  "date": "2026-12-04",
+  "vu_le": "2026-12-15",
+  "alerte": true
+ },
+ "adzuna-5989625129": {
+  "titre": "Analyste fonctionnel / Business Analyst – Processus métier et IA F/H",
+  "entreprise": "CEORIS",
+  "date": "2026-12-04",
+  "vu_le": "2026-12-15",
+  "alerte": true
  },
  "adzuna-5989638844": {
   "titre": "Data Analyst confirmé F/H",
@@ -78,6 +208,12 @@
   "date": "2026-12-05",
   "vu_le": "2026-12-09"
  },
+ "adzuna-5990509380": {
+  "titre": "Gestionnaire Sinistres Gestion de Loyers Impayés X/F/H",
+  "entreprise": "EFFEKTIV",
+  "date": "2026-12-05",
+  "vu_le": "2026-12-15"
+ },
  "adzuna-5990509398": {
   "titre": "Data Analyst confirmé",
   "entreprise": "Direct Emploi",
@@ -89,6 +225,13 @@
   "entreprise": "Michael Page",
   "date": "2026-12-06",
   "vu_le": "2026-12-09"
+ },
+ "adzuna-5992383340": {
+  "titre": "Gestionnaire sinistres immeuble H/F",
+  "entreprise": "Comptalents",
+  "date": "2026-12-06",
+  "vu_le": "2026-12-15",
+  "alerte": true
  },
  "adzuna-5992558137": {
   "titre": "SOHOMA - Revenue Manager Multi-Hôtels (H/F)",
@@ -114,11 +257,23 @@
   "date": "2026-12-07",
   "vu_le": "2026-12-09"
  },
+ "adzuna-5993413844": {
+  "titre": "Gestionnaire Sinistres Gestion de Loyers Impayés X/F/H",
+  "entreprise": "EFFEKTIV",
+  "date": "2026-12-05",
+  "vu_le": "2026-12-15"
+ },
  "adzuna-5993730502": {
   "titre": "Data analyste informatique Senior SQL/BigQuery (IT)",
   "entreprise": "Craftman data",
   "date": "2026-12-07",
   "vu_le": "2026-12-09"
+ },
+ "adzuna-5993900420": {
+  "titre": "Chef(fe) de Projet Données Produits PIM DAM - CDI",
+  "entreprise": "La Rosée",
+  "date": "2026-12-08",
+  "vu_le": "2026-12-15"
  },
  "adzuna-5994014499": {
   "titre": "Data Analyst Confirmé F/H (CDI)",
@@ -159,6 +314,12 @@
  "adzuna-5994093983": {
   "titre": "AMOA Finance / Data Analyst Power BI - Freelance",
   "entreprise": "Collective.work",
+  "date": "2026-12-08",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5994135768": {
+  "titre": "Data Quality Manager / Référent Gouvernance des Données – Expert HASTUS (H/F) (IT)",
+  "entreprise": "Free-Work",
   "date": "2026-12-08",
   "vu_le": "2026-12-15"
  },
@@ -215,6 +376,13 @@
   "entreprise": "EDF",
   "date": "2026-12-08",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-5994621263": {
+  "titre": "Chargé(e) de pilotage partenaires & performance client F/H",
+  "entreprise": "Alptis",
+  "date": "2026-12-08",
+  "vu_le": "2026-12-15",
+  "alerte": true
  },
  "adzuna-5994621576": {
   "titre": "Revenue Manager F/H",
@@ -312,6 +480,12 @@
   "date": "2026-12-08",
   "vu_le": "2026-12-15"
  },
+ "adzuna-5995527347": {
+  "titre": "Responsable Service Sinistres DAB (F/H/X)",
+  "entreprise": "jobPosting",
+  "date": "2026-12-09",
+  "vu_le": "2026-12-15"
+ },
  "adzuna-5995645315": {
   "titre": "Data Analyste Marketing & Performance Commerciale (F/H)",
   "entreprise": "AsturienneSGDBF",
@@ -322,7 +496,8 @@
   "titre": "Data Analyst F/H",
   "entreprise": "MICHAEL PAGE INTERNATIONAL FRANCE",
   "date": "2026-12-09",
-  "vu_le": "2026-12-11"
+  "vu_le": "2026-12-11",
+  "alerte": true
  },
  "adzuna-5995668060": {
   "titre": "Reporting Analyst - Projet GNL (H/F)",
@@ -340,6 +515,12 @@
   "titre": "Data manager reprise des données - Sage X3/Talend F/H",
   "entreprise": "AMILTONE",
   "date": "2026-12-08",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5996024017": {
+  "titre": "Responsable Service Sinistres DAB (F/H/X)",
+  "entreprise": "EFFEKTIV",
+  "date": "2026-12-09",
   "vu_le": "2026-12-15"
  },
  "adzuna-5996029996": {
@@ -388,6 +569,12 @@
   "titre": "Data manager reprise des données - Sage X3/Talend F/H",
   "entreprise": "AMILTONE",
   "date": "2026-12-08",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5996057166": {
+  "titre": "Responsable Service Sinistres DAB (F/H/X)",
+  "entreprise": "EFFEKTIV",
+  "date": "2026-12-09",
   "vu_le": "2026-12-15"
  },
  "adzuna-5996058430": {
@@ -544,6 +731,12 @@
   "titre": "Data Analyst Audit - Assurance Santé et Prévoyance - Freelance",
   "entreprise": "Collective.work",
   "date": "2026-12-10",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-5996981556": {
+  "titre": "Responsable Service Sinistres DAB (F/H/X)",
+  "entreprise": "EFFEKTIV",
+  "date": "2026-12-09",
   "vu_le": "2026-12-15"
  },
  "adzuna-5997125489": {
@@ -786,6 +979,12 @@
   "date": "2026-12-11",
   "vu_le": "2026-12-15"
  },
+ "adzuna-5999742790": {
+  "titre": "Gestionnaire production et sinistres MRI H/F",
+  "entreprise": "Comptalents",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-15"
+ },
  "adzuna-5999755004": {
   "titre": "Data manager SAP F/H",
   "entreprise": "Akkey",
@@ -844,7 +1043,8 @@
   "titre": "Data Analyst H/F (IT)",
   "entreprise": "MICHAEL PAGE INTERNATIONAL FRANCE",
   "date": "2026-12-09",
-  "vu_le": "2026-12-12"
+  "vu_le": "2026-12-12",
+  "alerte": true
  },
  "adzuna-5999905169": {
   "titre": "Data Analyst Business Intelligence CDD (F/H)",
@@ -910,7 +1110,8 @@
   "titre": "Data Analyst H/F (CDI)",
   "entreprise": "MICHAEL PAGE",
   "date": "2026-12-11",
-  "vu_le": "2026-12-12"
+  "vu_le": "2026-12-12",
+  "alerte": true
  },
  "adzuna-6000506368": {
   "titre": "CLINICAL DATA MANAGER — H/F",
@@ -952,7 +1153,8 @@
   "titre": "Data Analyst H/F (IT)",
   "entreprise": "MICHAEL PAGE INTERNATIONAL FRANCE",
   "date": "2026-12-09",
-  "vu_le": "2026-12-12"
+  "vu_le": "2026-12-12",
+  "alerte": true
  },
  "adzuna-6000644831": {
   "titre": "Data manager reprise des données - Sage X3/Talend (H/F)",
@@ -970,6 +1172,12 @@
   "titre": "Data Manager SAGE X3 / Talend F/H",
   "entreprise": "AMILTONE",
   "date": "2026-12-08",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-6001245315": {
+  "titre": "Gestionnaire de dossiers sinistres et travaux F/H",
+  "entreprise": "Dynaren",
+  "date": "2026-12-12",
   "vu_le": "2026-12-15"
  },
  "adzuna-6001245683": {
@@ -1073,6 +1281,12 @@
   "entreprise": "Fonction Publique Territoriale",
   "date": "2026-12-13",
   "vu_le": "2026-12-13"
+ },
+ "adzuna-6002728877": {
+  "titre": "Gestionnaire de dossiers sinistres et travaux F/H",
+  "entreprise": "Alkera",
+  "date": "2026-12-13",
+  "vu_le": "2026-12-15"
  },
  "adzuna-6002731963": {
   "titre": "Responsable Tarification H/F",
@@ -1234,6 +1448,19 @@
   "titre": "Data Analyst F/H",
   "entreprise": "MICHAEL PAGE INTERNATIONAL FRANCE",
   "date": "2026-12-09",
+  "vu_le": "2026-12-15",
+  "alerte": true
+ },
+ "adzuna-6003908918": {
+  "titre": "Chargé d'études - Communauté de Com. Bresse et Saône",
+  "entreprise": "Fonction publique Territoriale",
+  "date": "2026-12-14",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-6004061889": {
+  "titre": "Controleur de gestion (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-14",
   "vu_le": "2026-12-15"
  },
  "adzuna-6004154996": {
@@ -1368,6 +1595,12 @@
   "date": "2026-12-15",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6004615122": {
+  "titre": "Controleur de gestion (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-14",
+  "vu_le": "2026-12-15"
+ },
  "adzuna-6004615183": {
   "titre": "Analyste contrôle de gestion - data analyst (F/H)",
   "entreprise": "France Travail",
@@ -1395,6 +1628,12 @@
  "adzuna-6004756026": {
   "titre": "14/12/2026 - Contrôleur de Gestion / Statisticien H/F (Centre hospitalier Pau)",
   "entreprise": "",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-15"
+ },
+ "adzuna-6004979861": {
+  "titre": "Gestionnaire sinistres mri/pno f/h (CDI)",
+  "entreprise": "Talents Finance",
   "date": "2026-12-15",
   "vu_le": "2026-12-15"
  },
@@ -1452,6 +1691,12 @@
   "date": "2026-12-08",
   "vu_le": "2026-12-15"
  },
+ "apec-d7c1adbef866": {
+  "titre": "Analyste SOC N2 F/H",
+  "entreprise": "Act Digital France",
+  "date": "2026-12-09",
+  "vu_le": "2026-12-15"
+ },
  "apec-e4d2636ac572": {
   "titre": "Data Analyst Power BI (H/F) - CDI F/H",
   "entreprise": "Collective",
@@ -1480,7 +1725,8 @@
   "titre": "Data Analyst H/F (CDI)",
   "entreprise": "MICHAEL PAGE",
   "date": "2026-12-11",
-  "vu_le": "2026-12-12"
+  "vu_le": "2026-12-12",
+  "alerte": true
  },
  "hellowork-4cc5bdcc68f5": {
   "titre": "Data Manager SAGE X3 / Talend F/H",
@@ -1504,7 +1750,8 @@
   "titre": "Chargé de Pricing H/F",
   "entreprise": "Opteven",
   "date": "2026-12-11",
-  "vu_le": "2026-12-12"
+  "vu_le": "2026-12-12",
+  "alerte": true
  },
  "hellowork-abcd8aa19897": {
   "titre": "Data manager reprise des données - Sage X3/Talend F/H",
@@ -1521,6 +1768,12 @@
  "hellowork-d1f9d07fdfe8": {
   "titre": "Data Manager - Responsable Data H/F",
   "entreprise": "Draks",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-15"
+ },
+ "hellowork-e714e0226a3a": {
+  "titre": "Business Analyst - Migration de Données - Lyon H/F",
+  "entreprise": "Sopra Steria",
   "date": "2026-12-11",
   "vu_le": "2026-12-15"
  },

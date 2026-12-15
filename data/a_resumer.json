@@ -1,131 +1,261 @@
 [
  {
-  "id": "adzuna-6003784345",
-  "note": 50,
-  "titre": "Data Manager SAGE X3 / Talend F/H",
-  "entreprise": "AMILTONE",
+  "id": "adzuna-5994621263",
+  "note": 100,
+  "titre": "Chargé(e) de pilotage partenaires & performance client F/H",
+  "entreprise": "Alptis",
   "lieu": "Lyon, Rhône",
   "contrat": "CDI",
-  "teletravail": "",
+  "teletravail": "hybride",
   "salaire_min": 40000,
-  "salaire_max": 50000,
-  "url": "https://www.adzuna.fr/details/6003784345",
+  "salaire_max": 45000,
+  "url": "https://www.adzuna.fr/details/5994621263",
   "ids": [
-   "adzuna-6003784345",
-   "adzuna-6002100578",
-   "adzuna-6001181058",
-   "adzuna-6000642284",
-   "adzuna-5999723176",
-   "hellowork-4cc5bdcc68f5"
+   "adzuna-5994621263"
   ],
   "extrait": true,
-  "texte": "Vos missions ? En tant que Data Manager SAGE X3 / Talend (H/F), vous serez en charge des missions suivantes: - Paramétrer et configurer l'ERP Sage X3 selon les processus de l'entreprise - Diagnostiquer et résoudre les incidents liés à Sage X3 - Utiliser comprendre Talend. - Participer aux évolutions et optimisations de l'ERP - Suivre les projets en respectant les délais, coûts et qualité - Participer aux phases de déploiement (installation, recette, mise en production) Profil recherché Alors ? …"
+  "texte": "Au sein du Pôle Pilotage Transverse de la Direction Expérience Client, vous contribuez à améliorer la performance et à faire évoluer les activités de la Direction. Interlocuteur privilégié des partenaires de la Direction (prestataires et assureurs), vous accompagnez les différents services de la Direction Expérience Client dans l’identification de leurs pistes d’optimisation et pilotez leur mise en œuvre, notamment par l’automatisation, en lien avec les métiers et les fonctions support. Vos mis…"
  },
  {
-  "id": "adzuna-5996056707",
-  "note": 50,
-  "titre": "Data manager reprise des données - Sage X3/Talend F/H",
-  "entreprise": "AMILTONE",
-  "lieu": "Lyon, Rhône",
-  "contrat": "CDI",
-  "teletravail": "",
-  "salaire_min": 40000,
-  "salaire_max": 50000,
-  "url": "https://www.adzuna.fr/details/5996056707",
-  "ids": [
-   "adzuna-5996056707",
-   "adzuna-5995980986",
-   "adzuna-5995521756",
-   "adzuna-5994586581",
-   "hellowork-abcd8aa19897"
-  ],
-  "extrait": true,
-  "texte": "Vos missions : Intégré à nos équipes sur notre Factory ou chez nos clients, vous interviendrez en tant que Data manager reprise des données - Sage X3/Talend (H/F) et vous assurerez les missions suivantes : Reprise et fiabilisation des données : - Participer à la préparation et à la reprise des données vers Sage X3. - Analyser les données existantes, identifier les anomalies et contribuer à leur correction. - Contrôler la qualité, la cohérence et l'exhaustivité des données avant et après leur tr…"
- },
- {
-  "id": "hellowork-d1f9d07fdfe8",
-  "note": 50,
-  "titre": "Data Manager - Responsable Data H/F",
-  "entreprise": "Draks",
-  "lieu": "Lyon - 69",
-  "contrat": "CDI",
-  "teletravail": "",
-  "salaire_min": 60000.0,
-  "salaire_max": 64999.98,
-  "url": "https://www.hellowork.com/fr-fr/emploi/recherche.html?k=Data+Manager+-+Responsable+Data+H%2FF+Draks&l=Lyon",
-  "ids": [
-   "hellowork-d1f9d07fdfe8"
-  ],
-  "extrait": true,
-  "texte": ""
- },
- {
-  "id": "hellowork-f64f599f9fc6",
-  "note": 50,
-  "titre": "Responsable Data - Data Manager H/F",
-  "entreprise": "Silkhom",
-  "lieu": "Lyon 3e - 69",
-  "contrat": "CDI",
-  "teletravail": "",
-  "salaire_min": 58000.0,
-  "salaire_max": 68000.0,
-  "url": "https://www.hellowork.com/fr-fr/emploi/recherche.html?k=Responsable+Data+-+Data+Manager+H%2FF+Silkhom&l=Lyon",
-  "ids": [
-   "hellowork-f64f599f9fc6"
-  ],
-  "extrait": true,
-  "texte": ""
- },
- {
-  "id": "apec-6d59860c64df",
-  "note": 40,
-  "titre": "Responsable Data - Data Manager F/H",
-  "entreprise": "Hellowork",
-  "lieu": "Lyon 03 - 69",
-  "contrat": "CDI",
-  "teletravail": "",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.apec.fr/candidat/recherche-emploi.html/emploi?motsCles=Responsable+Data+-+Data+Manager+F%2FH+Hellowork",
-  "ids": [
-   "apec-6d59860c64df"
-  ],
-  "extrait": true,
-  "texte": ""
- },
- {
-  "id": "adzuna-6000644831",
-  "note": 35,
-  "titre": "Data manager reprise des données - Sage X3/Talend (H/F)",
-  "entreprise": "France Travail",
-  "lieu": "Villeurbanne, Lyon",
-  "contrat": "",
-  "teletravail": "",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/6000644831",
-  "ids": [
-   "adzuna-6000644831",
-   "adzuna-5995520866"
-  ],
-  "extrait": true,
-  "texte": "Description du poste : Qui sommes-nous ? Nous sommes passionnés par les nouvelles technologies, et vous ? Rejoindre Amiltone, c'est intégrer des équipes dynamiques et soudées dans le cadre de projets novateurs et ambitieux. Nous relevons les challenges techniques de nos clients et les accompagnons dans leur transformation digitale. Pourquoi choisir Amiltone ? Amiltone, plus qu'une entreprise, un état d'esprit ! Notre objectif ? Votre épanouissement professionnel ! Nous avons à cœur de : Vous ac…"
- },
- {
-  "id": "adzuna-6000641815",
-  "note": 35,
-  "titre": "Data Manager SAGE X3 / Talend (F/H)",
-  "entreprise": "jobPosting",
+  "id": "adzuna-5988276628",
+  "note": 100,
+  "titre": "Chargé(e) de pilotage de gestion formation F/H",
+  "entreprise": "Groupe APICIL",
   "lieu": "1er-Arrondissement, Lyon",
   "contrat": "",
-  "teletravail": "",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/6000641815",
+  "teletravail": "hybride",
+  "salaire_min": 33000,
+  "salaire_max": 35000,
+  "url": "https://www.adzuna.fr/details/5988276628",
   "ids": [
-   "adzuna-6000641815"
+   "adzuna-5988276628"
   ],
   "extrait": true,
-  "texte": "Entreprise : Qui sommes-nous ? Nous sommes passionnés par les nouvelles technologies, et vous ? Rejoindre Amiltone, c'est intégrer des équipes dynamiques et soudées dans le cadre de projets novateurs et ambitieux. Nous relevons les challenges techniques de nos clients et les accompagnons dans leur transformation digitale. Pourquoi choisir Amiltone ? Amiltone, plus qu'une entreprise, un état d'esprit ! Notre objectif ? Votre épanouissement professionnel ! Nous avons à cœur de : Vous accompagner …"
+  "texte": "Chargé(e) de pilotage de gestion formation F/H - req3401 RÉFÉRENCE : req3401 ENTITE : UNIVERSITE GROUPE APICIL TYPE CONTRAT : CDI DURÉE (EN MOIS) : RÉMUNÉRATION : 33-35 k€ AVANTAGES : Vous évoluerez dans un cadre avec des conditions de travail favorables à votre épanouissement (télétravail, horaires avec plages fixes et variables, bienveillance et valeurs humaines : Groupe « Great place to work », évolution et plan de carrière) : - RTT - Prime d’intéressement et participation - Remboursement à …"
+ },
+ {
+  "id": "adzuna-5989625129",
+  "note": 80,
+  "titre": "Analyste fonctionnel / Business Analyst – Processus métier et IA F/H",
+  "entreprise": "CEORIS",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 40000,
+  "salaire_max": 50000,
+  "url": "https://www.adzuna.fr/details/5989625129",
+  "ids": [
+   "adzuna-5989625129"
+  ],
+  "extrait": true,
+  "texte": "Contexte de la mission Dans le cadre du développement des cas d'usage IA au sein de notre client basé à Lyon, nous cherchons un Business Analyst H/F ayant une expertise dans l'intelligence artificielle pour renforcer l'équipe de la plateforme IA. Cette fonction est rattachée au CSM Plateformes DATA - IA - RPA et suivie par un Product Owner. Missions principales - Animer et recueillir les besoins métiers auprès des parties prenantes (interviews, ateliers, questionnaires) - Identifier, clarifier …"
+ },
+ {
+  "id": "adzuna-5992383340",
+  "note": 80,
+  "titre": "Gestionnaire sinistres immeuble H/F",
+  "entreprise": "Comptalents",
+  "lieu": "1er-Arrondissement, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 30000,
+  "salaire_max": 40000,
+  "url": "https://www.adzuna.fr/details/5992383340",
+  "ids": [
+   "adzuna-5992383340"
+  ],
+  "extrait": true,
+  "texte": "Talents Banque Assurance, cabinet de recrutement dédié aux métiers de la Banque au sein du Groupe Linking Talents vous accompagne dans la réalisation de vos projets professionnels en vous proposant des offres ciblées correspondant à votre profil et vos attentes. Nos consultants sont animés par le souhait d'une collaboration satisfaisante sur le long terme, gage d'un recrutement réussi. Notre client, courtier reconnu en IARD entreprise, recherche un gestionnaire sinistres immeuble pour un CDI. V…"
+ },
+ {
+  "id": "adzuna-5989617859",
+  "note": 80,
+  "titre": "Gestionnaire de Sinistres Entreprises confirmé H/F",
+  "entreprise": "FAB Group",
+  "lieu": "Champagne-au-Mont-d'Or, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 35000,
+  "salaire_max": 40000,
+  "url": "https://www.adzuna.fr/details/5989617859",
+  "ids": [
+   "adzuna-5989617859",
+   "adzuna-5989617590"
+  ],
+  "extrait": true,
+  "texte": "Rattaché au Responsable Sinistres, vous intégrerez une équipe à taille humaine et prendrez en charge un portefeuille de sinistres entreprises, avec une réelle autonomie dans le suivi et l'animation de vos dossiers. Vos principales missions seront les suivantes : - Assurer la gestion et le suivi des dossiers sinistres entreprises, de leur ouverture jusqu'à leur résolution. - Conseiller et accompagner les clients tout au long de la vie de leurs dossiers. - Animer les dossiers auprès des différent…"
+ },
+ {
+  "id": "adzuna-5986429505",
+  "note": 70,
+  "titre": "Analyste Support Fonctionnel F/H (CDI)",
+  "entreprise": "ALLIADE HABITAT",
+  "lieu": "Rhône, Auvergne-Rhône-Alpes",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/land/ad/5986429505?se=alV4-aD48RGbkZChuGDukQ&v=6F8CBF11967C2D4707C61E79C233606F106C8FD9",
+  "ids": [
+   "adzuna-5986429505"
+  ],
+  "extrait": true,
+  "texte": "Alliade Habitat, Entreprise Sociale pour l'Habitat, filiale du groupe Action Logement, est le premier bailleur en région Auvergne Rhône-Alpes avec un patrimoine de près de 60 000 logements, une production annuelle de près de 2 000 logements et 1 000 collaborateurs qui oeuvrent chaque jour au mieux vivre ensemble. Rattaché(e) au pôle Solutions & Logiciels, vous êtes garant(e) de la valeur, de la performance et de la cohérence de plusieurs produits SI tout au long de leur cycle de vie. À la crois…"
+ },
+ {
+  "id": "adzuna-6004979861",
+  "note": 70,
+  "titre": "Gestionnaire sinistres mri/pno f/h (CDI)",
+  "entreprise": "Talents Finance",
+  "lieu": "Sainte-Foy-lès-Lyon, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/land/ad/6004979861?se=dL1u-qD48RGrZ-qJN0tdYw&v=591F6B12D9397A705465085DE3067B5E24AB41D2",
+  "ids": [
+   "adzuna-6004979861"
+  ],
+  "extrait": true,
+  "texte": "Talents Assurance Banque recrute pour le compte de ses clients de manière spécialisée sur les métiers de la Bancassurance. Suivez-nous pour être au courant de nos opportunités. En tant que Gestionnaire indemnisation Assurance Immeuble H/F sur Lyon, vous jouerez un rôle clé dans la gestion et le traitement des dossiers d'indemnisation liés aux sinistres immobiliers et PNO. Vos principales responsabilités seront : • Analyser et instruire les dossiers d'indemnisation en assurance immeuble. • Évalu…"
+ },
+ {
+  "id": "adzuna-6001245315",
+  "note": 70,
+  "titre": "Gestionnaire de dossiers sinistres et travaux F/H",
+  "entreprise": "Dynaren",
+  "lieu": "1er-Arrondissement, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 25000,
+  "salaire_max": 30000,
+  "url": "https://www.adzuna.fr/details/6001245315",
+  "ids": [
+   "adzuna-6001245315"
+  ],
+  "extrait": true,
+  "texte": "Intégré à l'une de nos 5 équipes régionales et encadré par un superviseur, vous pilotez les dossiers sinistres de A à Z. Vous assurez la coordination entre assurés, artisans, partenaires et compagnies d'assurance pour garantir un traitement fluide, de la qualification à la facturation. Vous intégrez un collectif d'une quarantaine de Gestionnaires Travaux. Au sein de votre service, vous serez en charge des missions suivantes : - Qualifier vos dossiers \" sinistre \" en distanciel avec l'assuré sur…"
+ },
+ {
+  "id": "adzuna-5999742790",
+  "note": 70,
+  "titre": "Gestionnaire production et sinistres MRI H/F",
+  "entreprise": "Comptalents",
+  "lieu": "4ème-Arrondissement, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 30000,
+  "salaire_max": 35000,
+  "url": "https://www.adzuna.fr/details/5999742790",
+  "ids": [
+   "adzuna-5999742790"
+  ],
+  "extrait": true,
+  "texte": "Talents Banque Assurance, cabinet de recrutement dédié aux métiers de la Banque au sein du Groupe Linking Talents vous accompagne dans la réalisation de vos projets professionnels en vous proposant des offres ciblées correspondant à votre profil et vos attentes. Nos consultants sont animés par le souhait d'une collaboration satisfaisante sur le long terme, gage d'un recrutement réussi. REJOIGNEZ UN COURTIER DE RENOM EN TANT QUE GESTIONNAIRE PRODUCTION & SINISTRES MRI ! Vous avez envie d'évoluer…"
+ },
+ {
+  "id": "adzuna-5993413844",
+  "note": 70,
+  "titre": "Gestionnaire Sinistres Gestion de Loyers Impayés X/F/H",
+  "entreprise": "EFFEKTIV",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/5993413844",
+  "ids": [
+   "adzuna-5993413844",
+   "adzuna-5990509380"
+  ],
+  "extrait": true,
+  "texte": "Description Dans le cadre de son développement continu, notre client renforce son service sinistres à Lyon et recrute un(e) Gestionnaire Sinistres Gestion de Loyers Impayés F/H/X en CDI. Missions Rattaché(e) au Responsable du service sinistres , vous prenez en charge la gestion complète de dossiers GLI pour une clientèle de professionnels de l'immobilier (syndics, administrateurs de biens). Vos missions Véritable référent(e) sur vos dossiers, vous intervenez de bout en bout : - Réception et ins…"
+ },
+ {
+  "id": "adzuna-5985609209",
+  "note": 65,
+  "titre": "Responsable pilotage transport 3PL",
+  "entreprise": "Fed Group",
+  "lieu": "Saint-Priest, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 43000,
+  "salaire_max": 45000,
+  "url": "https://www.adzuna.fr/details/5985609209",
+  "ids": [
+   "adzuna-5985609209",
+   "adzuna-5983871866"
+  ],
+  "extrait": true,
+  "texte": "Véritable chef d'orchestre des opérations, vous assurez l'interface entre les différents acteurs de la Supply Chain : clients, transporteurs et partenaires logistiques. Vous encadrez une équipe de 5 planificateurs, avec pour objectif de garantir la qualité de service, la performance opérationnelle et la maîtrise des coûts. Vos missions : 1. Piloter l'activité transport - Superviser et coordonner l'activité quotidienne de la cellule de planification. - Garantir la bonne organisation et l'exécuti…"
+ },
+ {
+  "id": "adzuna-5984701287",
+  "note": 65,
+  "titre": "Responsable pilotage transport 3PL F/H",
+  "entreprise": "Fed Supply",
+  "lieu": "Tassin-la-Demi-Lune, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 43000,
+  "salaire_max": 45000,
+  "url": "https://www.adzuna.fr/details/5984701287",
+  "ids": [
+   "adzuna-5984701287"
+  ],
+  "extrait": true,
+  "texte": "Vous souhaitez évoluer dans un environnement transport dynamique, au cœur des enjeux de la Supply Chain ? Vous aimez coordonner les opérations, manager une équipe et optimiser les organisations transport ? Nous recrutons pour notre client, un Responsable pilotage transport 3PL en CDI à Saint Priest. Véritable chef d'orchestre des opérations, vous assurez l'interface entre les différents acteurs de la Supply Chain : clients, transporteurs et partenaires logistiques. Vous encadrez une équipe de 5…"
+ },
+ {
+  "id": "adzuna-5989230882",
+  "note": 65,
+  "titre": "Analyste Supports et Tests Applicatifs H/F",
+  "entreprise": "UAF LIFE Patrimoine",
+  "lieu": "1er-Arrondissement, Lyon",
+  "contrat": "",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/5989230882",
+  "ids": [
+   "adzuna-5989230882"
+  ],
+  "extrait": true,
+  "texte": "Rejoignez UAF LIFE Patrimoine et intégrez une équipe engagée dans l'amélioration continue de notre Système d'Information métier. En tant que Analyste Supports et Test Applicatifs, vous jouerez un rôle clé dans la gestion efficace de nos applications et données. Vos principales missions consisteront à : Effectuer des tâches d'exploitation et de support - Contrôler la disponibilité des applications et des données - Tenir les engagements des SLA, notamment grâce à l'enregistrement et au traitement…"
+ },
+ {
+  "id": "adzuna-5984698758",
+  "note": 65,
+  "titre": "Data Analyst Sénior/Power BI - LYON H/F - CDI F/H",
+  "entreprise": "Collective",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 45000,
+  "salaire_max": 46000,
+  "url": "https://www.adzuna.fr/details/5984698758",
+  "ids": [
+   "adzuna-5984698758",
+   "adzuna-5983885543"
+  ],
+  "extrait": true,
+  "texte": "Salaire: 45000 Nous recherchons pour une entreprise de renommée française, u n Data Analyst Sénior - Power BI H/F en CDI sur Lyon 3 jours sur site/2 jours en Télétravail Data Analyst Senior – Business Intelligence & Reporting Contexte de la mission Au sein d'une direction dédiée aux services numériques et à l'accompagnement des utilisateurs, le Data Analyst Senior intervient au sein d'une équipe Data & Reporting chargée de la valorisation des données issues des activités de support et d'assista…"
+ },
+ {
+  "id": "adzuna-5993900420",
+  "note": 65,
+  "titre": "Chef(fe) de Projet Données Produits PIM DAM - CDI",
+  "entreprise": "La Rosée",
+  "lieu": "1er-Arrondissement, Lyon",
+  "contrat": "",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/5993900420",
+  "ids": [
+   "adzuna-5993900420"
+  ],
+  "extrait": true,
+  "texte": "La Rosée est avant tout une aventure humaine, grâce à des équipes soudées, passionnées et investies, unies autour d'un objectif : inventer des produits cosmétiques naturels, efficaces et écoconçus. Pour cela, nous recherchons un(e) Chef(fe) de Projet Données Produits pour rejoindre la Direction Transformation dans un premier temps, avec une évolution prévue vers une direction métier, et piloter notre référentiel produit unique ✨ Votre mission En tant que Chef(fe) de projet Données produits, vo…"
  }
 ]
