@@ -50,6 +50,8 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.
 - **Pilotage & gestion** (cible F) : postes de bureau à Lyon et autour de Mâcon ; chez Adzuna, seulement les
   annonces dont le texte parle de télétravail. L'hybride donne 15 points.
+- **Gestion & administratif** (cible G) : gestionnaire, assistant, back-office, ADV, à Lyon et autour de Mâcon,
+  uniquement quand l'annonce parle de télétravail ; `sauf` écarte paie, comptabilité, syndic, sinistres…
 - **Autour de Mâcon** (cible E) : à moins de 45 km, recherche sur 30 jours et intitulés plus larges ; `sauf` liste
   les mots de l'intitulé qui écartent une offre.
 - **Lieux** : la cible A (paris sportifs) couvre toute la France ; les cibles B, C et D se limitent à Lyon, Mâcon

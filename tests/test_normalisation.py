@@ -102,6 +102,13 @@ def test_cible_f_bureau():
     assert filtres.cibles_de(_offre(titre="Gestionnaire sinistres et performance"), CONFIG) == []
 
 
+def test_cible_g_administratif_hybride():
+    assert filtres.cibles_de(_offre(titre="Assistant Back-Office H/F", teletravail="hybride"), CONFIG) == ["G"]
+    assert filtres.cibles_de(_offre(titre="Assistant Back-Office H/F"), CONFIG) == []          # sur site
+    assert filtres.cibles_de(_offre(titre="Gestionnaire production IARD", teletravail="hybride"), CONFIG) == ["G"]
+    assert filtres.cibles_de(_offre(titre="Gestionnaire de paie", teletravail="hybride"), CONFIG) == []
+
+
 def test_stage_cache_dans_le_texte():
     assert filtres.est_exclue(_offre(description="Vous recherchez un stage en analyse des données ?"), CONFIG)
 

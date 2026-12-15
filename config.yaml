@@ -319,6 +319,25 @@ cibles:
            energie, chantier, gros oeuvre, bureau d etude, data center, commercial, commerciale, comptable, paie,
            ingenieur, architecte, geomatique, protection des donnees, centre de donnees]
     zones: [lyon, macon]
+  G:
+    nom: Gestion & administratif (hybride)
+    # Seulement des intitulés larges (sans le bonus "intitulé exact") : classés après le pilotage.
+    intitules: []
+    intitules_larges:
+      - gestionnaire
+      - assistant
+      - assistante
+      - back office
+      - administratif
+      - administrative
+      - adv
+      - facturation
+    sauf: [sinistre, sinistres, indemnisation, paie, comptable, comptabilite, copropriete, coproprietes, syndic, locatif, locative,
+           locatives, etats des lieux, etat des lieux, clerc, greffier, greffiere, commercial, commerciale, chantier, chantiers,
+           technique, stock, stocks, flux, transport, sav, social, sociale, sociaux, medical, medicale, dentaire, veterinaire,
+           maternelle, petite enfance, services a la population, chef de produit, application, patrimoine,
+           responsable, directeur, directrice, expert, italien]
+    zones: [lyon_hybride, macon_hybride]
 
 # Entreprises qui m'intéressent (bonus de note à l'étape 3)
 entreprises_cibles:
@@ -460,16 +479,13 @@ sources:
       # Toute la France d'un coup : Lyon et Mâcon sont reconnus ensuite par leurs coordonnées.
       - {title_only: "pricing",                           zones: [france], pages: 2}
       - {title_only: "revenue",                           zones: [france], pages: 2}
-      - {title_only: "yield",                             zones: [france], pages: 1}
       - {title_only: "tarification",                      zones: [france], pages: 1}
       - {title_only: "data analyst",                      zones: [macon], pages: 1}
       - {title_only: "data analyst", what_or: "télétravail remote", zones: [france], pages: 2}
       - {title_only: "analyste données",                  zones: [france], pages: 1}
       - {title_only: "reporting",                         zones: [macon], pages: 1}
       - {title_only: "data manager",                      zones: [macon], pages: 1}
-      - {title_only: "data steward",                      zones: [france], pages: 1}
       - {title_only: "gestionnaire données",              zones: [france], pages: 1}
-      - {title_only: "études statistiques",               zones: [france], pages: 1}
       # Paris : repère les offres qui parlent de télétravail (texte complet chez Adzuna).
       # teletravail_suppose : si notre extrait tronqué ne le montre pas, on suppose « hybride ».
       - {title_only: "pricing", what_or: "télétravail hybride remote", zones: [paris], pages: 1, teletravail_suppose: hybride}
@@ -479,6 +495,10 @@ sources:
       - {title_only: "analyste",      what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
       - {title_only: "données",       what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
       - {title_only: "chargé études", what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
+      # Gestion et administratif (cible G) ; what_exclude écarte les annonces dont le texte contient un de ces mots
+      - {title_only: "gestionnaire",  what_or: "télétravail hybride télétravaillable", what_exclude: "paie copropriété sinistres locative alternance", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
+      - {title_only: "assistant",     what_or: "télétravail hybride télétravaillable", what_exclude: "paie copropriété locative alternance stage familial", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
+      - {title_only: "administratif", what_or: "télétravail hybride télétravaillable", what_exclude: "alternance", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
       # Tout près de Mâcon : sur 30 jours (jours: 30) et avec des intitulés plus larges
       - {title_only: "data",                              zones: [macon_proche], pages: 1, jours: 30}
       - {title_only: "analyste",                          zones: [macon_proche], pages: 1, jours: 30}
