@@ -71,8 +71,8 @@ def etiquette_zone(offre, config) -> str:
             return config["lieux"][code]["nom"]
     if offre.teletravail == "total":
         return "Télétravail"
-    if "paris" in config["lieux"] and offre.teletravail == "hybride" and dans_zone(offre, "paris", config):
-        return "Paris (hybride)"
+    if "paris" in config["lieux"] and dans_zone(offre, "paris", config):
+        return "Paris (hybride)" if offre.teletravail == "hybride" else "Paris"
     return "France (autre)" if offre.pays == "FR" else "Étranger"
 
 

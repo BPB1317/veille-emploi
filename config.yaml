@@ -42,7 +42,6 @@ notation:
   lieux_preferes: [Lyon, Mâcon, Télétravail]   # étiquettes de lieu de la page
   lieu_prefere: 10
   malus_lieux:              # étiquette de lieu → points (négatif = malus)
-    Paris (hybride): -10
     France (autre): -10
   bonus_cibles:             # cible → points
     A: 25
@@ -79,7 +78,7 @@ lieux:
     villes: [Mâcon, Lyon, Villeurbanne, Villefranche-sur-Saône, Bourg-en-Bresse, Chalon-sur-Saône,
              Tournus, Cluny, Montceau-les-Mines, Le Creusot, Roanne, Beaune]
   paris:
-    # Utilisé seulement en zone "paris_hybride" : Paris et proche banlieue, télétravail partiel
+    # Paris et proche banlieue, sur site ou en hybride
     nom: Paris
     insee: "75056"
     adzuna_where: Paris
@@ -240,7 +239,7 @@ cibles:
     intitules_larges:
       - revenue management
       - yield
-    zones: [lyon, macon, remote_france, paris_hybride]
+    zones: [lyon, macon, paris, remote_france]
   D:
     nom: Reporting & gestion de données
     intitules:

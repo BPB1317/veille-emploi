@@ -102,19 +102,17 @@ def test_memoire_nouveautes_et_purge():
     assert neuve.nouveau
 
 
-def test_revenue_management_paris_seulement_en_hybride():
+def test_paris_sur_site_et_hybride():
     from veille import filtres
-    sur_site = Offre(id="p1", titre="Revenue Manager", lieu="Paris 8e", date=date.today().isoformat())
-    hybride = Offre(id="p2", titre="Revenue Manager", lieu="Paris (Hybride)", teletravail="hybride",
-                    date=date.today().isoformat())
-    lyon = Offre(id="p3", titre="Revenue Manager", lieu="Lyon", date=date.today().isoformat())
-    gardees = filtres.appliquer([sur_site, hybride, lyon], CONFIG)
-    assert [o.id for o in gardees] == ["p2", "p3"]
-    assert hybride.zone == "Paris (hybride)"
-    notation.noter(hybride, CONFIG)
-    notation.noter(lyon, CONFIG)
-    assert "-10 Paris (hybride)" in hybride.detail_note
-    assert lyon.note > hybride.note
+    jour = date.today().isoformat()
+    sur_site = Offre(id="p1", titre="Revenue Manager", lieu="Paris 8e", date=jour)
+    hybride = Offre(id="p2", titre="Revenue Manager", lieu="Paris (Hybride)", teletravail="hybride", date=jour)
+    lyon = Offre(id="p3", titre="Revenue Manager", lieu="Lyon", date=jour)
+    toulouse = Offre(id="p4", titre="Pricing Analyst", lieu="Toulouse", date=jour)
+    gardees = filtres.appliquer([sur_site, hybride, lyon, toulouse], CONFIG)
+    assert [o.zone for o in gardees] == ["Paris", "Paris (hybride)", "Lyon", "France (autre)"]
+    notation.noter_tout(gardees, CONFIG)
+    assert lyon.note > hybride.note > sur_site.note > toulouse.note
 
 
 def test_offre_republiee_par_un_site_emploi():
