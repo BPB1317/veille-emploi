@@ -99,6 +99,7 @@ def test_cible_e_autour_de_macon():
 def test_cible_f_bureau():
     assert filtres.cibles_de(_offre(titre="Chargé(e) de pilotage partenaires & performance client F/H"), CONFIG) == ["F"]
     assert filtres.cibles_de(_offre(titre="Ingénieur performance énergétique"), CONFIG) == []
+    assert filtres.cibles_de(_offre(titre="Gestionnaire sinistres et performance"), CONFIG) == []
 
 
 def test_stage_cache_dans_le_texte():

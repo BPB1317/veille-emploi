@@ -308,8 +308,6 @@ cibles:
       - performance
       - analyste
       - donnees
-      - sinistres
-      - indemnisation
       - souscripteur
       - souscriptrice
       - charge d etudes
@@ -317,7 +315,7 @@ cibles:
       - charge e d etudes
       - previsionniste
       - demand planner
-    sauf: [developpeur, mainframe, laboratoire, electricite, electrique, elec, mecanique, energetique, energetiques,
+    sauf: [sinistre, sinistres, indemnisation, developpeur, mainframe, laboratoire, electricite, electrique, elec, mecanique, energetique, energetiques,
            energie, chantier, gros oeuvre, bureau d etude, data center, commercial, commerciale, comptable, paie,
            ingenieur, architecte, geomatique, protection des donnees, centre de donnees]
     zones: [lyon, macon]
@@ -480,7 +478,6 @@ sources:
       - {title_only: "performance",   what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
       - {title_only: "analyste",      what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
       - {title_only: "données",       what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
-      - {title_only: "sinistres",     what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
       - {title_only: "chargé études", what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
       # Tout près de Mâcon : sur 30 jours (jours: 30) et avec des intitulés plus larges
       - {title_only: "data",                              zones: [macon_proche], pages: 1, jours: 30}
