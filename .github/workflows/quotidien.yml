@@ -110,3 +110,9 @@ jobs:
       - id: deploiement
         if: steps.heure.outputs.lancer == 'oui'
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # GitHub ne retrouve pas toujours tout de suite la page envoyée : second essai après une pause
+      - if: steps.deploiement.outcome == 'failure'
+        run: sleep 30
+      - if: steps.deploiement.outcome == 'failure'
+        uses: actions/deploy-pages@v5
