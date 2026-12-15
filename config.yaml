@@ -82,6 +82,15 @@ lieux:
     rayon_km: 80
     villes: [Mâcon, Lyon, Villeurbanne, Villefranche-sur-Saône, Bourg-en-Bresse, Chalon-sur-Saône,
              Tournus, Cluny, Montceau-les-Mines, Le Creusot, Roanne, Beaune]
+  macon_proche:
+    # Recherche élargie (30 jours, cible E) tout près de Mâcon
+    nom: Mâcon
+    insee: "71270"
+    adzuna_where: Mâcon
+    lat: 46.3069
+    lon: 4.8287
+    rayon_km: 45
+    villes: [Mâcon, Villefranche-sur-Saône, Bourg-en-Bresse, Tournus, Cluny]
   paris:
     # Paris et proche banlieue, sur site ou en hybride
     nom: Paris
@@ -266,6 +275,18 @@ cibles:
       - statisticien
       - statisticienne
     zones: [lyon, macon, paris, remote_france]
+  E:
+    nom: Autour de Mâcon
+    intitules: []
+    intitules_larges:
+      - analyste
+      - performance
+      - charge d etudes
+      - chargee d etudes
+      - controleur de gestion
+      - controleuse de gestion
+    sauf: [laboratoire, electricite, electrique, cfo, chantier, bureau d etude, data center, commercial, commerciale, energetique]
+    zones: [macon_proche]
 
 # Entreprises qui m'intéressent (bonus de note à l'étape 3)
 entreprises_cibles:
@@ -370,13 +391,13 @@ sources:
   adzuna:
     actif: true
     pays: fr
-    max_appels: 30          # quota gratuit ~1000/mois → 30 par jour maximum
+    max_appels: 32          # quota gratuit ~1000/mois → 32 par jour maximum
     resultats_par_page: 50
     # Champs possibles : title_only (mots dans l'INTITULÉ, tous obligatoires — le plus précis),
     #   what (texte intégral), what_or (au moins un des mots), what_phrase (expression exacte).
     # zones : france, lyon, macon. pages : maximum de pages de 50 offres (arrêt anticipé si moins).
     # Les recherches identiques sont automatiquement fusionnées.
-    # Budget au pire : 6 (A) + 19 (B/C/D) + 2 (Paris) = 27 appels ≤ 30.
+    # Budget au pire : 6 (A) + 19 (B/C/D) + 1 (Paris) + 5 (Mâcon) = 31 appels ≤ 32.
     recherches:
       - {title_only: "trader",                            zones: [france], pages: 2}
       - {title_only: "trading",                           zones: [france], pages: 1}
@@ -399,7 +420,12 @@ sources:
       # Paris : repère les offres qui parlent de télétravail (texte complet chez Adzuna).
       # teletravail_suppose : si notre extrait tronqué ne le montre pas, on suppose « hybride ».
       - {title_only: "pricing", what_or: "télétravail hybride remote", zones: [paris], pages: 1, teletravail_suppose: hybride}
-      - {title_only: "revenue", what_or: "télétravail hybride remote", zones: [paris], pages: 1, teletravail_suppose: hybride}
+      # Tout près de Mâcon : sur 30 jours (jours: 30) et avec des intitulés plus larges
+      - {title_only: "data",                              zones: [macon_proche], pages: 1, jours: 30}
+      - {title_only: "analyste",                          zones: [macon_proche], pages: 1, jours: 30}
+      - {title_only: "performance",                       zones: [macon_proche], pages: 1, jours: 30}
+      - {title_only: "chargé études",                     zones: [macon_proche], pages: 1, jours: 30}
+      - {title_only: "contrôleur gestion",                zones: [macon_proche], pages: 1, jours: 30}
 
   linkedin_alertes:
     # Mes propres e-mails d'alerte emploi LinkedIn, lus dans Gmail en lecture seule

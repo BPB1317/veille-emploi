@@ -88,6 +88,13 @@ def test_cible_a_exige_le_contexte_paris_sportifs():
     assert filtres.cibles_de(winamax, CONFIG) == ["A"]
 
 
+def test_cible_e_autour_de_macon():
+    macon, lyon = dict(lat=46.31, lon=4.83), dict(lat=45.76, lon=4.84)
+    assert filtres.cibles_de(_offre(titre="Responsable performance", **macon), CONFIG) == ["E"]
+    assert filtres.cibles_de(_offre(titre="Responsable performance", **lyon), CONFIG) == []
+    assert filtres.cibles_de(_offre(titre="Analyste de laboratoire", **macon), CONFIG) == []
+
+
 def test_exclusions():
     assert filtres.est_exclue(_offre(titre="Stage - Pricing analyst"), CONFIG)
     assert filtres.est_exclue(_offre(titre="Revenue manager en alternance"), CONFIG)

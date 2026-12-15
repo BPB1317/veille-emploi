@@ -27,7 +27,7 @@ Tout est dans `config.yaml` :
 - `lieux` : villes de référence et rayons ;
 - `exclusions` : mots qui éliminent une offre (stage, alternance…) ;
 - `sources.france_travail.recherches` / `sources.adzuna.recherches` : requêtes envoyées aux API.
-  Adzuna est limité à `max_appels` (30) par exécution.
+  Adzuna est limité à `max_appels` (32) par exécution.
 
 ## Pages carrières
 
@@ -48,6 +48,8 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 - **Mémoire** : `data/seen.json` garde pour chaque offre vue son id, son intitulé, son entreprise, sa date de
   publication et sa date de première vue (rien d'autre). Purge automatique après 30 jours (`memoire`).
   Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.
+- **Autour de Mâcon** (cible E) : à moins de 45 km, recherche sur 30 jours et intitulés plus larges ; `sauf` liste
+  les mots de l'intitulé qui écartent une offre.
 - **Lieux** : la cible A (paris sportifs) couvre toute la France ; les cibles B, C et D se limitent à Lyon, Mâcon
   (80 km, Le Creusot compris), Paris et au télétravail total. Bonus pour Lyon, Mâcon et le télétravail total ;
   ailleurs, malus de 10 à 20 points (`notation.malus_lieux`). Les offres à Paris sous 45/100 ne sont pas

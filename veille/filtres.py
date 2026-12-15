@@ -54,6 +54,8 @@ def cibles_de(offre, config) -> list[str]:
     for code, cible in config["cibles"].items():
         if not contient_une(titre, cible["intitules"] + cible.get("intitules_larges", [])):
             continue
+        if contient_une(titre, cible.get("sauf", [])):
+            continue
         if cible.get("contexte") and not (
             contient_une(texte, cible["contexte"]) or entreprise_dans(offre.entreprise, cible.get("entreprises"))
         ):

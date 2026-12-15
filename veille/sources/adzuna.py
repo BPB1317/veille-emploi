@@ -54,7 +54,7 @@ class _Compteur:
         self.appels += 1
 
 
-def _une_recherche(ctx, cfg, params: dict, pages: int, compteur: _Compteur) -> tuple[list, object]:
+def _une_recherche(ctx, cfg, params: dict, pages: int, compteur: _Compteur, jours: int) -> tuple[list, object]:
     """Pagine une recherche. Renvoie (offres brutes, total annoncé par Adzuna)."""
     resultats, total = [], "?"
     par_page = int(cfg.get("resultats_par_page", 50))
@@ -62,7 +62,7 @@ def _une_recherche(ctx, cfg, params: dict, pages: int, compteur: _Compteur) -> t
         compteur.prendre()
         r = requests.get(
             URL_RECHERCHE.format(pays=cfg.get("pays", "fr"), page=page),
-            params={**params, "max_days_old": ctx.jours, "results_per_page": par_page,
+            params={**params, "max_days_old": jours, "results_per_page": par_page,
                     "sort_by": "date", "app_id": ctx.cles["ADZUNA_APP_ID"],
                     "app_key": ctx.cles["ADZUNA_APP_KEY"]},
             headers={"Accept": "application/json"}, timeout=30,
@@ -102,7 +102,8 @@ def collecter(ctx) -> list[Offre]:
                     continue
                 deja_faites.add(cle)
                 try:
-                    bruts, total = _une_recherche(ctx, cfg, params, int(recherche.get("pages", 1)), compteur)
+                    bruts, total = _une_recherche(ctx, cfg, params, int(recherche.get("pages", 1)), compteur,
+                                                  int(recherche.get("jours", ctx.jours)))
                 except BudgetEpuise:
                     raise
                 except requests.RequestException as e:
@@ -114,6 +115,8 @@ def collecter(ctx) -> list[Offre]:
                 for o in bruts:
                     offre = offres.setdefault(f"adzuna-{o['id']}", _vers_offre(o))
                     offre.zones_requete.add(zone)
+                    if recherche.get("jours"):
+                        offre.sans_limite_date = True     # recherche plus longue que l'affichage habituel
                     if recherche.get("teletravail_suppose") and not offre.teletravail:
                         offre.teletravail = recherche["teletravail_suppose"]
                 ctx.noter(f"{NOM} · {etiquette} : {len(bruts)} offres (total annoncé {total})")
