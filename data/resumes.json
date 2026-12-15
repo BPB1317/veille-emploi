@@ -930,6 +930,100 @@
   "fait_le": "2026-12-14",
   "envoye": true
  },
+ "adzuna-6003359064": {
+  "entreprise": "L'annonce vient d'un cabinet de recrutement ou de conseil qui travaille pour de nombreux secteurs (automobile, aéronautique, énergie, pharmacie, banque, BTP…). Ni le cabinet ni son client ne sont nommés dans l'extrait.",
+  "enjeu": "Un client du cabinet cherche un data analyst à Lyon, dès que possible. Le secteur et le contexte du poste ne sont pas précisés dans l'extrait.",
+  "missions": [
+   "Collecter de gros volumes de données",
+   "Traiter et analyser ces données (la suite des missions est coupée dans l'extrait)"
+  ],
+  "profil": [
+   "Non détaillé dans l'extrait"
+  ],
+  "a_savoir": [
+   "CDD à Lyon, à pourvoir dès que possible",
+   "Salaire affiché de 91 000 à 127 400 € : anormalement élevé pour ce poste, sans doute une erreur ; à vérifier avant de t'y fier",
+   "Demande le nom du client, la durée du CDD et le salaire réel dès le premier contact",
+   "Seul un extrait est disponible ; annonce non trouvée sur HelloWork"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-15"
+ },
+ "adzuna-6004487503": {
+  "entreprise": "autobiz fait du conseil et des outils fondés sur la data pour les professionnels de l'automobile en Europe : constructeurs, loueurs, distributeurs, assureurs, banques. Stellantis est entré à son capital en 2017.",
+  "enjeu": "Le poste de consultant senior porte sur le prix des véhicules d'occasion (VO) et leur revente (remarketing). Le contexte précis est coupé dans l'extrait.",
+  "missions": [
+   "Conseiller sur le pricing des véhicules d'occasion et le remarketing, d'après l'intitulé (missions coupées dans l'extrait)"
+  ],
+  "profil": [
+   "Profil senior, d'après l'intitulé",
+   "Le reste n'est pas détaillé dans l'extrait"
+  ],
+  "a_savoir": [
+   "Courbevoie (région parisienne), en télétravail hybride",
+   "Contrat et salaire non indiqués",
+   "Entreprise certifiée Great Place To Work depuis 2022",
+   "Seul un extrait est disponible ; annonce non trouvée sur HelloWork"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-15"
+ },
+ "adzuna-6004615183": {
+  "entreprise": "La Caisse d'Epargne Rhône Alpes est une banque régionale et coopérative du groupe BPCE. Le poste est au Département du Pilotage Commercial de la banque de détail, dans une équipe de 6 personnes aux profils finance et data.",
+  "enjeu": "L'équipe fournit aux directions commerciales leurs tableaux de bord, analyses et synthèses. Le poste est à mi-chemin entre contrôle de gestion et data : mesurer la performance commerciale, mais aussi la rentabilité (marge, tarification).",
+  "missions": [
+   "Mettre en place et animer les outils de mesure de la performance commerciale",
+   "Concevoir et produire les tableaux de bord de pilotage, pour la banque et pour le groupe BPCE",
+   "Analyser la rentabilité de l'activité commerciale : marge et tarification",
+   "Mettre en place des contrôles pour garantir des données fiables et cohérentes",
+   "Contribuer à enrichir et fiabiliser le système d'information",
+   "Réaliser des études, à la demande ou de ta propre initiative",
+   "Jouer un rôle de conseil (business partner) auprès des équipes internes"
+  ],
+  "profil": [
+   "Bac +5 en contrôle de gestion, finance ou MIAGE, ou niveau équivalent",
+   "Excel à un niveau expert",
+   "Exploitation, visualisation et analyse de données",
+   "Connaître certains de ces outils : SQL, Power BI, DAX, Alteryx",
+   "Première expérience en contrôle de gestion ou en data (atout)",
+   "Curiosité, rigueur, esprit d'équipe"
+  ],
+  "a_savoir": [
+   "CDI à Lyon, télétravail partiel possible",
+   "Salaire non indiqué par l'employeur ; HelloWork l'estime entre 37 500 et 50 000 € brut par an",
+   "13e mois, part variable et intéressement",
+   "Semaine de 4,5 jours, 9 semaines de congés et RTT par an",
+   "Recrutement : CV, appel téléphonique, entretien RH, entretien avec le manager",
+   "Publiée le 14/12/2026 ; la candidature se fait sur le site de la banque"
+  ],
+  "lien": "https://www.hellowork.com/fr-fr/emplois/86483469.html",
+  "extrait": false,
+  "fait_le": "2026-12-15"
+ },
+ "adzuna-6004753228": {
+  "entreprise": "Craftman data est une société de prestation data. Le client est Carrefour, via sa « Digital Factory Référentiel », qui gère les données de référence (produits, fournisseurs, tiers, sites) en France et pour le groupe.",
+  "enjeu": "Carrefour veut unifier et fiabiliser ses données de référence et moderniser ses architectures data. La mission apporte un renfort d'analyse sur ce chantier.",
+  "missions": [
+   "Analyser et fiabiliser les données de référence : produits, fournisseurs, tiers, sites",
+   "Requêter en SQL sur BigQuery",
+   "Construire des visualisations de données (détail coupé dans l'extrait)"
+  ],
+  "profil": [
+   "Data analyst expérimenté",
+   "SQL et BigQuery",
+   "Outils de visualisation de données"
+  ],
+  "a_savoir": [
+   "Republication : même mission que l'offre Craftman data résumée le 11/12",
+   "Télétravail total ; sites du client : Massy, Lyon ou Metz",
+   "Démarrage dès que possible, jusqu'au 31/12/2027",
+   "Tarif journalier maximum : 480 € (Paris) ou 436 € (province)",
+   "Annoncée à la fois en freelance et en CDI : statut à clarifier",
+   "Seul un extrait est disponible ; annonce non trouvée sur HelloWork"
+  ],
+  "extrait": true,
+  "fait_le": "2026-12-15"
+ },
  "apec-4b3ff413d93c": {
   "entreprise": "Free-Work (site d'emploi IT), pour une entreprise française reconnue de la santé.",
   "enjeu": "Faire le lien entre métiers, processus et données pour modéliser un processus existant.",
