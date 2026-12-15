@@ -90,9 +90,19 @@ def test_cible_a_exige_le_contexte_paris_sportifs():
 
 def test_cible_e_autour_de_macon():
     macon, lyon = dict(lat=46.31, lon=4.83), dict(lat=45.76, lon=4.84)
-    assert filtres.cibles_de(_offre(titre="Responsable performance", **macon), CONFIG) == ["E"]
-    assert filtres.cibles_de(_offre(titre="Responsable performance", **lyon), CONFIG) == []
+    assert filtres.cibles_de(_offre(titre="Responsable performance", **macon), CONFIG) == ["E", "F"]
+    assert filtres.cibles_de(_offre(titre="Contrôleur de gestion", **macon), CONFIG) == ["E"]
+    assert filtres.cibles_de(_offre(titre="Contrôleur de gestion", **lyon), CONFIG) == []
     assert filtres.cibles_de(_offre(titre="Analyste de laboratoire", **macon), CONFIG) == []
+
+
+def test_cible_f_bureau():
+    assert filtres.cibles_de(_offre(titre="Chargé(e) de pilotage partenaires & performance client F/H"), CONFIG) == ["F"]
+    assert filtres.cibles_de(_offre(titre="Ingénieur performance énergétique"), CONFIG) == []
+
+
+def test_stage_cache_dans_le_texte():
+    assert filtres.est_exclue(_offre(description="Vous recherchez un stage en analyse des données ?"), CONFIG)
 
 
 def test_exclusions():

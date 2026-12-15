@@ -65,7 +65,7 @@ def test_note_base_et_seniorite():
 
 def test_bonus_cible_paris_sportifs():
     o = _offre(titre="Data Analyst", zone="France (autre)", cibles=["A", "B"])
-    assert notation.noter(o, CONFIG) == 45       # 40 + 25 cible A - 20 hors zones préférées
+    assert notation.noter(o, CONFIG) == 55       # 40 + 35 cible A - 20 hors zones préférées
 
 
 def test_bonus_cdi_et_rtt():

@@ -36,20 +36,20 @@ notation:
   intitule_exact: 20        # intitulé contient un "intitules" précis d'une cible (pas un "intitules_larges")
   entreprise_cible: 15      # entreprise de la liste entreprises_cibles
   teletravail_total: 10
-  teletravail_hybride: 5
+  teletravail_hybride: 15
   salaire_seuil: 38000      # salaire affiché (brut annuel) ≥ seuil
   salaire: 10
   lieux_preferes: [Lyon, Mâcon, Télétravail]   # étiquettes de lieu de la page
   lieu_prefere: 10
   malus_lieux:              # étiquette de lieu → points (négatif = malus)
     Paris: -20
-    Paris (hybride): -10
+    Paris (hybride): -20
     France (autre): -20
   note_min_lieux:           # étiquette de lieu → note en dessous de laquelle l'offre est écartée
-    Paris: 45
-    Paris (hybride): 45
+    Paris: 55
+    Paris (hybride): 55
   bonus_cibles:             # cible → points
-    A: 25
+    A: 35
   contrats:                 # contrat → points
     CDI: 5
   mots_bonus:               # mot dans le texte de l'annonce → points
@@ -117,6 +117,12 @@ exclusions:
   - internship
   - intern
   - contrat de professionnalisation
+
+# Phrases du texte de l'annonce qui trahissent un stage mal classé
+exclusions_texte:
+  - recherchez un stage
+  - offre de stage
+  - stage de fin d etudes
 
 # ---------------------------------------------------------------------
 #  Cibles. Une offre appartient à une cible si son INTITULÉ contient un
@@ -287,6 +293,34 @@ cibles:
       - controleuse de gestion
     sauf: [laboratoire, electricite, electrique, cfo, chantier, bureau d etude, data center, commercial, commerciale, energetique]
     zones: [macon_proche]
+  F:
+    nom: Pilotage & gestion (bureau, hybride)
+    intitules:
+      - charge de pilotage
+      - chargee de pilotage
+      - charge e de pilotage
+      - charge de performance
+      - chargee de performance
+      - analyste performance
+      - analyste assurance
+    intitules_larges:
+      - pilotage
+      - performance
+      - analyste
+      - donnees
+      - sinistres
+      - indemnisation
+      - souscripteur
+      - souscriptrice
+      - charge d etudes
+      - chargee d etudes
+      - charge e d etudes
+      - previsionniste
+      - demand planner
+    sauf: [developpeur, mainframe, laboratoire, electricite, electrique, elec, mecanique, energetique, energetiques,
+           energie, chantier, gros oeuvre, bureau d etude, data center, commercial, commerciale, comptable, paie,
+           ingenieur, architecte, geomatique, protection des donnees, centre de donnees]
+    zones: [lyon, macon]
 
 # Entreprises qui m'intéressent (bonus de note à l'étape 3)
 entreprises_cibles:
@@ -308,6 +342,28 @@ entreprises_cibles:
   - Football Radar
   - Starlizard
   - Smartodds
+  # Banques, assurances et mutuelles présentes à Lyon et en Saône-et-Loire
+  - Opteven
+  - Alptis
+  - April
+  - Apicil
+  - Groupama
+  - Caisse d'Epargne
+  - Crédit Agricole
+  - Crédit Mutuel
+  - Banque Populaire
+  - BPCE
+  - LCL
+  - Macif
+  - Maif
+  - Matmut
+  - Harmonie Mutuelle
+  - Malakoff Humanis
+  - AG2R
+  - MGEN
+  - AXA
+  - Allianz
+  - Generali
 
 # ---------------------------------------------------------------------
 #  Sources
@@ -397,11 +453,10 @@ sources:
     #   what (texte intégral), what_or (au moins un des mots), what_phrase (expression exacte).
     # zones : france, lyon, macon. pages : maximum de pages de 50 offres (arrêt anticipé si moins).
     # Les recherches identiques sont automatiquement fusionnées.
-    # Budget au pire : 6 (A) + 19 (B/C/D) + 1 (Paris) + 5 (Mâcon) = 31 appels ≤ 32.
+    # Budget au pire : 32 appels (en pratique 28 à 30).
     recherches:
       - {title_only: "trader",                            zones: [france], pages: 2}
       - {title_only: "trading",                           zones: [france], pages: 1}
-      - {title_only: "odds",                              zones: [france], pages: 1}
       - {what_or: "sportsbook betting bookmaker bookmakers", zones: [france], pages: 1}
       - {what_phrase: "paris sportifs",                   zones: [france], pages: 1}
       # Toute la France d'un coup : Lyon et Mâcon sont reconnus ensuite par leurs coordonnées.
@@ -409,17 +464,24 @@ sources:
       - {title_only: "revenue",                           zones: [france], pages: 2}
       - {title_only: "yield",                             zones: [france], pages: 1}
       - {title_only: "tarification",                      zones: [france], pages: 1}
-      - {title_only: "data analyst",                      zones: [france], pages: 4}
+      - {title_only: "data analyst",                      zones: [macon], pages: 1}
+      - {title_only: "data analyst", what_or: "télétravail remote", zones: [france], pages: 2}
       - {title_only: "analyste données",                  zones: [france], pages: 1}
-      - {title_only: "reporting",                         zones: [france], pages: 2}
-      - {title_only: "data manager",                      zones: [france], pages: 2}
+      - {title_only: "reporting",                         zones: [macon], pages: 1}
+      - {title_only: "data manager",                      zones: [macon], pages: 1}
       - {title_only: "data steward",                      zones: [france], pages: 1}
       - {title_only: "gestionnaire données",              zones: [france], pages: 1}
       - {title_only: "études statistiques",               zones: [france], pages: 1}
-      - {title_only: "statisticien",                      zones: [france], pages: 1}
       # Paris : repère les offres qui parlent de télétravail (texte complet chez Adzuna).
       # teletravail_suppose : si notre extrait tronqué ne le montre pas, on suppose « hybride ».
       - {title_only: "pricing", what_or: "télétravail hybride remote", zones: [paris], pages: 1, teletravail_suppose: hybride}
+      # Mâcon 80 km (Lyon compris), seulement les annonces dont le texte parle de télétravail
+      - {title_only: "pilotage",      what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
+      - {title_only: "performance",   what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
+      - {title_only: "analyste",      what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
+      - {title_only: "données",       what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
+      - {title_only: "sinistres",     what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
+      - {title_only: "chargé études", what_or: "télétravail hybride télétravaillable", zones: [macon], pages: 1, teletravail_suppose: hybride, jours: 14}
       # Tout près de Mâcon : sur 30 jours (jours: 30) et avec des intitulés plus larges
       - {title_only: "data",                              zones: [macon_proche], pages: 1, jours: 30}
       - {title_only: "analyste",                          zones: [macon_proche], pages: 1, jours: 30}

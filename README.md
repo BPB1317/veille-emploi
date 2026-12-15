@@ -48,11 +48,13 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 - **Mémoire** : `data/seen.json` garde pour chaque offre vue son id, son intitulé, son entreprise, sa date de
   publication et sa date de première vue (rien d'autre). Purge automatique après 30 jours (`memoire`).
   Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.
+- **Pilotage & gestion** (cible F) : postes de bureau à Lyon et autour de Mâcon ; chez Adzuna, seulement les
+  annonces dont le texte parle de télétravail. L'hybride donne 15 points.
 - **Autour de Mâcon** (cible E) : à moins de 45 km, recherche sur 30 jours et intitulés plus larges ; `sauf` liste
   les mots de l'intitulé qui écartent une offre.
 - **Lieux** : la cible A (paris sportifs) couvre toute la France ; les cibles B, C et D se limitent à Lyon, Mâcon
   (80 km, Le Creusot compris), Paris et au télétravail total. Bonus pour Lyon, Mâcon et le télétravail total ;
-  ailleurs, malus de 10 à 20 points (`notation.malus_lieux`). Les offres à Paris sous 45/100 ne sont pas
+  ailleurs, malus de 10 à 20 points (`notation.malus_lieux`). Les offres à Paris sous 55/100 ne sont pas
   affichées (`notation.note_min_lieux`).
 - **Note /100** : base 40, bonus et malus réglables dans la section `notation` de `config.yaml`.
   Sur la page, survoler la note affiche son détail.

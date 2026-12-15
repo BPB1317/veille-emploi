@@ -16,7 +16,8 @@ def distance_km(lat1, lon1, lat2, lon2) -> float:
 
 def est_exclue(offre, config) -> bool:
     texte = normaliser(f"{offre.titre} {offre.contrat}")
-    return contient_une(texte, config.get("exclusions", []))
+    return (contient_une(texte, config.get("exclusions", []))
+            or contient_une(normaliser(offre.description), config.get("exclusions_texte", [])))
 
 
 def entreprise_dans(entreprise: str, liste) -> bool:
