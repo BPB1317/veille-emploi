@@ -49,7 +49,8 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   publication et sa date de première vue (rien d'autre). Purge automatique après 30 jours (`memoire`).
   Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.
 - **Lieux** : les cibles A, B et D couvrent toute la France ; la cible C (revenue management) se limite à Lyon, Mâcon, au
-  télétravail total et à Paris. Bonus pour Lyon, Mâcon et le télétravail total ; hors de ces zones et de Paris, malus de 10 points (`notation.malus_lieux`).
+  télétravail total et à Paris. Bonus pour Lyon, Mâcon et le télétravail total ; ailleurs, malus de 10 à 20 points (`notation.malus_lieux`).
+  Les offres à Paris sous 45/100 ne sont pas affichées (`notation.note_min_lieux`).
 - **Note /100** : base 40, bonus et malus réglables dans la section `notation` de `config.yaml`.
   Sur la page, survoler la note affiche son détail.
 

@@ -61,6 +61,12 @@ def noter(offre, config) -> int:
     return offre.note
 
 
+def assez_bien_notees(offres, config) -> list:
+    """Écarte les offres sous la note minimale de leur lieu (notation.note_min_lieux)."""
+    seuils = config["notation"].get("note_min_lieux", {})
+    return [o for o in offres if o.note >= seuils.get(o.zone, 0)]
+
+
 def noter_tout(offres, config) -> None:
     for o in offres:
         noter(o, config)

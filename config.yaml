@@ -42,7 +42,12 @@ notation:
   lieux_preferes: [Lyon, Mâcon, Télétravail]   # étiquettes de lieu de la page
   lieu_prefere: 10
   malus_lieux:              # étiquette de lieu → points (négatif = malus)
-    France (autre): -10
+    Paris: -20
+    Paris (hybride): -10
+    France (autre): -20
+  note_min_lieux:           # étiquette de lieu → note en dessous de laquelle l'offre est écartée
+    Paris: 45
+    Paris (hybride): 45
   bonus_cibles:             # cible → points
     A: 25
   contrats:                 # contrat → points

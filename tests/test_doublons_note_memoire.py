@@ -58,14 +58,14 @@ def test_note_offre_ideale():
 def test_note_base_et_seniorite():
     simple = _offre(titre="Chargé de pricing", zone="France (autre)")
     senior = _offre(titre="Senior Chargé de pricing", zone="France (autre)")
-    assert notation.noter(simple, CONFIG) == 50      # 40 + 20 intitulé - 10 hors zones préférées
-    assert notation.noter(senior, CONFIG) == 35
+    assert notation.noter(simple, CONFIG) == 40      # 40 + 20 intitulé - 20 hors zones préférées
+    assert notation.noter(senior, CONFIG) == 25
     assert any("senior" in d for d in senior.detail_note)
 
 
 def test_bonus_cible_paris_sportifs():
     o = _offre(titre="Data Analyst", zone="France (autre)", cibles=["A", "B"])
-    assert notation.noter(o, CONFIG) == 55       # 40 + 25 cible A - 10 hors zones préférées
+    assert notation.noter(o, CONFIG) == 45       # 40 + 25 cible A - 20 hors zones préférées
 
 
 def test_bonus_cdi_et_rtt():
@@ -112,7 +112,16 @@ def test_paris_sur_site_et_hybride():
     gardees = filtres.appliquer([sur_site, hybride, lyon, toulouse], CONFIG)
     assert [o.zone for o in gardees] == ["Paris", "Paris (hybride)", "Lyon", "France (autre)"]
     notation.noter_tout(gardees, CONFIG)
-    assert lyon.note > hybride.note > sur_site.note > toulouse.note
+    assert lyon.note > hybride.note > sur_site.note
+
+
+def test_paris_seulement_les_meilleures():
+    moyenne = _offre(titre="Data Analyst", zone="Paris", contrat="CDI", salaire_max=45000)
+    paris_sportifs = _offre(titre="Data Analyst", zone="Paris", cibles=["A"])
+    lyon = _offre(titre="Data Analyst senior", zone="Lyon")
+    offres = [moyenne, paris_sportifs, lyon]
+    notation.noter_tout(offres, CONFIG)
+    assert notation.assez_bien_notees(offres, CONFIG) == [paris_sportifs, lyon]
 
 
 def test_offre_republiee_par_un_site_emploi():

@@ -73,6 +73,7 @@ def main() -> None:
     for o in uniques:
         o.zone = filtres.etiquette_zone(o, config)   # recalculée après fusion
     notation.noter_tout(uniques, config)
+    uniques = notation.assez_bien_notees(uniques, config)
 
     # 5. Mémoire : nouveautés, puis enregistrement (avec purge)
     memoire.marquer_nouveautes(uniques, vues)
