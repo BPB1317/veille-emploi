@@ -58,9 +58,19 @@ def test_note_offre_ideale():
 def test_note_base_et_seniorite():
     simple = _offre(titre="Chargé de pricing", zone="France (autre)")
     senior = _offre(titre="Senior Chargé de pricing", zone="France (autre)")
-    assert notation.noter(simple, CONFIG) == 60
-    assert notation.noter(senior, CONFIG) == 45
+    assert notation.noter(simple, CONFIG) == 50      # 40 + 20 intitulé - 10 hors zones préférées
+    assert notation.noter(senior, CONFIG) == 35
     assert any("senior" in d for d in senior.detail_note)
+
+
+def test_bonus_cible_paris_sportifs():
+    o = _offre(titre="Data Analyst", zone="France (autre)", cibles=["A", "B"])
+    assert notation.noter(o, CONFIG) == 55       # 40 + 25 cible A - 10 hors zones préférées
+
+
+def test_bonus_cdi_et_rtt():
+    o = _offre(titre="Chargé de reporting", zone="Lyon", contrat="CDI", description="Avantages : 12 RTT par an")
+    assert notation.noter(o, CONFIG) == 80       # 40 + 20 intitulé + 10 Lyon + 5 CDI + 5 RTT
 
 
 def test_revenue_manager_pas_penalise_par_manager():
@@ -70,7 +80,7 @@ def test_revenue_manager_pas_penalise_par_manager():
 
 def test_intitule_large_sans_bonus_et_cdd_court():
     o = _offre(titre="Pricing & Commercial Performance Manager", contrat="CDD", duree_mois=3, zone="Mâcon")
-    assert notation.noter(o, CONFIG) == 10       # 40 - 15 manager - 15 CDD court
+    assert notation.noter(o, CONFIG) == 20       # 40 + 10 Mâcon - 15 manager - 15 CDD court
 
 
 # --- Mémoire --------------------------------------------------------------------
@@ -92,12 +102,12 @@ def test_memoire_nouveautes_et_purge():
     assert neuve.nouveau
 
 
-def test_paris_seulement_en_hybride():
+def test_revenue_management_paris_seulement_en_hybride():
     from veille import filtres
-    sur_site = Offre(id="p1", titre="Pricing Analyst", lieu="Paris 8e", date=date.today().isoformat())
-    hybride = Offre(id="p2", titre="Pricing Analyst", lieu="Paris (Hybride)", teletravail="hybride",
+    sur_site = Offre(id="p1", titre="Revenue Manager", lieu="Paris 8e", date=date.today().isoformat())
+    hybride = Offre(id="p2", titre="Revenue Manager", lieu="Paris (Hybride)", teletravail="hybride",
                     date=date.today().isoformat())
-    lyon = Offre(id="p3", titre="Pricing Analyst", lieu="Lyon", date=date.today().isoformat())
+    lyon = Offre(id="p3", titre="Revenue Manager", lieu="Lyon", date=date.today().isoformat())
     gardees = filtres.appliquer([sur_site, hybride, lyon], CONFIG)
     assert [o.id for o in gardees] == ["p2", "p3"]
     assert hybride.zone == "Paris (hybride)"

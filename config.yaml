@@ -39,10 +39,17 @@ notation:
   teletravail_hybride: 5
   salaire_seuil: 38000      # salaire affiché (brut annuel) ≥ seuil
   salaire: 10
-  lieux_preferes: [Lyon, Télétravail]   # étiquettes de lieu de la page
+  lieux_preferes: [Lyon, Mâcon, Télétravail]   # étiquettes de lieu de la page
   lieu_prefere: 10
   malus_lieux:              # étiquette de lieu → points (négatif = malus)
     Paris (hybride): -10
+    France (autre): -10
+  bonus_cibles:             # cible → points
+    A: 25
+  contrats:                 # contrat → points
+    CDI: 5
+  mots_bonus:               # mot dans le texte de l'annonce → points
+    rtt: 5
   mots_seniorite: [senior, sr, manager, directeur, directrice, director, head, lead, chief, responsable, vp]
   seniorite: -15            # sauf si le mot fait partie de l'intitulé ciblé (ex. "revenue manager")
   cdd_court_mois: 6         # CDD de moins de 6 mois
@@ -135,6 +142,10 @@ cibles:
       - modeller
       - modeler
       - data scientist
+      - data analyst
+      - data analyste
+      - analyste data
+      - data manager
     contexte:
       - paris sportifs
       - pari sportif
@@ -219,7 +230,7 @@ cibles:
       - analyste data
       - analyste de donnees
       - analyste donnees
-    zones: [lyon, macon, remote_france, paris_hybride]
+    zones: [france]
   C:
     nom: Revenue management
     intitules:
@@ -230,6 +241,27 @@ cibles:
       - revenue management
       - yield
     zones: [lyon, macon, remote_france, paris_hybride]
+  D:
+    nom: Reporting & gestion de données
+    intitules:
+      - charge de reporting
+      - chargee de reporting
+      - analyste reporting
+      - reporting analyst
+      - gestionnaire de donnees
+      - gestionnaire des donnees
+      - gestionnaire de bases de donnees
+      - gestionnaire de base de donnees
+      - gestionnaire base de donnees
+      - charge d etudes statistiques
+      - chargee d etudes statistiques
+      - charge d etudes statistique
+    intitules_larges:
+      - data steward
+      - data manager
+      - statisticien
+      - statisticienne
+    zones: [france]
 
 # Entreprises qui m'intéressent (bonus de note à l'étape 3)
 entreprises_cibles:
@@ -334,33 +366,36 @@ sources:
   adzuna:
     actif: true
     pays: fr
-    max_appels: 25          # quota gratuit ~1000/mois → 25 par jour maximum
+    max_appels: 30          # quota gratuit ~1000/mois → 30 par jour maximum
     resultats_par_page: 50
     # Champs possibles : title_only (mots dans l'INTITULÉ, tous obligatoires — le plus précis),
     #   what (texte intégral), what_or (au moins un des mots), what_phrase (expression exacte).
     # zones : france, lyon, macon. pages : maximum de pages de 50 offres (arrêt anticipé si moins).
     # Les recherches identiques sont automatiquement fusionnées.
-    # Budget au pire : 2+1+1+1+1 (A) + 3×(1+1+2) (B/C) = 18 appels ≤ 25.
+    # Budget au pire : 6 (A) + 19 (B/C/D) + 2 (Paris) = 27 appels ≤ 30.
     recherches:
       - {title_only: "trader",                            zones: [france], pages: 2}
       - {title_only: "trading",                           zones: [france], pages: 1}
       - {title_only: "odds",                              zones: [france], pages: 1}
       - {what_or: "sportsbook betting bookmaker bookmakers", zones: [france], pages: 1}
       - {what_phrase: "paris sportifs",                   zones: [france], pages: 1}
-      - {title_only: "pricing",                           zones: [lyon, macon], pages: 1}
+      # Toute la France d'un coup : Lyon et Mâcon sont reconnus ensuite par leurs coordonnées.
       - {title_only: "pricing",                           zones: [france], pages: 2}
-      - {title_only: "revenue",                           zones: [lyon, macon], pages: 1}
       - {title_only: "revenue",                           zones: [france], pages: 2}
-      - {title_only: "yield",                             zones: [lyon, macon], pages: 1}
-      - {title_only: "yield",                             zones: [france], pages: 2}
-      - {title_only: "tarification",                      zones: [lyon, macon], pages: 1}
+      - {title_only: "yield",                             zones: [france], pages: 1}
       - {title_only: "tarification",                      zones: [france], pages: 1}
-      - {title_only: "data analyst",                      zones: [lyon, macon], pages: 1}
-      # Paris : seulement les offres qui parlent de télétravail (texte complet chez Adzuna).
+      - {title_only: "data analyst",                      zones: [france], pages: 4}
+      - {title_only: "analyste données",                  zones: [france], pages: 1}
+      - {title_only: "reporting",                         zones: [france], pages: 2}
+      - {title_only: "data manager",                      zones: [france], pages: 2}
+      - {title_only: "data steward",                      zones: [france], pages: 1}
+      - {title_only: "gestionnaire données",              zones: [france], pages: 1}
+      - {title_only: "études statistiques",               zones: [france], pages: 1}
+      - {title_only: "statisticien",                      zones: [france], pages: 1}
+      # Paris : repère les offres qui parlent de télétravail (texte complet chez Adzuna).
       # teletravail_suppose : si notre extrait tronqué ne le montre pas, on suppose « hybride ».
       - {title_only: "pricing", what_or: "télétravail hybride remote", zones: [paris], pages: 1, teletravail_suppose: hybride}
       - {title_only: "revenue", what_or: "télétravail hybride remote", zones: [paris], pages: 1, teletravail_suppose: hybride}
-      - {title_only: "data analyst", what_or: "télétravail remote", zones: [france], pages: 1}
 
   linkedin_alertes:
     # Mes propres e-mails d'alerte emploi LinkedIn, lus dans Gmail en lecture seule
@@ -385,7 +420,7 @@ resume:
   api: false                # false : résumés rédigés par Claude Code (voir README) ; true : API payante
   modele: claude-opus-5-5   # claude-haiku-5-5 : ~40 fois moins cher, résumés un peu moins fins
   effort: low               # low suffit pour résumer ; medium / high = plus de réflexion, plus cher
-  max_par_jour: 40          # plafond de résumés par passage (maîtrise du coût)
+  max_par_jour: 15          # plafond de résumés par passage : les offres les mieux notées d'abord
 
 recap:
   actif: true

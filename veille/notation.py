@@ -36,6 +36,17 @@ def noter(offre, config) -> int:
     if offre.zone in n.get("malus_lieux", {}):
         ajouter(n["malus_lieux"][offre.zone], offre.zone)
 
+    for code, points in n.get("bonus_cibles", {}).items():
+        if code in offre.cibles:
+            ajouter(points, config["cibles"][code]["nom"])
+    for contrat, points in n.get("contrats", {}).items():
+        if offre.contrat.startswith(contrat):
+            ajouter(points, contrat)
+    texte = normaliser(offre.description)
+    for mot, points in n.get("mots_bonus", {}).items():
+        if contient(texte, mot):
+            ajouter(points, mot.upper())
+
     # Séniorité : on retire d'abord l'intitulé ciblé ("revenue manager" n'est pas pénalisé)
     reste = f" {titre} ".replace(f" {normaliser(exact)} ", " ") if exact else titre
     mots = [m for m in n.get("mots_seniorite", []) if contient(reste, m)]

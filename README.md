@@ -27,7 +27,7 @@ Tout est dans `config.yaml` :
 - `lieux` : villes de référence et rayons ;
 - `exclusions` : mots qui éliminent une offre (stage, alternance…) ;
 - `sources.france_travail.recherches` / `sources.adzuna.recherches` : requêtes envoyées aux API.
-  Adzuna est limité à `max_appels` (25) par exécution.
+  Adzuna est limité à `max_appels` (30) par exécution.
 
 ## Pages carrières
 
@@ -48,8 +48,8 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 - **Mémoire** : `data/seen.json` garde pour chaque offre vue son id, son intitulé, son entreprise, sa date de
   publication et sa date de première vue (rien d'autre). Purge automatique après 30 jours (`memoire`).
   Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.
-- **Paris** : retenu pour les cibles B et C seulement en **hybride** (zone `paris_hybride`), avec un malus de 10 points
-  (`notation.malus_lieux`) pour que Lyon et le télétravail restent devant.
+- **Lieux** : les cibles A, B et D couvrent toute la France ; la cible C (revenue management) se limite à Lyon, Mâcon, au
+  télétravail total et à Paris en hybride. Hors Lyon, Mâcon et télétravail total, malus de 10 points (`notation.malus_lieux`).
 - **Note /100** : base 40, bonus et malus réglables dans la section `notation` de `config.yaml`.
   Sur la page, survoler la note affiche son détail.
 
@@ -60,7 +60,7 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   à 9 h 37** ne tourne que si rien n'a été publié depuis minuit. Le changement d'heure est géré.
   Il collecte les offres, committe `data/seen.json`, puis publie la page sur
   https://bpb1317.github.io/veille-emploi/
-- Il se relance aussi quand on modifie `config.yaml` ou le code (chaque lancement consomme ~16 appels Adzuna).
+- Il se relance aussi quand on modifie `config.yaml` ou le code (chaque lancement consomme ~25 appels Adzuna).
 - Lancer à la main : onglet **Actions** du dépôt → « Veille quotidienne » → **Run workflow**,
   ou `gh workflow run quotidien.yml`.
 - `.github/workflows/tests.yml` lance les tests à chaque envoi de code (sans appel d'API).

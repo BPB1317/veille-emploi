@@ -144,7 +144,7 @@ def completer(offres, resumes: dict, ctx, cfg: dict, client=None, aujourd_hui: d
         return []
     if not cfg.get("api") and client is None:
         ctx.noter(f"Résumés : {len(manquantes)} offre(s) en attente (data/a_resumer.json)")
-        return manquantes
+        return sorted(manquantes, key=lambda o: -o.note)[: cfg.get("max_par_jour", 40)]
     if client is None:
         cle = ctx.cles.get("ANTHROPIC_API_KEY")
         if not cle:

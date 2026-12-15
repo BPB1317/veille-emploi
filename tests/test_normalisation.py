@@ -64,11 +64,19 @@ def test_cible_b_a_lyon():
     assert filtres.etiquette_zone(o, CONFIG) == "Lyon"
 
 
-def test_cible_b_hors_zone_sans_teletravail():
-    o = _offre(lat=43.30, lon=5.37)                      # Marseille
-    assert filtres.cibles_de(o, CONFIG) == []
-    o.teletravail = "total"
-    assert filtres.cibles_de(o, CONFIG) == ["B"]
+def test_zones_b_c_d():
+    marseille = dict(lat=43.30, lon=5.37)
+    assert filtres.cibles_de(_offre(**marseille), CONFIG) == ["B"]           # B : toute la France
+    assert filtres.cibles_de(_offre(titre="Data steward", **marseille), CONFIG) == ["D"]
+    rm = _offre(titre="Revenue Manager", **marseille)                        # C : zones proches
+    assert filtres.cibles_de(rm, CONFIG) == []
+    rm.teletravail = "total"
+    assert filtres.cibles_de(rm, CONFIG) == ["C"]
+
+
+def test_data_analyst_paris_sportifs_dans_la_cible_a():
+    o = _offre(titre="Data Analyst Power BI – Paris sportifs en ligne", lat=48.85, lon=2.35)
+    assert "A" in filtres.cibles_de(o, CONFIG)
 
 
 def test_cible_a_exige_le_contexte_paris_sportifs():
