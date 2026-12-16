@@ -268,6 +268,12 @@
   "date": "2026-12-05",
   "vu_le": "2026-12-16"
  },
+ "adzuna-5991629189": {
+  "titre": "Gestionnaire back-office LYON H/F (Intérim)",
+  "entreprise": "Michael Page",
+  "date": "2026-12-06",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-5991629503": {
   "titre": "Revenue Manager H/F (CDI)",
   "entreprise": "Michael Page",
@@ -281,11 +287,23 @@
   "vu_le": "2026-12-15",
   "alerte": true
  },
+ "adzuna-5992385510": {
+  "titre": "Conseiller service Mécanique Back-office H/F",
+  "entreprise": "GROUPEMENT DES CONCESSIONNAIRES RENAULT",
+  "date": "2026-12-06",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-5992558137": {
   "titre": "SOHOMA - Revenue Manager Multi-Hôtels (H/F)",
   "entreprise": "SOHOMA",
   "date": "2026-12-06",
   "vu_le": "2026-12-09"
+ },
+ "adzuna-5992563402": {
+  "titre": "Assistant Back-Office Sécheresse- H/F",
+  "entreprise": "EQUAD RCC",
+  "date": "2026-12-06",
+  "vu_le": "2026-12-16"
  },
  "adzuna-5992566687": {
   "titre": "SOHOMA - Revenue Manager Multi-Hôtels (H/F)",
@@ -365,6 +383,12 @@
   "date": "2026-12-08",
   "vu_le": "2026-12-15"
  },
+ "adzuna-5994132389": {
+  "titre": "GESTIONNAIRE BACK OFFICE (BANQUE) (F/H)",
+  "entreprise": "RANDSTAD",
+  "date": "2026-12-08",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-5994135768": {
   "titre": "Data Quality Manager / Référent Gouvernance des Données – Expert HASTUS (H/F) (IT)",
   "entreprise": "Free-Work",
@@ -393,7 +417,8 @@
   "titre": "Assistant ADV (F/H)",
   "entreprise": "PLG",
   "date": "2026-12-08",
-  "vu_le": "2026-12-16"
+  "vu_le": "2026-12-16",
+  "alerte": true
  },
  "adzuna-5994451824": {
   "titre": "Gestionnaire de donnees H/F",
@@ -474,6 +499,12 @@
   "date": "2026-12-08",
   "vu_le": "2026-12-15"
  },
+ "adzuna-5995055162": {
+  "titre": "Gestionnaire back-office LYON H/F (Intérim)",
+  "entreprise": "Michael Page",
+  "date": "2026-12-06",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-5995087093": {
   "titre": "Data Analyst (F/H)",
   "entreprise": "Valeo",
@@ -491,6 +522,12 @@
   "entreprise": "Electra",
   "date": "2026-12-09",
   "vu_le": "2026-12-09"
+ },
+ "adzuna-5995335630": {
+  "titre": "GESTIONNAIRE BACK OFFICE (BANQUE) (F/H)",
+  "entreprise": "RANDSTAD",
+  "date": "2026-12-08",
+  "vu_le": "2026-12-16"
  },
  "adzuna-5995390757": {
   "titre": "Data Analyst - CDD - 6 mois - Massy H/F",
@@ -534,6 +571,12 @@
   "date": "2026-12-09",
   "vu_le": "2026-12-09"
  },
+ "adzuna-5995520129": {
+  "titre": "GESTIONNAIRE BACK OFFICE (BANQUE) (F/H)",
+  "entreprise": "RANDSTAD",
+  "date": "2026-12-08",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-5995520866": {
   "titre": "Data manager reprise des données - Sage X3/Talend (H/F)",
   "entreprise": "France Travail",
@@ -545,6 +588,12 @@
   "entreprise": "AMILTONE",
   "date": "2026-12-08",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-5995522838": {
+  "titre": "GESTIONNAIRE BACK OFFICE (BANQUE) (F/H)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-09",
+  "vu_le": "2026-12-16"
  },
  "adzuna-5995527347": {
   "titre": "Responsable Service Sinistres DAB (F/H/X)",
@@ -823,6 +872,12 @@
   "date": "2026-12-10",
   "vu_le": "2026-12-16"
  },
+ "adzuna-5996982484": {
+  "titre": "Assistant Logistique & ADV (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-10",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-5996983577": {
   "titre": "Assistant / Assistante de direction (H/F)",
   "entreprise": "France Travail",
@@ -834,6 +889,12 @@
   "entreprise": "Safran",
   "date": "2026-12-10",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-5997136538": {
+  "titre": "ASSISTANT(E) COMMERCIAL(E) / ADV EXPORT H/F",
+  "entreprise": "IHL SQF",
+  "date": "2026-12-10",
+  "vu_le": "2026-12-16"
  },
  "adzuna-5997137850": {
   "titre": "Data Manager Industriel",
@@ -1022,6 +1083,24 @@
   "date": "2026-12-11",
   "vu_le": "2026-12-15"
  },
+ "adzuna-5999007834": {
+  "titre": "Agent de Service ADV professionnels (H/F)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-5999007959": {
+  "titre": "Agent de Service ADV (H/F)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-5999007998": {
+  "titre": "Agent de Service ADV Service Réseaux (H/F)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-5999008603": {
   "titre": "Data Analyst H/F",
   "entreprise": "Direct Emploi",
@@ -1034,11 +1113,23 @@
   "date": "2026-12-10",
   "vu_le": "2026-12-16"
  },
+ "adzuna-5999009150": {
+  "titre": "Assistant ADV (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-5999009729": {
   "titre": "Gestionnaire base de donnees et documents (H/F)",
   "entreprise": "France Travail",
   "date": "2026-12-11",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-5999031194": {
+  "titre": "ASSISTANT ADV- ANGLAIS COURANT (F/H)",
+  "entreprise": "Randstad professional",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
  },
  "adzuna-5999155138": {
   "titre": "Analyste Pricing H/F",
@@ -1129,6 +1220,12 @@
   "entreprise": "DGTL Performance",
   "date": "2026-12-10",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-5999772655": {
+  "titre": "RESPONSABLE ADV & ACHAT F/H",
+  "entreprise": "MANPOWER FRANCE",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
  },
  "adzuna-5999776098": {
   "titre": "Data Analyst - CDD F/H",
@@ -1228,6 +1325,12 @@
   "vu_le": "2026-12-12",
   "alerte": true
  },
+ "adzuna-6000496538": {
+  "titre": "ASSISTANT ADV- ANGLAIS COURANT (F/H)",
+  "entreprise": "Randstad professional",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6000506368": {
   "titre": "CLINICAL DATA MANAGER — H/F",
   "entreprise": "Institut Paoli Calmettes",
@@ -1239,6 +1342,12 @@
   "entreprise": "Michael Page",
   "date": "2026-12-06",
   "vu_le": "2026-12-12"
+ },
+ "adzuna-6000589953": {
+  "titre": "Assistant Commercial & ADV H/F",
+  "entreprise": "LDC Groupe",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
  },
  "adzuna-6000611832": {
   "titre": "Gestionnaire de bases de données H/F",
@@ -1252,11 +1361,23 @@
   "date": "2026-12-12",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6000641720": {
+  "titre": "ASSISTANT ADV- ANGLAIS COURANT (F/H)",
+  "entreprise": "Randstad professional",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6000641815": {
   "titre": "Data Manager SAGE X3 / Talend (F/H)",
   "entreprise": "jobPosting",
   "date": "2026-12-12",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-6000641964": {
+  "titre": "ASSISTANT ADV (F/H)",
+  "entreprise": "Randstad",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
  },
  "adzuna-6000642284": {
   "titre": "Data Manager SAGE X3 / Talend F/H",
@@ -1270,6 +1391,49 @@
   "date": "2026-12-09",
   "vu_le": "2026-12-12",
   "alerte": true
+ },
+ "adzuna-6000642731": {
+  "titre": "Assistante mi-temps ADV H/F",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000643428": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000643630": {
+  "titre": "Assistant ADV (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000644287": {
+  "titre": "Assistant ADV (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000644340": {
+  "titre": "Gestionnaire ADV et chantiers (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16",
+  "alerte": true
+ },
+ "adzuna-6000644458": {
+  "titre": "Chargé(e) d'Administration des Ventes (ADV) B2B (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000644518": {
+  "titre": "Vidéo conseiller back office (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
  },
  "adzuna-6000644696": {
   "titre": "Chargé(e) de Gestion Administrative (H/F)",
@@ -1289,9 +1453,45 @@
   "date": "2026-12-09",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6000645024": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000645199": {
+  "titre": "Assistant ADV - Chargé de clientèle H/F",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000770926": {
+  "titre": "Assistant Commercial & ADV H/F",
+  "entreprise": "LDC Groupe",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6000790428": {
   "titre": "11/12/2026 - Assistant(e) de direction et des affaires générales - H/F (Centre Hospitalier Jura Sud Lons-le-Saunier)",
   "entreprise": "",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000818760": {
+  "titre": "Gestionnaire Back-Office / conformité - Dossiers de financement",
+  "entreprise": "ACJ Services",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000818765": {
+  "titre": "Gestionnaire Back-Office contrats - financement",
+  "entreprise": "ACJ Services",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6000858983": {
+  "titre": "Assistant ADV H/F",
+  "entreprise": "EPITECH Industrie & Ingénierie",
   "date": "2026-12-12",
   "vu_le": "2026-12-16"
  },
@@ -1318,6 +1518,12 @@
   "entreprise": "Solimut",
   "date": "2026-12-12",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-6001253400": {
+  "titre": "Assistant ADV (H/F)",
+  "entreprise": "Aquila RH Saint-Priest",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
  },
  "adzuna-6001429596": {
   "titre": "Global Pricing Director",
@@ -1349,11 +1555,23 @@
   "date": "2026-12-12",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6001540614": {
+  "titre": "Assistant ADV H/F",
+  "entreprise": "Epitech",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6001813693": {
   "titre": "Revenue Manager H/F (CDI)",
   "entreprise": "MICHAEL PAGE",
   "date": "2026-12-07",
   "vu_le": "2026-12-13"
+ },
+ "adzuna-6001972444": {
+  "titre": "ASSISTANT ADV (F/H)",
+  "entreprise": "Randstad",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
  },
  "adzuna-6001974577": {
   "titre": "Gestionnaire des données techniques H/F",
@@ -1396,6 +1614,12 @@
   "entreprise": "Direct Emploi",
   "date": "2026-12-13",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-6002101034": {
+  "titre": "ASSISTANT ADV (F/H)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-13",
+  "vu_le": "2026-12-16"
  },
  "adzuna-6002289665": {
   "titre": "Data Analyst Confirmé(e) H/F - Paris",
@@ -1473,7 +1697,8 @@
   "titre": "Assistant ADV/Litiges (H/F/D)",
   "entreprise": "Direct Emploi",
   "date": "2026-12-14",
-  "vu_le": "2026-12-16"
+  "vu_le": "2026-12-16",
+  "alerte": true
  },
  "adzuna-6003317116": {
   "titre": "Data Analyst Senior Forecasting Mobilité Electrique (F/H)",
@@ -1511,6 +1736,12 @@
   "date": "2026-12-14",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6003385128": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-14",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6003388101": {
   "titre": "Chargé d'études assurances - Tarification et gestion des risques F/H",
   "entreprise": "MAIF",
@@ -1535,6 +1766,12 @@
   "date": "2026-12-12",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6003400387": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6003400602": {
   "titre": "Data Analyst Material Support & Logistics m/f",
   "entreprise": "AIRBUS",
@@ -1553,11 +1790,23 @@
   "date": "2026-12-14",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6003427920": {
+  "titre": "Assistant ADV / RH",
+  "entreprise": "RAS Intérim",
+  "date": "2026-12-14",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6003430699": {
   "titre": "Analyste DATA H/F",
   "entreprise": "Crit",
   "date": "2026-12-14",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-6003430796": {
+  "titre": "Gestionnaire Back Office Bancaire H/F",
+  "entreprise": "LHH Recruitment Solutions",
+  "date": "2026-12-14",
+  "vu_le": "2026-12-16"
  },
  "adzuna-6003432934": {
   "titre": "Demand Planner & Data Analyst (F/H)",
@@ -1649,6 +1898,12 @@
   "entreprise": "ADECCO",
   "date": "2026-12-15",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-6004427231": {
+  "titre": "CDD Gestionnaire ADV H/F",
+  "entreprise": "Hirsch Group",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-16"
  },
  "adzuna-6004481053": {
   "titre": "Consultant en Actuariat Assurance Non Vie - Tarification H/F",
@@ -1771,6 +2026,12 @@
   "date": "2026-12-15",
   "vu_le": "2026-12-16"
  },
+ "adzuna-6004612556": {
+  "titre": "Assistant ADV Export Anglais-Chinois courant H/F",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6004613795": {
   "titre": "Gestionnaire précontentieux - contentieux (H/F)",
   "entreprise": "France Travail",
@@ -1787,7 +2048,8 @@
   "titre": "Analyste contrôle de gestion - data analyst (F/H)",
   "entreprise": "France Travail",
   "date": "2026-12-15",
-  "vu_le": "2026-12-15"
+  "vu_le": "2026-12-15",
+  "alerte": true
  },
  "adzuna-6004753228": {
   "titre": "Data Analyst Expérimenté SQL/DataViz/BigQuery (IT) / Freelance",
@@ -1813,15 +2075,51 @@
   "date": "2026-12-15",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6004761946": {
+  "titre": "Chargé d'études de prix Gros Œuvre et Monuments Historiques H/F",
+  "entreprise": "CORHOM",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6004979861": {
   "titre": "Gestionnaire sinistres mri/pno f/h (CDI)",
   "entreprise": "Talents Finance",
   "date": "2026-12-15",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6005084764": {
+  "titre": "RESPONSABLE ORDONNANCEMENT ET ADV H/F",
+  "entreprise": "TOMA INTERIM TOURNUS",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6005093308": {
   "titre": "Data Analyst FTH & Génie Civil F/H",
   "entreprise": "RANDSTAD DIGITAL FRANCE",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6005140604": {
+  "titre": "RESPONSABLE ORDONNANCEMENT ET ADV H/F",
+  "entreprise": "TOMA INTERIM TOURNUS",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6005191256": {
+  "titre": "Adv export h/f (CDI)",
+  "entreprise": "SKILLS RH",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6005191306": {
+  "titre": "Adv export h/f (CDI)",
+  "entreprise": "SKILLS RH",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6005191308": {
+  "titre": "Assistant adv h/f (CDI)",
+  "entreprise": "SKILLS RH",
   "date": "2026-12-15",
   "vu_le": "2026-12-16"
  },
@@ -1898,11 +2196,68 @@
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
+ "adzuna-6005816166": {
+  "titre": "Assistant ADV F/H",
+  "entreprise": "Proaxion Intérim & Recrutement Lyon",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6005816268": {
+  "titre": "Gestionnaire ADV technique F/H",
+  "entreprise": "Findyourstaff",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16",
+  "alerte": true
+ },
  "adzuna-6006011907": {
   "titre": "Assistante administrative des ventes CDD (H/F)",
   "entreprise": "SRA INFORMATIQUE",
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
+ },
+ "adzuna-6006011970": {
+  "titre": "Gestionnaire ADV",
+  "entreprise": "Groupe AIM",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006012029": {
+  "titre": "Gestionnaire ADV export",
+  "entreprise": "Clayens",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006439166": {
+  "titre": "Assistant adv (H/F)",
+  "entreprise": "Actual Chassieu 478",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006453431": {
+  "titre": "Assistant ADV F/H",
+  "entreprise": "Proaxion Intérim & Recrutement Lyon",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006453723": {
+  "titre": "Gestionnaire ADV technique F/H",
+  "entreprise": "Findyourstaff",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16",
+  "alerte": true
+ },
+ "adzuna-6006488787": {
+  "titre": "Analyste Supports et Tests Applicatifs H/F",
+  "entreprise": "Crédit Agricole",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006488863": {
+  "titre": "Analyste Pricing & Market intelligence H/F",
+  "entreprise": "Sysco",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16",
+  "alerte": true
  },
  "adzuna-6006489699": {
   "titre": "Data Analyst BI Power BI (F/H)",
@@ -1917,6 +2272,12 @@
   "vu_le": "2026-12-16",
   "alerte": true
  },
+ "adzuna-6006490488": {
+  "titre": "Superviseur Pricing - Ocean Freight",
+  "entreprise": "\"YUSEN LOGISTICS\"",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6006491650": {
   "titre": "Chargé de Pricing F/H",
   "entreprise": "Opteven",
@@ -1927,6 +2288,12 @@
   "titre": "Data Analyst | Lyon",
   "entreprise": "eXalt",
   "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006493312": {
+  "titre": "Data analyst H/F",
+  "entreprise": "Kicklox",
+  "date": "2026-12-14",
   "vu_le": "2026-12-16"
  },
  "adzuna-6006494472": {
@@ -1941,9 +2308,21 @@
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
+ "adzuna-6006495062": {
+  "titre": "Business Analyst / Analyste Processus H/F",
+  "entreprise": "ALLIADE HABITAT",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6006498509": {
   "titre": "Gestionnaire Middle Office",
   "entreprise": "VALORIA CAPITAL",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006499026": {
+  "titre": "CDD - Business Data Analyst (H/F)",
+  "entreprise": "SBM Life Science",
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
@@ -1965,9 +2344,33 @@
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
+ "adzuna-6006506010": {
+  "titre": "Data Analyst H/F",
+  "entreprise": "Mpfs",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006508511": {
+  "titre": "Gestionnaire ADV Export H/F",
+  "entreprise": "ADITO RH",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6006510374": {
   "titre": "Business Analyst - Migration de données - Lyon",
   "entreprise": "Groupe Talents Handicap",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006511756": {
+  "titre": "Chargé de reporting et consolidation (H/F)",
+  "entreprise": "Adequat Interim",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006514431": {
+  "titre": "Pricing Strategy & Sales Operations Analyst H/F",
+  "entreprise": "06D0 Carrier SAS",
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
@@ -2021,7 +2424,8 @@
   "titre": "Gestionnaire Back Office H/F",
   "entreprise": "L'Usine Nouvelle",
   "date": "2026-12-16",
-  "vu_le": "2026-12-16"
+  "vu_le": "2026-12-16",
+  "alerte": true
  },
  "adzuna-6006535645": {
   "titre": "Data Analyst Agentic IA F/H",
@@ -2044,6 +2448,12 @@
  "adzuna-6006540542": {
   "titre": "Contrôleur de gestion (F/H)",
   "entreprise": "COMPTABILITE EMPLOI",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006541002": {
+  "titre": "Assistant ADV F/H en CDI",
+  "entreprise": "Sidev",
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
@@ -2125,7 +2535,8 @@
   "titre": "DATA ANALYSTE H/F",
   "entreprise": "Département de Saône-et-Loire",
   "date": "2026-12-16",
-  "vu_le": "2026-12-16"
+  "vu_le": "2026-12-16",
+  "alerte": true
  },
  "adzuna-6006559461": {
   "titre": "UN(E) ANALYSTE H/F",
@@ -2145,9 +2556,27 @@
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
+ "adzuna-6006561044": {
+  "titre": "Manager ADV F/H",
+  "entreprise": "Aldes Groupe",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
  "adzuna-6006561083": {
   "titre": "Superviseur Pricing - Ocean Freight",
   "entreprise": "\"YUSEN LOGISTICS\"",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006561555": {
+  "titre": "Chargé d'études quanti sénior (H/F)",
+  "entreprise": "Enov",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-16"
+ },
+ "adzuna-6006563086": {
+  "titre": "Gestionnaire souscription vie des contrats IARD F/H",
+  "entreprise": "Alptis",
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
