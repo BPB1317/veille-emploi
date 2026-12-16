@@ -28,7 +28,8 @@ class Offre:
     sources: list = field(default_factory=list)      # [{"source": ..., "url": ...}]
     cibles: list = field(default_factory=list)       # ["A", "B"…]
     zone: str = ""                    # étiquette de lieu pour la page
-    note: int = 0
+    note: int = 0                     # la meilleure des notes par piste
+    notes: dict = field(default_factory=dict)        # {piste: {"note": 80, "detail": [...]}}
     nouveau: bool = False
     remarques: list = field(default_factory=list)
     sans_limite_date: bool = False                   # échappe au filtre de fraîcheur (pages carrières)
@@ -51,6 +52,7 @@ class Offre:
             "date": self.date, "source": self.source, "url": self.url,
             "description_courte": self.description_courte, "sources": self.sources,
             "cibles": self.cibles, "zone": self.zone, "note": self.note,
+            "notes": self.notes,
             "nouveau": self.nouveau, "remarques": self.remarques,
             "ids": self.ids, "detail_note": self.detail_note,
             "resume": {k: v for k, v in self.resume.items() if k not in ("fait_le", "envoye")},

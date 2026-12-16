@@ -1,4 +1,6 @@
-"""Note de pertinence sur 100. Toutes les pondérations sont dans config.yaml (section notation)."""
+"""Note de pertinence sur 100, une par piste (notation.pistes).
+
+Toutes les pondérations sont dans config.yaml (section notation)."""
 from .filtres import entreprise_dans
 from .texte import contient, normaliser
 
@@ -9,8 +11,8 @@ def _intitule_exact(titre_norm: str, config) -> str:
     return max(trouves, key=len, default="")
 
 
-def noter(offre, config) -> int:
-    n = config["notation"]
+def _calculer(offre, config, n: dict) -> tuple[int, list]:
+    """(note, détail) selon les réglages `n`."""
     note, detail = n["base"], []
 
     def ajouter(points, raison):
@@ -28,16 +30,20 @@ def noter(offre, config) -> int:
         ajouter(n["teletravail_total"], "télétravail total")
     elif offre.teletravail == "hybride":
         ajouter(n["teletravail_hybride"], "hybride")
+    elif n.get("teletravail_absent"):
+        ajouter(n["teletravail_absent"], "télétravail non mentionné")
     salaire = max(offre.salaire_min or 0, offre.salaire_max or 0)
-    if salaire >= n["salaire_seuil"]:
+    if n["salaire"] and salaire >= n["salaire_seuil"]:
         ajouter(n["salaire"], f"salaire ≥ {n['salaire_seuil'] // 1000} k€")
     if offre.zone in n.get("lieux_preferes", []):
         ajouter(n["lieu_prefere"], offre.zone)
     if offre.zone in n.get("malus_lieux", {}):
         ajouter(n["malus_lieux"][offre.zone], offre.zone)
 
-    for code, points in n.get("bonus_cibles", {}).items():
-        if code in offre.cibles:
+    bonus = [(points, code) for code, points in n.get("bonus_cibles", {}).items() if code in offre.cibles]
+    if bonus:
+        points, code = max(bonus)
+        if points:
             ajouter(points, config["cibles"][code]["nom"])
     for contrat, points in n.get("contrats", {}).items():
         if offre.contrat.startswith(contrat):
@@ -56,8 +62,21 @@ def noter(offre, config) -> int:
     if offre.contrat.startswith("CDD") and offre.duree_mois is not None and offre.duree_mois < n["cdd_court_mois"]:
         ajouter(n["cdd_court"], f"CDD {offre.duree_mois:g} mois")
 
-    offre.note = max(0, min(100, note))
-    offre.detail_note = detail
+    return max(0, min(100, note)), detail
+
+
+def noter(offre, config) -> int:
+    """Une note par piste ; offre.note est la meilleure. Sans piste : une seule note."""
+    n = config["notation"]
+    offre.notes = {}
+    for code, piste in (n.get("pistes") or {}).items():
+        note, detail = _calculer(offre, config, {**n, **piste})
+        offre.notes[code] = {"note": note, "detail": detail}
+    if offre.notes:
+        meilleure = max(offre.notes.values(), key=lambda x: x["note"])
+        offre.note, offre.detail_note = meilleure["note"], meilleure["detail"]
+    else:
+        offre.note, offre.detail_note = _calculer(offre, config, n)
     return offre.note
 
 

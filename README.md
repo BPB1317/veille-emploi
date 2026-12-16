@@ -58,6 +58,9 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   (80 km, Le Creusot compris), Paris et au télétravail total. Bonus pour Lyon, Mâcon et le télétravail total ;
   ailleurs, malus de 10 à 20 points (`notation.malus_lieux`). Les offres à Paris sous 55/100 ne sont pas
   affichées (`notation.note_min_lieux`).
+- **Deux notes par offre** : « Stabilité » (gestion, données, hybride, CDI) et « Évolution » (pricing, revenue
+  management, paris sportifs, salaire). Menu « Classer par » sur la page ; réglages dans `notation.pistes`.
+  La meilleure des deux décide de l'e-mail et de l'ordre des résumés.
 - **Note /100** : base 40, bonus et malus réglables dans la section `notation` de `config.yaml`.
   Sur la page, survoler la note affiche son détail.
 

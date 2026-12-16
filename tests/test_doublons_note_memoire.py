@@ -5,6 +5,8 @@ from veille.config import charger_config
 from veille.models import Offre
 
 CONFIG = charger_config()
+# Réglages de base seuls, sans les pistes : une seule note
+SIMPLE = {**CONFIG, "notation": {k: v for k, v in CONFIG["notation"].items() if k != "pistes"}}
 
 
 def _offre(**kw):
@@ -52,35 +54,48 @@ def test_entreprise_inconnue_jamais_fusionnee():
 def test_note_offre_ideale():
     o = _offre(titre="Pricing Analyst", entreprise="Betclic", teletravail="total",
                salaire_max=45000, zone="Télétravail", contrat="CDI")
-    assert notation.noter(o, CONFIG) == 100      # 40+20+15+10+10+10 = 105, borné à 100
+    assert notation.noter(o, SIMPLE) == 100      # 40+20+15+10+10+10 = 105, borné à 100
 
 
 def test_note_base_et_seniorite():
     simple = _offre(titre="Chargé de pricing", zone="France (autre)")
     senior = _offre(titre="Senior Chargé de pricing", zone="France (autre)")
-    assert notation.noter(simple, CONFIG) == 40      # 40 + 20 intitulé - 20 hors zones préférées
-    assert notation.noter(senior, CONFIG) == 25
+    assert notation.noter(simple, SIMPLE) == 40      # 40 + 20 intitulé - 20 hors zones préférées
+    assert notation.noter(senior, SIMPLE) == 25
     assert any("senior" in d for d in senior.detail_note)
 
 
 def test_bonus_cible_paris_sportifs():
     o = _offre(titre="Data Analyst", zone="France (autre)", cibles=["A", "B"])
-    assert notation.noter(o, CONFIG) == 55       # 40 + 35 cible A - 20 hors zones préférées
+    assert notation.noter(o, SIMPLE) == 55       # 40 + 35 cible A - 20 hors zones préférées
 
 
 def test_bonus_cdi_et_rtt():
     o = _offre(titre="Chargé de reporting", zone="Lyon", contrat="CDI", description="Avantages : 12 RTT par an")
-    assert notation.noter(o, CONFIG) == 80       # 40 + 20 intitulé + 10 Lyon + 5 CDI + 5 RTT
+    assert notation.noter(o, SIMPLE) == 80       # 40 + 20 intitulé + 10 Lyon + 5 CDI + 5 RTT
 
 
 def test_revenue_manager_pas_penalise_par_manager():
     o = _offre(titre="Revenue Manager H/F", zone="Lyon")
-    assert notation.noter(o, CONFIG) == 70       # 40 + 20 intitulé + 10 Lyon, sans malus
+    assert notation.noter(o, SIMPLE) == 70       # 40 + 20 intitulé + 10 Lyon, sans malus
 
 
 def test_intitule_large_sans_bonus_et_cdd_court():
     o = _offre(titre="Pricing & Commercial Performance Manager", contrat="CDD", duree_mois=3, zone="Mâcon")
-    assert notation.noter(o, CONFIG) == 20       # 40 + 10 Mâcon - 15 manager - 15 CDD court
+    assert notation.noter(o, SIMPLE) == 20       # 40 + 10 Mâcon - 15 manager - 15 CDD court
+
+
+def test_une_note_par_piste():
+    donnees = _offre(titre="Gestionnaire de base de données", zone="Lyon", teletravail="hybride",
+                     cibles=["D", "F", "G"], salaire_max=45000)
+    prix = _offre(titre="Chargé de pricing", zone="Lyon", contrat="CDI", cibles=["B"], salaire_max=45000)
+    notation.noter_tout([donnees, prix], CONFIG)
+    for o in (donnees, prix):
+        assert set(o.notes) == {"stabilite", "evolution"}
+        assert o.note == max(n["note"] for n in o.notes.values())
+    assert donnees.notes["stabilite"]["note"] > prix.notes["stabilite"]["note"]
+    assert prix.notes["evolution"]["note"] > donnees.notes["evolution"]["note"]
+    assert donnees.vers_dict()["notes"] == donnees.notes
 
 
 # --- Mémoire --------------------------------------------------------------------

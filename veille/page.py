@@ -10,6 +10,10 @@ MODELE = RACINE / "templates" / "index.html"
 MARQUE = "__DONNEES__"
 
 
+def noms_pistes(config) -> dict:
+    return {code: p["nom"] for code, p in (config["notation"].get("pistes") or {}).items()}
+
+
 def generer(offres, erreurs, config, sortie: Path, journal=None, sans_flux=None, cles=None,
             sauvegarde: Path | None = None) -> Path:
     """Page à partir des offres. `sauvegarde` : garde aussi les données de la page (pour la
@@ -18,6 +22,7 @@ def generer(offres, erreurs, config, sortie: Path, journal=None, sans_flux=None,
         "sans_flux": sans_flux or [],
         "genere_le": datetime.now(ZoneInfo("Europe/Paris")).strftime("%d/%m/%Y à %H:%M"),
         "cibles": {code: c["nom"] for code, c in config["cibles"].items()},
+        "pistes": noms_pistes(config),
         "offres": [o.vers_dict() for o in offres],
         "erreurs": erreurs,
         "journal": journal or [],

@@ -35,6 +35,7 @@
   .infos { color:var(--doux); font-size:13.5px; margin-top:2px; }
   .badges { margin-top:6px; display:flex; flex-wrap:wrap; gap:4px; }
   .badge { font-size:12px; padding:1px 7px; border-radius:20px; border:1px solid var(--trait); }
+  .badge.piste { font-weight:600; border-color:var(--accent); }
   .badge.nouveau { background:var(--jaune); font-weight:600; }
   .desc { font-size:13.5px; margin:6px 0 0; }
   .resume { font-size:13.5px; margin:8px 0 0; line-height:1.4; }
@@ -62,6 +63,7 @@
 </header>
 
 <div class="filtres">
+  <select id="f-piste" aria-label="Classement"><option value="">Classer par : meilleure note</option></select>
   <select id="f-cible" aria-label="Cible"><option value="">Toutes les cibles</option></select>
   <select id="f-zone" aria-label="Lieu"><option value="">Tous les lieux</option></select>
   <select id="f-tt" aria-label="Télétravail">
@@ -121,6 +123,13 @@ remplirSelect("f-cible", D.offres.flatMap((o) => o.cibles), (c) => `${c} · ${D.
 remplirSelect("f-zone", D.offres.map((o) => o.zone));
 remplirSelect("f-source", D.offres.flatMap((o) => o.sources.map((s) => s.source)));
 
+// Classement par piste : le choix est gardé dans le navigateur
+const PISTES = D.pistes || {};
+const CLE_PISTE = "veille-emploi:piste";
+Object.entries(PISTES).forEach(([code, nom]) => $("f-piste").appendChild(el("option", { value: code }, "Classer par : " + nom)));
+try { const p = localStorage.getItem(CLE_PISTE); if (PISTES[p]) $("f-piste").value = p; } catch (e) {}
+function noteDe(o) { const n = (o.notes || {})[$("f-piste").value]; return n ? n.note : o.note; }
+
 function sauver() { try { localStorage.setItem(CLE, JSON.stringify(statuts)); } catch (e) {} }
 // Une offre fusionnée a plusieurs id (un par source) : le statut est lu et écrit sur tous
 const ids = (o) => (o.ids && o.ids.length ? o.ids : [o.id]);
@@ -135,8 +144,9 @@ function carte(o) {
   const st = statutDe(o);
   const c = el("article", { class: "offre" + (st ? " traitee" : "") });
   const l1 = el("div", { class: "ligne1" });
-  const detail = ["Note de pertinence"].concat(o.detail_note || []).join("\n");
-  l1.appendChild(el("div", { class: "note", title: detail }, String(o.note)));
+  const p = $("f-piste").value, choisie = (o.notes || {})[p];
+  const detail = [choisie ? PISTES[p] : "Meilleure note"].concat((choisie ? choisie.detail : o.detail_note) || []).join("\n");
+  l1.appendChild(el("div", { class: "note", title: detail }, String(noteDe(o))));
   const bloc = el("div");
   bloc.appendChild(el("a", { class: "titre", href: lienSur(o.url), target: "_blank", rel: "noopener noreferrer" }, o.titre));
   const infos = [o.entreprise, o.lieu, o.contrat, salaire(o), dateFr(o.date)].filter(Boolean).join(" · ");
@@ -146,6 +156,8 @@ function carte(o) {
 
   const b = el("div", { class: "badges" });
   if (o.nouveau) b.appendChild(el("span", { class: "badge nouveau" }, "nouveau"));
+  Object.entries(o.notes || {}).forEach(([code, n]) =>
+    b.appendChild(el("span", { class: "badge piste", title: n.detail.join("\n") }, `${PISTES[code] || code} ${n.note}`)));
   o.cibles.forEach((x) => b.appendChild(el("span", { class: "badge" }, `${x} · ${D.cibles[x] || ""}`)));
   if (o.teletravail === "total") b.appendChild(el("span", { class: "badge" }, "télétravail total"));
   if (o.teletravail === "hybride") b.appendChild(el("span", { class: "badge" }, "hybride"));
@@ -205,7 +217,7 @@ function remplir(id, liste) {
 }
 
 function afficher() {
-  const tri = (a, b) => (b.note - a.note) || (b.date || "").localeCompare(a.date || "");
+  const tri = (a, b) => (noteDe(b) - noteDe(a)) || (b.note - a.note) || (b.date || "").localeCompare(a.date || "");
   const visibles = D.offres.filter(garder);
   const nouv = visibles.filter((o) => o.nouveau).sort(tri);
   const sem = visibles.filter((o) => !o.nouveau).sort(tri);
@@ -215,6 +227,10 @@ function afficher() {
 }
 
 $("meta").textContent = `Mise à jour le ${D.genere_le} · ${D.offres.length} offres`;
+$("f-piste").addEventListener("change", () => {
+  try { localStorage.setItem(CLE_PISTE, $("f-piste").value); } catch (e) {}
+  afficher();
+});
 ["f-cible", "f-zone", "f-tt", "f-source", "f-statut"].forEach((id) => $(id).addEventListener("change", afficher));
 
 // Pied de page : erreurs des sources et journal des recherches
