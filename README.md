@@ -2,7 +2,7 @@
 
 Chaque matin, récupère les nouvelles offres (France Travail, Adzuna, pages carrières,
 alertes LinkedIn reçues par e-mail), les filtre, les note et les affiche sur une page web.
-Les meilleures offres (note ≥ 80) sont aussi envoyées par e-mail.
+Les meilleures offres (note ≥ 85) sont aussi envoyées par e-mail.
 
 ## Lancer en local
 
@@ -49,17 +49,19 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   publication et sa date de première vue (rien d'autre). Purge automatique après 30 jours (`memoire`).
   Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.
 - **Pilotage & gestion** (cible F) : postes de bureau à Lyon et autour de Mâcon ; chez Adzuna, seulement les
-  annonces dont le texte parle de télétravail. L'hybride donne 15 points.
+  annonces dont le texte parle de télétravail.
 - **Gestion & administratif** (cible G) : gestionnaire, assistant, back-office, ADV, à Lyon et autour de Mâcon,
   uniquement quand l'annonce parle de télétravail ; `sauf` écarte paie, comptabilité, syndic, sinistres…
 - **Autour de Mâcon** (cible E) : à moins de 45 km, recherche sur 30 jours et intitulés plus larges ; `sauf` liste
   les mots de l'intitulé qui écartent une offre.
-- **Lieux** : la cible A (paris sportifs) couvre toute la France ; les cibles B, C et D se limitent à Lyon, Mâcon
-  (80 km, Le Creusot compris), Paris et au télétravail total. Bonus pour Lyon, Mâcon et le télétravail total ;
-  ailleurs, malus de 10 à 20 points (`notation.malus_lieux`). Les offres à Paris sous 55/100 ne sont pas
-  affichées (`notation.note_min_lieux`).
+- **Lieux** : Lyon (40 km), Mâcon (50 km) et Le Creusot (35 km, Chalon-sur-Saône compris) ; Paris seulement à partir
+  de 85/100 (`notation.note_min_lieux`) ; ailleurs en France, télétravail total, sauf la cible A (paris sportifs) qui
+  couvre tout le pays. Villes toujours écartées : `exclusions_lieux`.
+- **Métiers écartés partout** : `exclusions_titre` ; contrats trop courts : `contrat_trop_court`.
+- **Étiquettes d'avertissement** (⚠) : section `alertes`. Les annonces étant souvent tronquées, elles sont plus
+  fiables sur les offres résumées.
 - **Deux notes par offre** : « Stabilité » (gestion, données, hybride, CDI) et « Évolution » (pricing, revenue
-  management, paris sportifs, salaire). Menu « Classer par » sur la page ; réglages dans `notation.pistes`.
+  management, paris sportifs, salaire). Menu « Piste » sur la page ; réglages dans `notation.pistes`.
   La meilleure des deux décide de l'e-mail et de l'ordre des résumés.
 - **Note /100** : base 40, bonus et malus réglables dans la section `notation` de `config.yaml`.
   Sur la page, survoler la note affiche son détail.
@@ -94,7 +96,7 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
   affiche un lien de recherche public (intitulé + entreprise). WTTJ : alertes « entreprises
   favorites » lues (le site n'est jamais consulté). Indeed : lecteur à écrire quand ses premiers
   e-mails seront arrivés.
-- **E-mail récapitulatif** : les offres dont la note atteint `notation.seuil_alerte` (80) sont
+- **E-mail récapitulatif** : les offres dont la note atteint `notation.seuil_alerte` (85) sont
   envoyées à `GMAIL_ADRESSE` lors de l'exécution quotidienne, une seule fois par offre (marque
   `alerte` dans `data/seen.json`). Désactiver : `recap: actif: false` dans `config.yaml`.
 - Clés : `GMAIL_ADRESSE` et `GMAIL_MOT_DE_PASSE_APPLI` (mot de passe d'application Google,

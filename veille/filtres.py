@@ -16,7 +16,13 @@ def distance_km(lat1, lon1, lat2, lon2) -> float:
 
 def est_exclue(offre, config) -> bool:
     texte = normaliser(f"{offre.titre} {offre.contrat}")
+    court = config.get("contrat_trop_court") or {}
+    if (offre.duree_mois is not None and offre.duree_mois < court.get("mois", 0)
+            and offre.contrat.startswith(tuple(court.get("contrats", [])))):
+        return True
     return (contient_une(texte, config.get("exclusions", []))
+            or contient_une(normaliser(offre.titre), config.get("exclusions_titre", []))
+            or contient_une(normaliser(offre.lieu), config.get("exclusions_lieux", []))
             or contient_une(normaliser(offre.description), config.get("exclusions_texte", [])))
 
 
@@ -43,8 +49,11 @@ def dans_zone(offre, zone: str, config) -> bool:
         except (TypeError, ValueError):
             pass
     # Pas de coordonnées : recherche géographique qui l'a trouvée, sinon nom de ville dans le lieu
-    if zone in offre.zones_requete:
+    # (pas fiable si la recherche couvre plus large que la zone)
+    if zone in offre.zones_requete and "rayon_recherche_km" not in lieu:
         return True
+    if any(f"{normaliser(offre.lieu)} ".startswith(f"{normaliser(d)} ") for d in lieu.get("departements", [])):
+        return offre.pays == "FR"
     return offre.pays == "FR" and contient_une(normaliser(offre.lieu), lieu.get("villes", [lieu["nom"]]))
 
 
@@ -69,7 +78,7 @@ def cibles_de(offre, config) -> list[str]:
 
 def etiquette_zone(offre, config) -> str:
     """Étiquette de lieu affichée et filtrable sur la page."""
-    for code in ("lyon", "macon"):
+    for code in ("lyon", "macon", "creusot"):
         if code in config["lieux"] and dans_zone(offre, code, config):
             return config["lieux"][code]["nom"]
     if offre.teletravail == "total":

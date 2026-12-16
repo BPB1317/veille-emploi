@@ -103,14 +103,33 @@ def test_cible_f_bureau():
 
 
 def test_cible_g_administratif_hybride():
-    assert filtres.cibles_de(_offre(titre="Assistant Back-Office H/F", teletravail="hybride"), CONFIG) == ["G"]
-    assert filtres.cibles_de(_offre(titre="Assistant Back-Office H/F"), CONFIG) == []          # sur site
+    assert filtres.cibles_de(_offre(titre="Assistant RH", teletravail="hybride"), CONFIG) == ["G"]
+    assert filtres.cibles_de(_offre(titre="Assistant RH"), CONFIG) == []                       # sur site
+    assert filtres.cibles_de(_offre(titre="Assistant Back-Office H/F"), CONFIG) == ["D"]       # gardé sur site
     assert filtres.cibles_de(_offre(titre="Gestionnaire production IARD", teletravail="hybride"), CONFIG) == ["G"]
     assert filtres.cibles_de(_offre(titre="Gestionnaire de paie", teletravail="hybride"), CONFIG) == []
 
 
 def test_stage_cache_dans_le_texte():
     assert filtres.est_exclue(_offre(description="Vous recherchez un stage en analyse des données ?"), CONFIG)
+
+
+def test_lieux_macon_creusot():
+    def zone(**kw):
+        return filtres.etiquette_zone(_offre(titre="Data analyst", **kw), CONFIG)
+    assert zone(lat=46.781, lon=4.853) == "Le Creusot"          # Chalon-sur-Saône
+    assert zone(lat=46.205, lon=5.225) == "Mâcon"               # Bourg-en-Bresse
+    assert zone(lieu="Rhône, Auvergne-Rhône-Alpes", lat=None, lon=None) == "Lyon"
+    assert zone(lat=46.036, lon=4.068) == "France (autre)"      # Roanne
+
+
+def test_exclusions_metiers_villes_durees():
+    for titre in ("Gestionnaire de paie", "Data Engineer", "Chargé d'études actuarielles", "Technico-commercial"):
+        assert filtres.est_exclue(_offre(titre=titre), CONFIG), titre
+    assert filtres.est_exclue(_offre(titre="Data analyst", lieu="Blagnac, Toulouse"), CONFIG)
+    assert filtres.est_exclue(_offre(titre="Data analyst", contrat="CDD", duree_mois=2), CONFIG)
+    assert not filtres.est_exclue(_offre(titre="Data analyst", contrat="CDD", duree_mois=6), CONFIG)
+    assert not filtres.est_exclue(_offre(titre="Data analyst", contrat="Intérim"), CONFIG)
 
 
 def test_exclusions():

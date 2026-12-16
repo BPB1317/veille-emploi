@@ -39,15 +39,13 @@ notation:
   teletravail_hybride: 15
   salaire_seuil: 38000      # salaire affiché (brut annuel) ≥ seuil
   salaire: 10
-  lieux_preferes: [Lyon, Mâcon, Télétravail]   # étiquettes de lieu de la page
+  lieux_preferes: [Lyon, Mâcon, Le Creusot, Télétravail]   # étiquettes de lieu de la page
   lieu_prefere: 10
   malus_lieux:              # étiquette de lieu → points (négatif = malus)
-    Paris: -20
-    Paris (hybride): -20
     France (autre): -20
   note_min_lieux:           # étiquette de lieu → note en dessous de laquelle l'offre est écartée
-    Paris: 55
-    Paris (hybride): 55
+    Paris: 85
+    Paris (hybride): 85
   bonus_cibles:             # cible → points (si plusieurs cibles : le plus élevé)
     A: 35
   contrats:                 # contrat → points
@@ -61,24 +59,118 @@ notation:
   # Deux notes par offre, une par piste. Une piste reprend tous les réglages ci-dessus et
   # remplace seulement ceux qu'elle redéfinit. La meilleure des deux sert au seuil d'e-mail,
   # au minimum par lieu et à l'ordre des résumés.
+  # mots_bonus / mots_malus : cherchés dans l'intitulé, l'extrait et le résumé de l'annonce.
+  piste_aussi: 75             # le filtre « Piste » garde aussi une offre qui atteint cette note
   pistes:
     stabilite:
       nom: Stabilité
       base: 35
+      intitules:              # remplace les intitulés précis des cibles pour « intitule_exact »
+        - gestionnaire de base de donnees
+        - gestionnaire de bases de donnees
+        - gestionnaire base de donnees
+        - gestionnaire de donnees
+        - gestionnaire des donnees
+        - controleur de donnees
+        - controleuse de donnees
+        - charge de reporting
+        - chargee de reporting
+        - charge de pilotage
+        - chargee de pilotage
+        - charge e de pilotage
+        - administration des ventes
+        - adv
+        - back office
+        - assistant controle de gestion
+        - assistant controleur de gestion
+        - assistant de controle de gestion
+      structures:             # grandes structures (nom de l'employeur)
+        - departement
+        - region
+        - metropole
+        - mutuelle
+        - assurance
+        - assurances
+        - banque
+        - Groupe Atlantic
+        - Urssaf
+        - CPAM
+        - Carsat
+        - EDF
+        - ENGIE
+        - SNCF
+        - Sysco
+        - Descours & Cabaud
+        - Alptis
+        - April
+        - Apicil
+        - Groupama
+        - Caisse d'Epargne
+        - Crédit Agricole
+        - Crédit Mutuel
+        - BPCE
+        - LCL
+        - Macif
+        - Maif
+        - Matmut
+        - Malakoff Humanis
+        - AG2R
+        - MGEN
+        - AXA
+        - Allianz
+        - Generali
+      structure: 10
+      entreprise_cible: 0     # déjà compté par « structures »
       teletravail_hybride: 20
-      teletravail_absent: -10   # télétravail non mentionné
+      teletravail_absent: -10 # télétravail non mentionné
       salaire: 0
+      salaire_plancher: 30000 # salaire affiché plus bas → malus, jamais exclu
+      sous_plancher: -10
       seniorite: -25
       contrats: {CDI: 10}
-      mots_bonus: {rtt: 10}
-      bonus_cibles: {A: -20, B: -5, C: -10, D: 15, E: 5, F: 10, G: 10}
+      mots_bonus: {rtt: 5, horaires flexibles: 5, horaires variables: 5, mise a jour: 5, fiabilisation: 5, fiabiliser: 5,
+                   referentiel: 5, reporting: 5, excel: 5}
+      mots_bonus_max: 15
+      mots_malus: {gestion de projet: -10, migration: -10, refonte: -10, forte pression: -10, resilience: -10,
+                   astreinte: -10, astreintes: -10, deplacements reguliers: -10, deplacements frequents: -10, referent unique: -10}
+      mots_malus_max: -20
+      bonus_cibles: {A: -20, B: 0, C: -10, D: 10, E: 5, F: 5, G: 5}
     evolution:
       nom: Évolution
       base: 25
+      intitules:
+        - analyste pricing
+        - charge de pricing
+        - chargee de pricing
+        - pricing analyst
+        - price analyst
+        - analyste prix
+        - data analyst pricing
+        - revenue manager
+        - yield manager
+        - revenue analyst
+        - analyste revenue management
+        - analyste tarification
+        - charge de tarification
+        - chargee de tarification
+        - trader
+        - trading analyst
+        - analyste trading
+        - odds compiler
+        - compilateur de cotes
+        - sports analyst
+        - football analyst
       teletravail_hybride: 5
-      seniorite: -10
-      bonus_cibles: {A: 50, B: 20, C: 20, D: -10, E: 0, F: -10, G: -20}
-  seuil_alerte: 80          # note à partir de laquelle une offre part dans l'e-mail récapitulatif
+      salaire_plancher: 38000
+      sous_plancher: -10
+      seniorite: -20
+      mots_seniorite: [senior, sr, head, directeur, directrice, director, lead, chief, expert, experte, vp, responsable]
+      mots_bonus: {junior: 5, 1 a 3 ans: 5, 1 a 2 ans: 5, ecole de commerce: 5, formation commerce: 5}
+      mots_bonus_max: 10
+      mots_malus: {5 ans minimum: -15, minimum 5 ans: -15, au moins 5 ans: -15, 5 ans d experience: -15}
+      mots_malus_max: -15
+      bonus_cibles: {A: 40, B: 20, C: 20, D: -10, E: 0, F: -10, G: -20}
+  seuil_alerte: 85          # note à partir de laquelle une offre part dans l'e-mail récapitulatif
 
 # Lieux de référence (coordonnées pour calculer les distances)
 lieux:
@@ -93,15 +185,25 @@ lieux:
     villes: [Lyon, Villeurbanne, Vénissieux, Bron, Écully, Limonest, Saint-Priest, Vaulx-en-Velin,
              Caluire, Dardilly, Tassin, Oullins, Meyzieu, Décines, Rillieux, Champagne-au-Mont-d'Or,
              Villefranche-sur-Saône, Givors, Vienne]
+    departements: [Rhône]    # annonces sans ville précise (« Rhône, Auvergne-Rhône-Alpes »)
   macon:
     nom: Mâcon
     insee: "71270"
     adzuna_where: Mâcon
     lat: 46.3069
     lon: 4.8287
-    rayon_km: 80
-    villes: [Mâcon, Lyon, Villeurbanne, Villefranche-sur-Saône, Bourg-en-Bresse, Chalon-sur-Saône,
-             Tournus, Cluny, Montceau-les-Mines, Le Creusot, Roanne, Beaune]
+    rayon_km: 50
+    rayon_recherche_km: 80   # une seule recherche couvre Lyon, Mâcon et Le Creusot (économise le quota)
+    villes: [Mâcon, Villefranche-sur-Saône, Bourg-en-Bresse, Tournus, Cluny]
+    departements: [Saône-et-Loire, Ain]
+  creusot:
+    nom: Le Creusot
+    insee: "71153"
+    adzuna_where: Le Creusot
+    lat: 46.8010
+    lon: 4.4410
+    rayon_km: 35             # 35 et non 30 : Chalon-sur-Saône compris
+    villes: [Le Creusot, Chalon-sur-Saône, Montceau-les-Mines, Autun, Montchanin]
   macon_proche:
     # Recherche élargie (30 jours, cible E) tout près de Mâcon
     nom: Mâcon
@@ -137,6 +239,110 @@ exclusions:
   - internship
   - intern
   - contrat de professionnalisation
+
+# Métiers écartés partout, quelle que soit la cible (dans l'intitulé)
+exclusions_titre:
+  # sinistres, paie, comptabilité, immobilier
+  - sinistre
+  - sinistres
+  - indemnisation
+  - paie
+  - comptable
+  - comptabilite
+  - syndic
+  - copropriete
+  - coproprietes
+  - administration de biens
+  - gestion locative
+  - gestionnaire locatif
+  - locative
+  - locatives
+  # vente et téléphone
+  - business developer
+  - technico commercial
+  - technico commerciale
+  - ingenieur commercial
+  - ingenieure commerciale
+  - attache commercial
+  - attachee commerciale
+  - conseiller commercial
+  - conseillere commerciale
+  - commercial terrain
+  - commercial sedentaire
+  - commercial itinerant
+  - vendeur
+  - vendeuse
+  - teleconseiller
+  - teleconseillere
+  - televendeur
+  - televendeuse
+  - centre d appels
+  - au telephone
+  # métiers voisins hors cible
+  - web analytics
+  - web analyst
+  - digital analytics
+  - digital analyst
+  - donnees web
+  - ga4
+  - google analytics
+  - google tag manager
+  - actuaire
+  - actuariat
+  - actuariel
+  - actuarielle
+  - actuarielles
+  - data engineer
+  - ingenieur data
+  - data architect
+  - architecte data
+  - architecte de donnees
+  - sage x3
+  - sap
+  - consultant erp
+  - migration de donnees
+  # concours de la fonction publique (les postes de contractuel restent)
+  - concours externe
+  - concours interne
+  - sur concours
+
+# Villes toujours écartées
+exclusions_lieux: [Toulouse, Blagnac]
+
+# Contrats trop courts : écartés quand la durée est connue
+contrat_trop_court:
+  contrats: [CDD, Intérim]
+  mois: 3
+
+# Étiquettes d'avertissement : l'offre reste affichée. Cherchées dans l'extrait et le résumé.
+alertes:
+  bookmaker:
+    texte: "Bookmaker : restriction de jeu probable"
+    employeurs: [Betclic, Winamax, FDJ, Française des Jeux, PMU, Unibet, Kindred, Parions Sport, Genybet, ZEturf,
+                 Bwin, Entain, Betsson, LeoVegas, Tipico, Superbet, Betway, bet365, William Hill, Flutter, Betfair,
+                 Paddy Power, Pinnacle, PokerStars]
+  # phrase contenant un des « mots », (si présent) un des « avec », et aucun des « sauf »
+  power_bi:
+    texte: Power BI exigé
+    mots: [power bi]
+    profil_suffit: true      # cité au profil du résumé sans « (atout) »
+    avec: [maitrise, maitriser, maitrisez, expertise, expert, exige, exigee, indispensable, obligatoire, experience]
+    sauf: [atout, un plus, apprecie, appreciee, idealement, souhaite, souhaitee]
+  bac5:
+    texte: Bac +5 exigé
+    mots: [bac 5, master 2, diplome d ingenieur, diplome d ecole d ingenieurs, ecole d ingenieurs]
+    sauf: [atout, un plus, idealement, bac 2, bac 3, bac 4]
+  secteur:
+    texte: Expérience sectorielle exigée
+    mots: [hotellerie, hotelier, hoteliere, industrie, industriel, industrielle, assurance, assurances, flotte automobile]
+    avec: [indispensable, obligatoire, imperatif, imperative, imperativement]
+    sauf: [atout, idealement]
+  telephone:
+    texte: Téléphone fréquent
+    mots: [appels entrants, appels sortants, appels telephoniques, accueil telephonique, standard telephonique,
+           relances telephoniques, par telephone]
+  republication:
+    texte: Republication
 
 # Phrases du texte de l'annonce qui trahissent un stage mal classé
 exclusions_texte:
@@ -271,7 +477,7 @@ cibles:
       - analyste data
       - analyste de donnees
       - analyste donnees
-    zones: [lyon, macon, paris, remote_france]
+    zones: [lyon, macon, creusot, paris, remote_france]
   C:
     nom: Revenue management
     intitules:
@@ -281,9 +487,9 @@ cibles:
     intitules_larges:
       - revenue management
       - yield
-    zones: [lyon, macon, paris, remote_france]
+    zones: [lyon, macon, creusot, paris, remote_france]
   D:
-    nom: Reporting & gestion de données
+    nom: Reporting, données & back-office
     intitules:
       - charge de reporting
       - chargee de reporting
@@ -294,6 +500,8 @@ cibles:
       - gestionnaire de bases de donnees
       - gestionnaire de base de donnees
       - gestionnaire base de donnees
+      - controleur de donnees
+      - controleuse de donnees
       - charge d etudes statistiques
       - chargee d etudes statistiques
       - charge d etudes statistique
@@ -302,7 +510,14 @@ cibles:
       - data manager
       - statisticien
       - statisticienne
-    zones: [lyon, macon, paris, remote_france]
+      # Gardés même sans télétravail mentionné (moins bien notés)
+      - back office
+      - administration des ventes
+      - adv
+      - assistant controle de gestion
+      - assistant controleur de gestion
+      - assistant de controle de gestion
+    zones: [lyon, macon, creusot, paris, remote_france]
   E:
     nom: Autour de Mâcon
     intitules: []
@@ -340,7 +555,7 @@ cibles:
     sauf: [sinistre, sinistres, indemnisation, soc, cybersecurite, bim, projeteur, sap, informatique, developpeur, mainframe, laboratoire, electricite, electrique, elec, mecanique, energetique, energetiques,
            energie, chantier, gros oeuvre, bureau d etude, data center, commercial, commerciale, comptable, paie,
            ingenieur, architecte, geomatique, protection des donnees, centre de donnees]
-    zones: [lyon, macon]
+    zones: [lyon, macon, creusot]
   G:
     nom: Gestion & administratif (hybride)
     # Seulement des intitulés larges (sans le bonus "intitulé exact") : classés après le pilotage.
@@ -359,7 +574,7 @@ cibles:
            technique, stock, stocks, flux, transport, sav, social, sociale, sociaux, medical, medicale, dentaire, veterinaire,
            maternelle, petite enfance, services a la population, chef de produit, application, patrimoine,
            responsable, directeur, directrice, expert, italien]
-    zones: [lyon_hybride, macon_hybride]
+    zones: [lyon_hybride, macon_hybride, creusot_hybride]
 
 # Entreprises qui m'intéressent (bonus de note à l'étape 3)
 entreprises_cibles:
@@ -524,8 +739,9 @@ sources:
       # Tout près de Mâcon : sur 30 jours (jours: 30) et avec des intitulés plus larges
       - {title_only: "data",                              zones: [macon_proche], pages: 1, jours: 30}
       - {title_only: "analyste",                          zones: [macon_proche], pages: 1, jours: 30}
-      - {title_only: "performance",                       zones: [macon_proche], pages: 1, jours: 30}
-      - {title_only: "chargé études",                     zones: [macon_proche], pages: 1, jours: 30}
+      # Back-office et administration des ventes, même sans télétravail
+      - {title_only: "back office",                       zones: [macon], pages: 1, jours: 14}
+      - {title_only: "ADV",                               zones: [macon], pages: 1, jours: 14}
       - {title_only: "contrôleur gestion",                zones: [macon_proche], pages: 1, jours: 30}
 
   linkedin_alertes:

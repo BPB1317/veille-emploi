@@ -94,7 +94,7 @@ def collecter(ctx) -> list[Offre]:
                 params = dict(base)
                 if zone != "france":
                     lieu = ctx.config["lieux"][zone]
-                    params.update(where=lieu["adzuna_where"], distance=lieu["rayon_km"])
+                    params.update(where=lieu["adzuna_where"], distance=lieu.get("rayon_recherche_km", lieu["rayon_km"]))
                 etiquette = " ".join(f"{k}={v}" for k, v in base.items()) + f" @ {zone}"
                 cle = tuple(sorted(params.items()))
                 if cle in deja_faites:

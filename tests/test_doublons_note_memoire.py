@@ -98,6 +98,36 @@ def test_une_note_par_piste():
     assert donnees.vers_dict()["notes"] == donnees.notes
 
 
+def test_plancher_bonus_et_malus_de_texte():
+    base = dict(titre="Gestionnaire de données", zone="Lyon", teletravail="hybride", cibles=["D"])
+    notes = {}
+    for nom, kw in {"normal": {}, "bas": {"salaire_max": 25000}, "erreur": {"salaire_max": 10},
+                    "projet": {"description": "Migration et refonte, astreintes"}}.items():
+        o = _offre(**base, **kw)
+        notation.noter(o, CONFIG)
+        notes[nom] = o.notes["stabilite"]["note"]
+    assert notes["bas"] == notes["normal"] - 10 and notes["erreur"] == notes["normal"]
+    assert notes["projet"] == notes["normal"] - 20          # plafond des malus
+
+
+def test_etiquettes():
+    def etiquettes(**kw):
+        return notation.alertes(_offre(**kw), CONFIG)
+    assert "Bookmaker : restriction de jeu probable" in etiquettes(entreprise="Betclic Group")
+    assert etiquettes(description="Formation Bac +5 en informatique.") == ["Bac +5 exigé"]
+    assert etiquettes(description="Formation Bac +3 à Bac +5. Power BI serait un plus.") == []
+    assert etiquettes(resume={"profil": ["Excel", "Power BI (atout)"]}) == []
+    assert etiquettes(resume={"profil": ["Maîtrise avancée de Power BI"]}) == ["Power BI exigé"]
+    assert etiquettes(description="Expérience en hôtellerie indispensable.") == ["Expérience sectorielle exigée"]
+
+
+def test_republication():
+    vues = {"x-1": {"titre": "Pricing Analyst (H/F)", "entreprise": "ACME", "date": "", "vu_le": "2026-12-01"}}
+    o, autre = _offre(id="x-2"), _offre(id="x-3", entreprise="Globex")
+    memoire.marquer_nouveautes([o, autre], vues, date(2026, 12, 8), republication="Republication")
+    assert o.remarques == ["Republication"] and autre.remarques == []
+
+
 # --- Mémoire --------------------------------------------------------------------
 def test_memoire_nouveautes_et_purge():
     jour = date(2026, 12, 8)
@@ -127,12 +157,12 @@ def test_paris_sur_site_et_hybride():
     gardees = filtres.appliquer([sur_site, hybride, lyon, toulouse], CONFIG)
     assert [o.zone for o in gardees] == ["Paris", "Paris (hybride)", "Lyon"]
     notation.noter_tout(gardees, CONFIG)
-    assert lyon.note > hybride.note > sur_site.note
+    assert lyon.note >= hybride.note > sur_site.note
 
 
 def test_paris_seulement_les_meilleures():
     moyenne = _offre(titre="Data Analyst", zone="Paris", contrat="CDI", salaire_max=45000)
-    paris_sportifs = _offre(titre="Data Analyst", zone="Paris", cibles=["A"])
+    paris_sportifs = _offre(titre="Trader sportif", zone="Paris", cibles=["A"])
     lyon = _offre(titre="Data Analyst senior", zone="Lyon")
     offres = [moyenne, paris_sportifs, lyon]
     notation.noter_tout(offres, CONFIG)

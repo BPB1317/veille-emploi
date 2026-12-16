@@ -72,19 +72,24 @@ def main() -> None:
     uniques = doublons.dedoublonner(gardees, config)
     for o in uniques:
         o.zone = filtres.etiquette_zone(o, config)   # recalculée après fusion
+    resumes = resume.charger(FICHIER_RESUMES)
+    resume.rattacher(uniques, resumes)             # un résumé connu précise la note et les étiquettes
     notation.noter_tout(uniques, config)
     uniques = notation.assez_bien_notees(uniques, config)
 
     # 5. Mémoire : nouveautés, puis enregistrement (avec purge)
-    memoire.marquer_nouveautes(uniques, vues)
+    memoire.marquer_nouveautes(uniques, vues,
+                               republication=config.get("alertes", {}).get("republication", {}).get("texte", ""))
 
     # 5 bis. Résumés des annonces par Claude (une seule fois par offre)
-    resumes, sans_resume = resume.charger(FICHIER_RESUMES), []
+    sans_resume = []
     if config.get("resume", {}).get("actif"):
         try:
             sans_resume = resume.completer(uniques, resumes, ctx, config["resume"])
         except Exception as e:
             ctx.erreur("Résumés", e)
+    for o in uniques:
+        notation.etiqueter(o, config)
 
     if memoriser:
         vues = memoire.mettre_a_jour(uniques, vues, config["memoire"]["conservation_jours"])

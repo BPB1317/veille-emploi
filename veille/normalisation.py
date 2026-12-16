@@ -5,7 +5,8 @@ from .texte import normaliser, contient_une
 
 # --- Télétravail -------------------------------------------------------
 _TT_NEGATIF = ["pas de teletravail", "teletravail non", "sans teletravail",
-               "teletravail impossible", "no remote", "non remote", "pas de remote"]
+               "teletravail impossible", "teletravail non compatible",
+               "non compatible avec le teletravail", "no remote", "non remote", "pas de remote"]
 _TT_TOTAL = ["full remote", "fully remote", "100 remote", "100 teletravail", "teletravail 100",
              "teletravail total", "teletravail complet", "teletravail integral",
              "full teletravail", "entierement a distance", "totalement a distance",

@@ -13,7 +13,7 @@ import json
 from dataclasses import fields
 from pathlib import Path
 
-from . import page, recap, resume
+from . import notation, page, recap, resume
 from .models import Offre
 
 CHAMPS_OFFRE = {f.name for f in fields(Offre)}
@@ -47,6 +47,9 @@ def reconstruire(f_page: Path, f_resumes: Path, sortie: Path, config: dict, cles
         if not r:
             continue
         d["resume"] = {k: v for k, v in r.items() if k not in resume.CHAMPS_INTERNES}
+        o = Offre(**{k: v for k, v in d.items() if k in CHAMPS_OFFRE})
+        notation.etiqueter(o, config)          # le résumé peut révéler un avertissement
+        d["remarques"] = o.remarques
         avec += 1
         if not r.get("envoye"):
             nouvelles.append(d)

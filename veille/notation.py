@@ -1,14 +1,52 @@
 """Note de pertinence sur 100, une par piste (notation.pistes).
 
 Toutes les pondérations sont dans config.yaml (section notation)."""
+import re
+
 from .filtres import entreprise_dans
-from .texte import contient, normaliser
+from .texte import contient, contient_une, normaliser
 
 
-def _intitule_exact(titre_norm: str, config) -> str:
-    """Le plus long intitulé précis (hors intitules_larges) trouvé dans le titre, ou ''."""
-    trouves = [i for c in config["cibles"].values() for i in c["intitules"] if contient(titre_norm, i)]
+def _intitule_exact(titre_norm: str, config, n: dict) -> str:
+    """Le plus long intitulé précis trouvé dans le titre, ou '' : ceux de la piste si elle en a,
+    sinon ceux des cibles (hors intitules_larges)."""
+    precis = n.get("intitules") or [i for c in config["cibles"].values() for i in c["intitules"]]
+    trouves = [i for i in precis if contient(titre_norm, i)]
     return max(trouves, key=len, default="")
+
+
+def texte_connu(offre) -> str:
+    """Tout ce qu'on sait de l'annonce : intitulé, description (souvent tronquée) et résumé."""
+    r = offre.resume or {}
+    return ". ".join([offre.titre, offre.description or offre.description_courte, r.get("enjeu", ""),
+                      *r.get("missions", []), *r.get("profil", []), *r.get("a_savoir", [])])
+
+
+def alertes(offre, config) -> list[str]:
+    """Étiquettes d'avertissement (section alertes de config.yaml)."""
+    regles, trouvees = config.get("alertes") or {}, []
+    profil = [normaliser(x) for x in (offre.resume or {}).get("profil", [])]
+    phrases = [normaliser(x) for x in re.split(r"[.;!?\n•]", texte_connu(offre))]
+    for regle in regles.values():
+        if regle.get("employeurs"):
+            ok = entreprise_dans(offre.entreprise, regle["employeurs"])
+        elif regle.get("mots"):
+            def convient(p, avec):
+                return (contient_une(p, regle["mots"]) and not contient_une(p, regle.get("sauf"))
+                        and (not avec or contient_une(p, avec)))
+            ok = any(convient(p, regle.get("avec")) for p in phrases)
+            if regle.get("profil_suffit"):      # un outil cité au profil du résumé, sans « (atout) », est demandé
+                ok = ok or any(convient(p, None) for p in profil)
+        else:
+            continue                            # republication : voir memoire.marquer_nouveautes
+        if ok:
+            trouvees.append(regle["texte"])
+    return trouvees
+
+
+def etiqueter(offre, config) -> None:
+    """Ajoute les étiquettes d'avertissement aux remarques, sans doublon."""
+    offre.remarques = list(dict.fromkeys([*offre.remarques, *alertes(offre, config)]))
 
 
 def _calculer(offre, config, n: dict) -> tuple[int, list]:
@@ -21,10 +59,12 @@ def _calculer(offre, config, n: dict) -> tuple[int, list]:
         detail.append(f"{points:+d} {raison}")
 
     titre = normaliser(offre.titre)
-    exact = _intitule_exact(titre, config)
+    exact = _intitule_exact(titre, config, n)
     if exact:
         ajouter(n["intitule_exact"], f"intitulé « {exact} »")
-    if entreprise_dans(offre.entreprise, config.get("entreprises_cibles")):
+    if n.get("structure") and entreprise_dans(offre.entreprise, n.get("structures")):
+        ajouter(n["structure"], "grande structure")
+    if n["entreprise_cible"] and entreprise_dans(offre.entreprise, config.get("entreprises_cibles")):
         ajouter(n["entreprise_cible"], "entreprise ciblée")
     if offre.teletravail == "total":
         ajouter(n["teletravail_total"], "télétravail total")
@@ -35,6 +75,8 @@ def _calculer(offre, config, n: dict) -> tuple[int, list]:
     salaire = max(offre.salaire_min or 0, offre.salaire_max or 0)
     if n["salaire"] and salaire >= n["salaire_seuil"]:
         ajouter(n["salaire"], f"salaire ≥ {n['salaire_seuil'] // 1000} k€")
+    if 1000 < salaire < n.get("salaire_plancher", 0):   # moins de 1000 : donnée erronée
+        ajouter(n["sous_plancher"], f"salaire < {n['salaire_plancher'] // 1000} k€")
     if offre.zone in n.get("lieux_preferes", []):
         ajouter(n["lieu_prefere"], offre.zone)
     if offre.zone in n.get("malus_lieux", {}):
@@ -48,10 +90,12 @@ def _calculer(offre, config, n: dict) -> tuple[int, list]:
     for contrat, points in n.get("contrats", {}).items():
         if offre.contrat.startswith(contrat):
             ajouter(points, contrat)
-    texte = normaliser(offre.description)
-    for mot, points in n.get("mots_bonus", {}).items():
-        if contient(texte, mot):
-            ajouter(points, mot.upper())
+    texte = normaliser(texte_connu(offre))
+    for cle, plafond in (("mots_bonus", n.get("mots_bonus_max", 100)), ("mots_malus", n.get("mots_malus_max", -100))):
+        trouves = {str(m): p for m, p in (n.get(cle) or {}).items() if contient(texte, str(m))}
+        if trouves:
+            total = sum(trouves.values())
+            ajouter(min(total, plafond) if plafond > 0 else max(total, plafond), ", ".join(trouves))
 
     # Séniorité : on retire d'abord l'intitulé ciblé ("revenue manager" n'est pas pénalisé)
     reste = f" {titre} ".replace(f" {normaliser(exact)} ", " ") if exact else titre

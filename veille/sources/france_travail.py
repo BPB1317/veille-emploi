@@ -65,7 +65,7 @@ def _rechercher(session, ctx, mots_cles: str, zone: str, cfg: dict) -> list[dict
     params = {"motsCles": mots_cles, "publieeDepuis": _publiee_depuis(ctx.jours)}
     if zone != "france":
         lieu = ctx.config["lieux"][zone]
-        params.update(commune=lieu["insee"], distance=lieu["rayon_km"])
+        params.update(commune=lieu["insee"], distance=lieu.get("rayon_recherche_km", lieu["rayon_km"]))
     resultats, debut = [], 0
     while debut < cfg.get("max_offres_par_recherche", 450):
         params["range"] = f"{debut}-{debut + TAILLE_PAGE - 1}"

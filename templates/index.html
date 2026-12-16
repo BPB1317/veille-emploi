@@ -36,6 +36,7 @@
   .badges { margin-top:6px; display:flex; flex-wrap:wrap; gap:4px; }
   .badge { font-size:12px; padding:1px 7px; border-radius:20px; border:1px solid var(--trait); }
   .badge.piste { font-weight:600; border-color:var(--accent); }
+  .badge.alerte { border-color:var(--rouge); color:var(--rouge); }
   .badge.nouveau { background:var(--jaune); font-weight:600; }
   .desc { font-size:13.5px; margin:6px 0 0; }
   .resume { font-size:13.5px; margin:8px 0 0; line-height:1.4; }
@@ -63,7 +64,7 @@
 </header>
 
 <div class="filtres">
-  <select id="f-piste" aria-label="Classement"><option value="">Classer par : meilleure note</option></select>
+  <select id="f-piste" aria-label="Piste"><option value="">Toutes les pistes</option></select>
   <select id="f-cible" aria-label="Cible"><option value="">Toutes les cibles</option></select>
   <select id="f-zone" aria-label="Lieu"><option value="">Tous les lieux</option></select>
   <select id="f-tt" aria-label="Télétravail">
@@ -123,10 +124,10 @@ remplirSelect("f-cible", D.offres.flatMap((o) => o.cibles), (c) => `${c} · ${D.
 remplirSelect("f-zone", D.offres.map((o) => o.zone));
 remplirSelect("f-source", D.offres.flatMap((o) => o.sources.map((s) => s.source)));
 
-// Classement par piste : le choix est gardé dans le navigateur
+// Filtre et classement par piste : le choix est gardé dans le navigateur
 const PISTES = D.pistes || {};
 const CLE_PISTE = "veille-emploi:piste";
-Object.entries(PISTES).forEach(([code, nom]) => $("f-piste").appendChild(el("option", { value: code }, "Classer par : " + nom)));
+Object.entries(PISTES).forEach(([code, nom]) => $("f-piste").appendChild(el("option", { value: code }, "Piste : " + nom)));
 try { const p = localStorage.getItem(CLE_PISTE); if (PISTES[p]) $("f-piste").value = p; } catch (e) {}
 function noteDe(o) { const n = (o.notes || {})[$("f-piste").value]; return n ? n.note : o.note; }
 
@@ -157,12 +158,16 @@ function carte(o) {
   const b = el("div", { class: "badges" });
   if (o.nouveau) b.appendChild(el("span", { class: "badge nouveau" }, "nouveau"));
   Object.entries(o.notes || {}).forEach(([code, n]) =>
-    b.appendChild(el("span", { class: "badge piste", title: n.detail.join("\n") }, `${PISTES[code] || code} ${n.note}`)));
+    b.appendChild(el("span", { class: "badge" + (n.note === o.note ? " piste" : ""), title: n.detail.join("\n") }, `${PISTES[code] || code} ${n.note}`)));
   o.cibles.forEach((x) => b.appendChild(el("span", { class: "badge" }, `${x} · ${D.cibles[x] || ""}`)));
   if (o.teletravail === "total") b.appendChild(el("span", { class: "badge" }, "télétravail total"));
   if (o.teletravail === "hybride") b.appendChild(el("span", { class: "badge" }, "hybride"));
-  (o.remarques || []).forEach((r) => b.appendChild(el("span", { class: "badge" }, r)));
+  (o.remarques || []).forEach((r) => b.appendChild(el("span", { class: "badge alerte" }, "⚠ " + r)));
   c.appendChild(b);
+  // Les 3 critères qui ont le plus pesé (en points, positifs ou négatifs)
+  const poids = (x) => Math.abs(parseInt(x, 10)) || 0;
+  const raisons = [...((choisie ? choisie.detail : o.detail_note) || [])].sort((x, y) => poids(y) - poids(x)).slice(0, 3);
+  if (raisons.length) c.appendChild(el("div", { class: "infos" }, "Pourquoi cette note : " + raisons.join(" · ")));
 
   const r = o.resume || {};
   if (r.enjeu) {
@@ -195,6 +200,8 @@ function carte(o) {
 }
 
 function garder(o) {
+  const fp = $("f-piste").value, np = (o.notes || {})[fp];
+  if (np && np.note < o.note && np.note < D.piste_aussi) return false;   // pas la piste de cette offre
   const fc = $("f-cible").value, fz = $("f-zone").value, ft = $("f-tt").value,
         fs = $("f-source").value, fst = $("f-statut").value;
   if (fc && !o.cibles.includes(fc)) return false;
