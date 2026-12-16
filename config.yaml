@@ -123,6 +123,8 @@ exclusions_texte:
   - recherchez un stage
   - offre de stage
   - stage de fin d etudes
+  # Annonces anglaises placées par erreur en France
+  - location birmingham
 
 # ---------------------------------------------------------------------
 #  Cibles. Une offre appartient à une cible si son INTITULÉ contient un
@@ -315,7 +317,7 @@ cibles:
       - charge e d etudes
       - previsionniste
       - demand planner
-    sauf: [sinistre, sinistres, indemnisation, developpeur, mainframe, laboratoire, electricite, electrique, elec, mecanique, energetique, energetiques,
+    sauf: [sinistre, sinistres, indemnisation, soc, cybersecurite, bim, projeteur, sap, informatique, developpeur, mainframe, laboratoire, electricite, electrique, elec, mecanique, energetique, energetiques,
            energie, chantier, gros oeuvre, bureau d etude, data center, commercial, commerciale, comptable, paie,
            ingenieur, architecte, geomatique, protection des donnees, centre de donnees]
     zones: [lyon, macon]
