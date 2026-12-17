@@ -45,6 +45,8 @@ avec l'étiquette « remote, pays à vérifier » (réglages : `sources.carriere
 
 - **Doublons** : une même offre vue sur plusieurs sources n'apparaît qu'une fois, avec un lien par source
   (même entreprise + intitulé proche + lieu à moins de 15 km). Réglages : section `doublons`.
+- **Reprise** : une bonne offre (75/100 ou plus) qui disparaît d'Adzuna reste 7 jours sur la page avec une étiquette
+  (`reprise`), car Adzuna retire parfois des annonces encore ouvertes ailleurs.
 - **Mémoire** : `data/seen.json` garde pour chaque offre vue son id, son intitulé, son entreprise, sa date de
   publication et sa date de première vue (rien d'autre). Purge automatique après 30 jours (`memoire`).
   Elle n'est enregistrée que par GitHub Actions ; en local, ajouter `--memoriser` pour l'écrire.

@@ -16,7 +16,7 @@ import argparse
 import json
 import os
 
-from veille import doublons, filtres, manuel, memoire, notation, page, recap, resume
+from veille import doublons, filtres, manuel, memoire, notation, page, recap, reprise, resume
 from veille.config import RACINE, charger_cles, charger_config
 from veille.contexte import Contexte
 from veille.sources import SOURCES, carrieres
@@ -72,6 +72,11 @@ def main() -> None:
     uniques = doublons.dedoublonner(gardees, config)
     for o in uniques:
         o.zone = filtres.etiquette_zone(o, config)   # recalculée après fusion
+    if FICHIER_PAGE.exists():                      # bonnes offres retirées d'un coup par Adzuna
+        precedentes = json.loads(FICHIER_PAGE.read_text(encoding="utf-8"))["offres"]
+        reprises = reprise.reprendre(uniques, precedentes, config)
+        ctx.noter(f"Reprises de la page précédente : {len(reprises)} offre(s) retirée(s) d'Adzuna")
+        uniques += reprises
     resumes = resume.charger(FICHIER_RESUMES)
     resume.rattacher(uniques, resumes)             # un résumé connu précise la note et les étiquettes
     notation.noter_tout(uniques, config)

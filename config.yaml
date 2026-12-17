@@ -19,6 +19,14 @@ fraicheur:
 memoire:
   conservation_jours: 30   # purge automatique au-delà
 
+# Bonnes offres qu'Adzuna retire alors qu'elles sont peut-être encore ouvertes ailleurs
+reprise:
+  actif: true
+  note_min: 75               # seulement les offres au moins aussi bien notées
+  jours: 7                   # gardées 7 jours après leur disparition
+  age_max: 21                # et publiées depuis moins de 21 jours
+  texte: "Retirée d'Adzuna : à vérifier"
+
 # Doublons : même entreprise + intitulé proche + même lieu
 doublons:
   similarite_titre: 0.85   # 0 à 1 (difflib) ; 1 = identique

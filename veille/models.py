@@ -33,6 +33,7 @@ class Offre:
     nouveau: bool = False
     remarques: list = field(default_factory=list)
     sans_limite_date: bool = False                   # échappe au filtre de fraîcheur (pages carrières)
+    absente_depuis: str = ""                         # jour où Adzuna l'a retirée (veille/reprise.py)
     ids: list = field(default_factory=list)          # tous les id fusionnés (doublons)
     detail_note: list = field(default_factory=list)  # ex. ["+20 intitulé exact", "-15 senior"]
     resume: dict = field(default_factory=dict)       # résumé Claude (veille/resume.py)
@@ -54,6 +55,7 @@ class Offre:
             "cibles": self.cibles, "zone": self.zone, "note": self.note,
             "notes": self.notes,
             "nouveau": self.nouveau, "remarques": self.remarques,
+            "absente_depuis": self.absente_depuis,
             "ids": self.ids, "detail_note": self.detail_note,
             "resume": {k: v for k, v in self.resume.items() if k not in ("fait_le", "envoye")},
         }
