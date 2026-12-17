@@ -262,6 +262,12 @@
   "date": "2026-12-05",
   "vu_le": "2026-12-09"
  },
+ "adzuna-5990732931": {
+  "titre": "Assistant administratif",
+  "entreprise": "UTWIN",
+  "date": "2026-12-05",
+  "vu_le": "2026-12-17"
+ },
  "adzuna-5991343646": {
   "titre": "Szrf - Assistant Administratif Au Sein Du Pole Programmation",
   "entreprise": "Choisir le Service Public",
@@ -322,6 +328,13 @@
   "entreprise": "",
   "date": "2026-12-07",
   "vu_le": "2026-12-09"
+ },
+ "adzuna-5993292796": {
+  "titre": "Gestionnaire de Base de Données Techniques H/F",
+  "entreprise": "Groupe Atlantic",
+  "date": "2026-12-07",
+  "vu_le": "2026-12-17",
+  "alerte": true
  },
  "adzuna-5993413844": {
   "titre": "Gestionnaire Sinistres Gestion de Loyers Impayés X/F/H",
@@ -1058,6 +1071,18 @@
   "entreprise": "ETIK Assurance",
   "date": "2026-12-11",
   "vu_le": "2026-12-16"
+ },
+ "adzuna-5998850155": {
+  "titre": "Gestionnaire RH - Gestion Externalisée de la Formation H/F",
+  "entreprise": "Leyton France",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-5998850768": {
+  "titre": "Assistant Agence Immobilière H/F",
+  "entreprise": "Alliade Habitat",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-17"
  },
  "adzuna-5998915375": {
   "titre": "Pricing - Tender Specialist - Transport Maritime & Aérien - Roissy en France 95 - CDI H/F",
@@ -1869,6 +1894,12 @@
   "date": "2026-12-14",
   "vu_le": "2026-12-15"
  },
+ "adzuna-6003913810": {
+  "titre": "Agent administratif polyvalent (H/F) - Conseil départemental de l'Ain",
+  "entreprise": "Fonction publique Territoriale",
+  "date": "2026-12-14",
+  "vu_le": "2026-12-17"
+ },
  "adzuna-6004061889": {
   "titre": "Controleur de gestion (H/F)",
   "entreprise": "France Travail",
@@ -2135,6 +2166,12 @@
   "date": "2026-12-15",
   "vu_le": "2026-12-16"
  },
+ "adzuna-6005426039": {
+  "titre": "ASSISTANT EXPORT (F/H) (Basé à Villeurbanne)",
+  "entreprise": "Expectra",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-17"
+ },
  "adzuna-6005426042": {
   "titre": "ASSISTANT EXPORT (F/H) (Basé à Villeurbanne)",
   "entreprise": "Expectra",
@@ -2209,6 +2246,30 @@
   "vu_le": "2026-12-16",
   "alerte": true
  },
+ "adzuna-6005849806": {
+  "titre": "ADMINISTRATEUR FONCTIONNEL, GESTIONNAIRE ET ANALYSTE DE DONNEES (F/H)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6005850637": {
+  "titre": "Chargé de facturation - ADV H/F",
+  "entreprise": "Exaltan RH",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6005851075": {
+  "titre": "Assistant juridique en Droit des sociétés H/F/X",
+  "entreprise": "jobPosting",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6005851479": {
+  "titre": "Assistant Commercial & ADV H/F",
+  "entreprise": "LDC Groupe",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
+ },
  "adzuna-6006011907": {
   "titre": "Assistante administrative des ventes CDD (H/F)",
   "entreprise": "SRA INFORMATIQUE",
@@ -2245,6 +2306,12 @@
   "date": "2026-12-16",
   "vu_le": "2026-12-16",
   "alerte": true
+ },
+ "adzuna-6006474094": {
+  "titre": "Assistant juridique en Droit des sociétés F/H",
+  "entreprise": "EFFEKTIV",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
  },
  "adzuna-6006488787": {
   "titre": "Analyste Supports et Tests Applicatifs H/F",
@@ -2580,6 +2647,254 @@
   "date": "2026-12-16",
   "vu_le": "2026-12-16"
  },
+ "adzuna-6006917777": {
+  "titre": "Gestionnaire Facturation H/F",
+  "entreprise": "The Adecco Group",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6006956744": {
+  "titre": "Consultant - ESG / Performance Sustainability F/H",
+  "entreprise": "Deloitte",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6006958385": {
+  "titre": "Gestionnaire Facturation H/F",
+  "entreprise": "The Adecco Group",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007174746": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007410135": {
+  "titre": "COMMERCIAL(E) / ADV EXPORT H/F",
+  "entreprise": "IHL SQF",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007547829": {
+  "titre": "Assistant Commercial & ADV H/F",
+  "entreprise": "LDC Groupe",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007561242": {
+  "titre": "Consultant en Performance RH H/F",
+  "entreprise": "EPSA",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007561481": {
+  "titre": "Gestionnaire de Base de Données Financières - CDI Lyon 7 69 H/F",
+  "entreprise": "Viatris",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007576887": {
+  "titre": "Pmo IT - Pilotage Run & Qualité de Service - Lyon H/F",
+  "entreprise": "Scalian",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007640301": {
+  "titre": "Assistant Marketing Assurance Emprunteur H/F",
+  "entreprise": "Hellowork",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007641260": {
+  "titre": "Assistant.e Tutélaire H/F (71)",
+  "entreprise": "Udaf71",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007641347": {
+  "titre": "Assistant.e Tutélaire H/F (71)",
+  "entreprise": "Udaf71",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007641545": {
+  "titre": "Assistant.e Tutélaire H/F (71)",
+  "entreprise": "Udaf71",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007641894": {
+  "titre": "ASSISTANTE ADV/COMMERCIALE EXPORT (EN CDD 6 MOIS) F/H",
+  "entreprise": "Gerflor",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007642336": {
+  "titre": "Assistant Chargé d'Affaires HQE (F/H)",
+  "entreprise": "Prelem",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007642375": {
+  "titre": "Assistant.e Tutélaire H/F (71)",
+  "entreprise": "Udaf71",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007642795": {
+  "titre": "Assistant équipe secrétariat (H/F)",
+  "entreprise": "Grand Lyon",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007643764": {
+  "titre": "Assistant chargé de mission Agricole et Data H/F",
+  "entreprise": "Sodiaal",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007643788": {
+  "titre": "Assistant/Assistante admissions et concours PGE F/H",
+  "entreprise": "EM LYON",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007643892": {
+  "titre": "Assistant/ Assistante Projets et Exploitation",
+  "entreprise": "EM LYON",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007643919": {
+  "titre": "Assistant Pricing analyst - CDD - H/F",
+  "entreprise": "Lagardère",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17",
+  "alerte": true
+ },
+ "adzuna-6007644227": {
+  "titre": "Assistant(e) administratif(ve) CDI - H/F",
+  "entreprise": "Mousquetaires Group",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007644599": {
+  "titre": "Assistant(e) Programmes Immobiliers (H/F)",
+  "entreprise": "Lamotte",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007645346": {
+  "titre": "Assistant Administratif H/F",
+  "entreprise": "Compagnons Du Devoir",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007645722": {
+  "titre": "Assistant(e) administratif(ve) CDI - H/F",
+  "entreprise": "Mousquetaires Group",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007645890": {
+  "titre": "Assistant·e de formation",
+  "entreprise": "Cap Com",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007646026": {
+  "titre": "Assistant, Assistante Promotion et Recrutement (F/H)",
+  "entreprise": "ESSCA",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007647602": {
+  "titre": "Assistant ADV & Commercial E-shop F/H",
+  "entreprise": "Dstny - Lyon",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007648060": {
+  "titre": "Assistant(e) ADV France/Europe - H/F",
+  "entreprise": "Kem One",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007648707": {
+  "titre": "Assistant(e) de Gestion H/F CDI",
+  "entreprise": "Cuisines AvivA",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007648891": {
+  "titre": "Assistant.e de gestion ARACT AURA",
+  "entreprise": "Anact",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007649225": {
+  "titre": "Assistant ADV H/F",
+  "entreprise": "Michael Page France",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007649662": {
+  "titre": "Assistant Back-Office H/F",
+  "entreprise": "Opéra Energie",
+  "date": "2026-12-10",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007650598": {
+  "titre": "Assistant·e administratif·ve et de projets",
+  "entreprise": "Anact",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007650765": {
+  "titre": "Assistant Commercial Adv Anglais H/F",
+  "entreprise": "crescendo emploi",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007705202": {
+  "titre": "Assistante mi-temps ADV H/F",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007705807": {
+  "titre": "Data Analyst H/F (IT)",
+  "entreprise": "Free-Work",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007706208": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007707743": {
+  "titre": "Un.e Assistant.e RH SQVT (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007912473": {
+  "titre": "COMMERCIAL(E) / ADV EXPORT H/F",
+  "entreprise": "IHL SQF",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
+ },
+ "adzuna-6007913918": {
+  "titre": "Gestionnaire ADV et chantiers H/F",
+  "entreprise": "CRESCENDO VILLEURBANNE",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17",
+  "alerte": true
+ },
  "apec-126ccd10ce91": {
   "titre": "CDI - Data Analyst / Dataviz Senior – IA, Tableau & BigQuery - CDI F/H",
   "entreprise": "Collective",
@@ -2603,6 +2918,12 @@
   "entreprise": "Free-Work",
   "date": "2026-12-02",
   "vu_le": "2026-12-09"
+ },
+ "apec-5539e4472cb8": {
+  "titre": "Data Analyst F/H",
+  "entreprise": "CONSORT INFOGERANCE",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-17"
  },
  "apec-66d1e6cedb8b": {
   "titre": "Data Analyst / Analytics Engineer F/H",

@@ -1,5 +1,22 @@
 [
  {
+  "id": "adzuna-5993292796",
+  "note": 100,
+  "titre": "Gestionnaire de Base de Données Techniques H/F",
+  "entreprise": "Groupe Atlantic",
+  "lieu": "Meyzieu, Lyon",
+  "contrat": "",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/5993292796",
+  "ids": [
+   "adzuna-5993292796"
+  ],
+  "extrait": true,
+  "texte": "Vous aimez manipuler, fiabiliser et exploiter des données ? Vous appréciez autant le travail d'analyse que les échanges avec des interlocuteurs variés ? Alors devenez Gestionnaire de base de données techniques (f/h). VOTRE CHALLENGE Vous garantissez la qualité, la fiabilité et la cohérence de notre base de données articles, principalement dédiée aux pièces de rechange. Vous assurez son alimentation et sa mise à jour tout au long du cycle de vie des références, en lien avec les différents métier…"
+ },
+ {
   "id": "adzuna-6003217803",
   "note": 95,
   "titre": "Assistant ADV/Litiges (H/F/D)",
@@ -17,21 +34,55 @@
   "texte": "Description du poste : Notre client, spécialisé dans le secteur d'installations électriques, recherche dans le cadre de son développement : Un Assistant ADV/Litiges (h/f/d).Vos missions :Contrôler et valider les devis validés en commande (vente produits, petits travaux, chantier et contrats) par le service commercial via le système d'information dédié pour déclencher les processus administratif et opérationnel afin de réaliser la prestation vendue au client.Contrôler et enregistrer les renouvel…"
  },
  {
-  "id": "adzuna-6006559461",
-  "note": 80,
-  "titre": "UN(E) ANALYSTE H/F",
-  "entreprise": "Lyon Metropole",
-  "lieu": "Ecully, Lyon",
-  "contrat": "",
+  "id": "adzuna-6007643919",
+  "note": 85,
+  "titre": "Assistant Pricing analyst - CDD - H/F",
+  "entreprise": "Lagardère",
+  "lieu": "Levallois-Perret, Nanterre",
+  "contrat": "CDI",
   "teletravail": "hybride",
   "salaire_min": 42000,
-  "salaire_max": 58000,
-  "url": "https://www.adzuna.fr/details/6006559461",
+  "salaire_max": 54000,
+  "url": "https://www.adzuna.fr/details/6007643919",
   "ids": [
-   "adzuna-6006559461"
+   "adzuna-6007643919"
   ],
   "extrait": true,
-  "texte": "La CCI Lyon Métropole Saint-Etienne Roanne est un établissement public géré par des chefs d’entreprises élus. Avec ses 300 collaborateurs, elle agit pour soutenir la dynamique économique, la compétitivité des entreprises et l’attractivité du grand bassin métropolitain Lyon Saint-Etienne Roanne. Afin d’être au plus proche de la réalité terrain, la CCI est composée de trois délégations à Lyon, à Roanne et à Saint-Etienne. Elle anime et fédère un réseau de plus de 170 000 entreprises et commerces.…"
+  "texte": "Qui nous sommes Depuis plus de 170 ans, Lagardère Travel Retail offre une expérience unique au service de nos voyageurs et de nos partenaires. Nous concevons et opérons des offres de commerce et de restauration dans les lieux de mobilité, afin d’enrichir l’expérience des voyageurs, autour de trois activités : Travel Essentials, Duty Free & Fashion et Foodservice. Présents dans plus de 50 pays avec 5 000 points de vente, nous réalisons 8 milliards d’euros de chiffre d’affaires et nous appuyons s…"
+ },
+ {
+  "id": "adzuna-6007913918",
+  "note": 85,
+  "titre": "Gestionnaire ADV et chantiers H/F",
+  "entreprise": "CRESCENDO VILLEURBANNE",
+  "lieu": "Beynost, Ain",
+  "contrat": "",
+  "teletravail": "hybride",
+  "salaire_min": 2500,
+  "salaire_max": 2700,
+  "url": "https://www.adzuna.fr/details/6007913918",
+  "ids": [
+   "adzuna-6007913918"
+  ],
+  "extrait": true,
+  "texte": "Crescendo Villeurbanne, Agence d'Emploi, recrute pour le compte de l'un de ses clients, un Gestionnaire ADV et chantiers H/F Vous assurez le suivi administratif, la gestion des commandes, la relation client et la coordination entre les différents services. Vous gérez les dossiers en autonomie, en lien avec vos Chargés d'Affaires dédiés et clients. Pour cela, vos missions seront les suivantes : - Gestion administrative des chantiers, - Gestion des informations externes et internes (mails, appels…"
+ },
+ {
+  "id": "adzuna-5989625129",
+  "note": 80,
+  "titre": "Analyste fonctionnel / Business Analyst – Processus métier et IA F/H",
+  "entreprise": "CEORIS",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 40000,
+  "salaire_max": 50000,
+  "url": "https://www.adzuna.fr/details/5989625129",
+  "ids": [
+   "adzuna-5989625129"
+  ],
+  "extrait": true,
+  "texte": "Contexte de la mission Dans le cadre du développement des cas d'usage IA au sein de notre client basé à Lyon, nous cherchons un Business Analyst H/F ayant une expertise dans l'intelligence artificielle pour renforcer l'équipe de la plateforme IA. Cette fonction est rattachée au CSM Plateformes DATA - IA - RPA et suivie par un Product Owner. Missions principales - Animer et recueillir les besoins métiers auprès des parties prenantes (interviews, ateliers, questionnaires) - Identifier, clarifier …"
  },
  {
   "id": "adzuna-5998803625",
@@ -86,54 +137,122 @@
   "texte": "Sous la responsabilité du manager de proximité, l'Expert en gestion de contrats d'assurance assure la gestion complète des dossiers tout au long du cycle de vie du contrat, de la souscription à la résiliation. Il intervient auprès des assurés ou des courtiers, par téléphone, courrier ou email, en suivant les processus établis et en délivrant un service personnalisé. Vos missions : Relation client - Répondre avec réactivité et efficacité aux demandes des clients en recherchant les solutions les …"
  },
  {
-  "id": "adzuna-6003385128",
+  "id": "adzuna-6007650598",
   "note": 80,
-  "titre": "Assistant ADV (h/f)",
-  "entreprise": "Adecco",
-  "lieu": "Rillieux-la-Pape, Lyon",
-  "contrat": "CDI",
-  "teletravail": "",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/6003385128",
-  "ids": [
-   "adzuna-6003385128"
-  ],
-  "extrait": true,
-  "texte": "Vous êtes sensible aux technologies ? et notamment aux technologies qui concernent le secteur de l'audiovisuel ? Adecco PME, réseau entièrement dédié aux besoins en ressources humaines des PME, recherche pour l'un de ses clients un Assistant ADV ( H/F ) en CDI à temps plein , basé dans le Nord Ouest lyonnais . Rattaché(e) au Business manager, vous aurez pour mission de gérer les gammes de produits de différentes catégories. Les principales tâches sont les suivantes : * Mise à jour des logiciels…"
- },
- {
-  "id": "adzuna-6004612513",
-  "note": 75,
-  "titre": "Revenue Manager H/F",
-  "entreprise": "Direct Emploi",
-  "lieu": "1er-Arrondissement, Lyon",
-  "contrat": "",
-  "teletravail": "",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/6004612513",
-  "ids": [
-   "adzuna-6004612513"
-  ],
-  "extrait": true,
-  "texte": "Description du poste : Notre client est un acteur reconnu de l'hôtellerie multi-enseignes, exploitant un portefeuille d'établissements sous différentes marques nationales et internationales. Dans le cadre du renforcement de son équipe Revenue Management basée à Lyon, nous recherchons un(e) Revenue Manager avec un à deux ans d'expérience souhaitant évoluer dans un environnement dynamique, multi-sites et challengeant.Au sein de l'équipe Revenue Management, vous contribuez à l'optimisation de la p…"
- },
- {
-  "id": "adzuna-6006560903",
-  "note": 75,
-  "titre": "Data Steward (Data/BI Project Management)",
-  "entreprise": "Ampstek",
+  "titre": "Assistant·e administratif·ve et de projets",
+  "entreprise": "Anact",
   "lieu": "Lyon, Rhône",
-  "contrat": "",
+  "contrat": "CDI",
   "teletravail": "hybride",
-  "salaire_min": 55000,
-  "salaire_max": 75000,
-  "url": "https://www.adzuna.fr/details/6006560903",
+  "salaire_min": 28000,
+  "salaire_max": 36000,
+  "url": "https://www.adzuna.fr/details/6007650598",
   "ids": [
-   "adzuna-6006560903"
+   "adzuna-6007650598"
   ],
   "extrait": true,
-  "texte": "Job Opening: Data Steward (Data/BI Project Management) Location: Lyon, France (Hybrid, 3 days/week onsite) Experience: 8 years Work Mode: Hybrid (3 days onsite/ 2 days remote) About the role We are looking for experienced Data Stewards to run data/BI projects in a digital, innovative, multicultural, cross-functional environment. You will organize the team's work, communicate progress to stakeholders, and turn business needs into solid data solutions. Key responsibilities Organize the team's wor…"
+  "texte": "A propos de nous L’Agence nationale pour l’amélioration des conditions de travail (Anact) est un établissement public national à caractère administratif placé sous la tutelle du ministre en charge du Travail (www.anact.fr). L’Anact a vocation à améliorer les conditions de travail en agissant notamment sur l’organisation du travail et les relations professionnelles. L’Anact s’appuie sur un réseau de 16 agences régionales (les Aract) pour développer des projets au plus près des besoins des femmes…"
+ },
+ {
+  "id": "adzuna-6007648891",
+  "note": 80,
+  "titre": "Assistant.e de gestion ARACT AURA",
+  "entreprise": "Anact",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 30000,
+  "salaire_max": 42000,
+  "url": "https://www.adzuna.fr/details/6007648891",
+  "ids": [
+   "adzuna-6007648891"
+  ],
+  "extrait": true,
+  "texte": "A propos de nous L’ARACT Aura est implantée sur 2 sites (Clermont-Ferrand et Lyon). L’équipe est composée de 21 personnes avec des chargé.es de mission intervenant.es réparti.es, soutenue par une mission transversale d’animation et de coordination du développement, d’une chargée de communication et par un pôle de 3 assistantes. Les partenaires sociaux sont associés à la définition des orientations nationales et au développement de projets de terrain (comité paritaire régional). Votre mission, s…"
+ },
+ {
+  "id": "adzuna-6007648707",
+  "note": 80,
+  "titre": "Assistant(e) de Gestion H/F CDI",
+  "entreprise": "Cuisines AvivA",
+  "lieu": "Saint-Bonnet-de-Mure, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 24000,
+  "salaire_max": 30000,
+  "url": "https://www.adzuna.fr/details/6007648707",
+  "ids": [
+   "adzuna-6007648707"
+  ],
+  "extrait": true,
+  "texte": "CDI – Assistant(e) de Gestion H/F CDI à Saint-Bonnet-de-Mure (69720) Niveau d'expérience : Moyenne ( entre 1 et 3 ans ) Temps de travail : Temps plein Télétravail possible : Non Permis de conduire obligatoire : Non Lieu : Saint-Bonnet-de-Mure (69720) Postes ouvert aux travailleurs en situation d'handicap : Oui Qui sommes-nous ? Nous, c’est Cuisines AvivA . Certains évoquent l’esprit de famille du réseau, d’autres la volonté d’innover, et d’autres encore un concept efficace Parfois les trois à l…"
+ },
+ {
+  "id": "adzuna-6007646026",
+  "note": 80,
+  "titre": "Assistant, Assistante Promotion et Recrutement (F/H)",
+  "entreprise": "ESSCA",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 26000,
+  "salaire_max": 38000,
+  "url": "https://www.adzuna.fr/details/6007646026",
+  "ids": [
+   "adzuna-6007646026"
+  ],
+  "extrait": true,
+  "texte": "Dans le cadre d'un renfort au sein de notre campus de Strasbourg, nous recherchons un ou une Assistant, Assistante Promotion et Recrutement . Sous la responsabilité de la Directrice du campus, vous renforcerez l'équipe dans l'organisation du concours d'entrée et le recrutement de nos futurs étudiants à l'ESSCA. Vous serez impliqué dans la préparation des épreuves, l'accueil des candidats, ainsi que dans le suivi des candidats admis jusqu'à leur inscription. Missions Principales Participer à l’o…"
+ },
+ {
+  "id": "adzuna-6007645346",
+  "note": 80,
+  "titre": "Assistant Administratif H/F",
+  "entreprise": "Compagnons Du Devoir",
+  "lieu": "Brignais, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 24000,
+  "salaire_max": 30000,
+  "url": "https://www.adzuna.fr/details/6007645346",
+  "ids": [
+   "adzuna-6007645346"
+  ],
+  "extrait": true,
+  "texte": "Dans le cadre d'un CDD de remplacement d'1 mois , nous recherchons un(e) Assistant Administratif H/F pour rejoindre notre équipe dynamique et contribuer au bon fonctionnement administratif de notre entreprise. Missions principales de l'Assistant Administratif (H/F) Sous la responsabilité du/de la Responsable Régional Développement, vous serez chargé(e) de : Assurer le suivi administratif des contrats des apprenants et la bonne tenue de leur dossier Envoi des convocations, plannings et documents…"
+ },
+ {
+  "id": "adzuna-6007644599",
+  "note": 80,
+  "titre": "Assistant(e) Programmes Immobiliers (H/F)",
+  "entreprise": "Lamotte",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 28000,
+  "salaire_max": 38000,
+  "url": "https://www.adzuna.fr/details/6007644599",
+  "ids": [
+   "adzuna-6007644599"
+  ],
+  "extrait": true,
+  "texte": "Description du poste et Missions Envie d'enrichir votre expérience professionnelle ? Rejoignez notre agence à Lyon ! L'équipe montage de Lyon recherche son/sa futur(e) collègue pour intégrer une équipe composée, d'un Directeur des Opérations, d'un Directrice de programmes, d'un Responsablede programmes. En véritable bras droit de l'équipe, votre mission principale est d'assurer la gestion des opérations immobilièressur la phasemontage : Assister l'équipe dans la gestion administrative des opéra…"
+ },
+ {
+  "id": "adzuna-6007643788",
+  "note": 80,
+  "titre": "Assistant/Assistante admissions et concours PGE F/H",
+  "entreprise": "EM LYON",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 24000,
+  "salaire_max": 30000,
+  "url": "https://www.adzuna.fr/details/6007643788",
+  "ids": [
+   "adzuna-6007643788"
+  ],
+  "extrait": true,
+  "texte": "Contexte : Dans le cadre d'un surcroit d'activité, la Direction recrutement et admissions recherche un/une: Assistant/Assistante admissions et concours F/H (CDD à temps plein à partir de février 2027 jusqu'au 31 juillet 2027) Ce que nous attend Tâches « admission » : Participer à la qualification des dossiers de candidature de nos différentes voies d’admission : vérification des pièces justificatives, vérification des conditions d’éligibilité, suivi de l’évolution des dossiers Être en relation …"
  }
 ]
