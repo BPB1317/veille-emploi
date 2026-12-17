@@ -134,12 +134,25 @@ function noteDe(o) { const n = (o.notes || {})[$("f-piste").value]; return n ? n
 function sauver() { try { localStorage.setItem(CLE, JSON.stringify(statuts)); } catch (e) {} }
 // Une offre fusionnée a plusieurs id (un par source) : le statut est lu et écrit sur tous
 const ids = (o) => (o.ids && o.ids.length ? o.ids : [o.id]);
-const statutDe = (o) => ids(o).map((i) => statuts[i]).find(Boolean) || "";
+// Offre republiée sous un autre identifiant : on retrouve le statut par entreprise + intitulé
+// (sauf sites d'emploi, qui publient des postes différents sous le même nom)
+const simplifier = (x) => (x || "").normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "");
+function cleTitre(o) {
+  const e = simplifier(o.entreprise);
+  if (!e || (D.sites_emploi || []).some((s) => e.includes(simplifier(s)))) return "";
+  return "t:" + e + "|" + simplifier(o.titre);
+}
+const republiee = (o) => (o.remarques || []).includes("Republication");
+const statutDe = (o) => ids(o).map((i) => statuts[i]).find(Boolean) || (republiee(o) && statuts[cleTitre(o)]) || "";
 function changerStatut(o, val) {
   const nouveau = statutDe(o) === val ? "" : val;
-  ids(o).forEach((i) => { if (nouveau) statuts[i] = nouveau; else delete statuts[i]; });
+  [...ids(o), cleTitre(o)].filter(Boolean).forEach((i) => { if (nouveau) statuts[i] = nouveau; else delete statuts[i]; });
   sauver();
 }
+
+// Statuts déjà cochés avant cette règle
+D.offres.forEach((o) => { const s = ids(o).map((i) => statuts[i]).find(Boolean), k = cleTitre(o); if (s && k && !statuts[k]) statuts[k] = s; });
+sauver();
 
 function carte(o) {
   const st = statutDe(o);

@@ -141,3 +141,18 @@ def test_exclusions():
 def test_fraicheur():
     vieille = _offre(date="2020-01-01")
     assert filtres.appliquer([vieille], CONFIG) == []
+
+
+def test_contrat_corrige_par_le_texte():
+    from veille.normalisation import corriger_contrat
+    assert corriger_contrat("CDI", "Assistant", "Dans le cadre d'un CDD de remplacement d'1 mois, nous…") == ("CDD", 1)
+    assert corriger_contrat("CDI", "Assistant pricing - CDD - H/F", "") == ("CDD", None)
+    assert corriger_contrat("CDI", "Assistant", "CDD de 6 mois puis CDI") == ("CDI", None)
+    assert corriger_contrat("CDI", "Assistant", "Poste stable") == ("CDI", None)
+
+
+def test_teletravail_refuse():
+    from veille.normalisation import detecter_teletravail, teletravail_refuse
+    texte = "Temps plein Télétravail possible : Non Permis de conduire obligatoire : Non"
+    assert teletravail_refuse(texte) and detecter_teletravail(texte) == ""
+    assert not teletravail_refuse("Télétravail : Oui")

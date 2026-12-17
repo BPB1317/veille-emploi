@@ -4,7 +4,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import requests
 
 from ..models import Offre
-from ..normalisation import detecter_teletravail, normaliser_contrat_adzuna
+from ..normalisation import (corriger_contrat, detecter_teletravail, normaliser_contrat_adzuna,
+                             teletravail_refuse)
 from ..texte import nettoyer_html, resume
 
 NOM = "Adzuna"
@@ -27,13 +28,15 @@ def _vers_offre(o: dict) -> Offre:
     titre = nettoyer_html(o.get("title", ""))
     description = nettoyer_html(o.get("description", ""))
     predit = str(o.get("salary_is_predicted", "0")) == "1"   # salaire estimé par Adzuna : ignoré
+    contrat, duree = corriger_contrat(
+        normaliser_contrat_adzuna(o.get("contract_type"), o.get("contract_time")), titre, description)
     return Offre(
         id=f"adzuna-{o['id']}",
         titre=titre,
         entreprise=nettoyer_html((o.get("company") or {}).get("display_name", "")),
         lieu=(o.get("location") or {}).get("display_name", ""),
         teletravail=detecter_teletravail(titre, description),
-        contrat=normaliser_contrat_adzuna(o.get("contract_type"), o.get("contract_time")),
+        contrat=contrat, duree_mois=duree,
         salaire_min=None if predit else o.get("salary_min"),
         salaire_max=None if predit else o.get("salary_max"),
         date=(o.get("created") or "")[:10],
@@ -117,7 +120,8 @@ def collecter(ctx) -> list[Offre]:
                     offre.zones_requete.add(zone)
                     if recherche.get("jours"):
                         offre.sans_limite_date = True     # recherche plus longue que l'affichage habituel
-                    if recherche.get("teletravail_suppose") and not offre.teletravail:
+                    if recherche.get("teletravail_suppose") and not offre.teletravail \
+                            and not teletravail_refuse(offre.titre, offre.description):
                         offre.teletravail = recherche["teletravail_suppose"]
                 ctx.noter(f"{NOM} · {etiquette} : {len(bruts)} offres (total annoncé {total})")
     except BudgetEpuise:

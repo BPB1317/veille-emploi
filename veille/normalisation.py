@@ -6,13 +6,19 @@ from .texte import normaliser, contient_une
 # --- Télétravail -------------------------------------------------------
 _TT_NEGATIF = ["pas de teletravail", "teletravail non", "sans teletravail",
                "teletravail impossible", "teletravail non compatible",
-               "non compatible avec le teletravail", "no remote", "non remote", "pas de remote"]
+               "non compatible avec le teletravail", "teletravail possible non",
+               "teletravail aucun", "pas de possibilite de teletravail", "no remote", "non remote", "pas de remote"]
 _TT_TOTAL = ["full remote", "fully remote", "100 remote", "100 teletravail", "teletravail 100",
              "teletravail total", "teletravail complet", "teletravail integral",
              "full teletravail", "entierement a distance", "totalement a distance",
              "entierement en teletravail", "remote first", "remote only", "poste en remote",
              "en remote total", "100 a distance"]
 _TT_PARTIEL = ["teletravail", "hybride", "hybrid", "remote", "travail a distance"]
+
+
+def teletravail_refuse(*textes: str) -> bool:
+    """Vrai si l'annonce dit clairement qu'il n'y a pas de télétravail."""
+    return contient_une(normaliser(" ".join(x or "" for x in textes)), _TT_NEGATIF)
 
 
 def detecter_teletravail(*textes: str) -> str:
@@ -78,6 +84,21 @@ def duree_en_mois(libelle: str) -> float | None:
 
 def normaliser_contrat_ft(code: str, libelle: str) -> str:
     return _CODES_FT.get((code or "").upper(), (libelle or code or "").strip())
+
+
+_CDD_TEXTE = re.compile(r"\bcdd\b(?:(?!\bcdi\b)[^.;]){0,40}?\b(\d+)\s*(mois|semaines?|jours?)\b", re.IGNORECASE)
+
+
+def corriger_contrat(contrat: str, titre: str, description: str) -> tuple[str, float | None]:
+    """Adzuna annonce parfois « CDI » pour un CDD : l'intitulé ou le texte fait foi s'il parle
+    de CDD et jamais de CDI. Renvoie (contrat, durée en mois si elle est écrite)."""
+    texte = f"{titre} . {description}"
+    mots = normaliser(texte)
+    if not contient_une(mots, ["cdd"]) or contient_une(mots, ["cdi"]):
+        return contrat, None
+    m = _CDD_TEXTE.search(texte)
+    temps = " temps partiel" if "temps partiel" in contrat else ""
+    return "CDD" + temps, duree_en_mois(f"{m.group(1)} {m.group(2)}") if m else None
 
 
 def normaliser_contrat_adzuna(contract_type: str, contract_time: str) -> str:
