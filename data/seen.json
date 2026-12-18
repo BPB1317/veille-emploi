@@ -317,6 +317,12 @@
   "date": "2026-12-06",
   "vu_le": "2026-12-08"
  },
+ "adzuna-5992847143": {
+  "titre": "Analyste Support Fonctionnel F/H (CDI)",
+  "entreprise": "ALLIADE HABITAT",
+  "date": "2026-12-07",
+  "vu_le": "2026-12-18"
+ },
  "adzuna-5992910488": {
   "titre": "Revenue Manager H/F",
   "entreprise": "Direct Emploi",
@@ -2317,7 +2323,8 @@
   "titre": "Analyste Supports et Tests Applicatifs H/F",
   "entreprise": "Crédit Agricole",
   "date": "2026-12-16",
-  "vu_le": "2026-12-16"
+  "vu_le": "2026-12-16",
+  "alerte": true
  },
  "adzuna-6006488863": {
   "titre": "Analyste Pricing & Market intelligence H/F",
@@ -2645,7 +2652,8 @@
   "titre": "Gestionnaire souscription vie des contrats IARD F/H",
   "entreprise": "Alptis",
   "date": "2026-12-16",
-  "vu_le": "2026-12-16"
+  "vu_le": "2026-12-16",
+  "alerte": true
  },
  "adzuna-6006917777": {
   "titre": "Gestionnaire Facturation H/F",
@@ -2858,6 +2866,12 @@
   "date": "2026-12-17",
   "vu_le": "2026-12-17"
  },
+ "adzuna-6007704683": {
+  "titre": "Assistant juridique en Droit des sociétés H/F/X",
+  "entreprise": "EFFEKTIV",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-18"
+ },
  "adzuna-6007705202": {
   "titre": "Assistante mi-temps ADV H/F",
   "entreprise": "Direct Emploi",
@@ -2876,11 +2890,35 @@
   "date": "2026-12-12",
   "vu_le": "2026-12-17"
  },
+ "adzuna-6007706521": {
+  "titre": "Assistant ADV (h/f) (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6007706537": {
+  "titre": "Assistant / Assistante Achats (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6007706540": {
+  "titre": "COMMERCIAL(E) / ADV EXPORT H/F",
+  "entreprise": "IHL SQF",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
  "adzuna-6007707743": {
   "titre": "Un.e Assistant.e RH SQVT (H/F)",
   "entreprise": "France Travail",
   "date": "2026-12-17",
   "vu_le": "2026-12-17"
+ },
+ "adzuna-6007707785": {
+  "titre": "Gestionnaire Administratif H/F (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
  },
  "adzuna-6007912473": {
   "titre": "COMMERCIAL(E) / ADV EXPORT H/F",
@@ -2894,6 +2932,72 @@
   "date": "2026-12-17",
   "vu_le": "2026-12-17",
   "alerte": true
+ },
+ "adzuna-6008338840": {
+  "titre": "Manager ADV F/H",
+  "entreprise": "ALDES",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6008341047": {
+  "titre": "Assistant ingénieur électrotechnicien F/H",
+  "entreprise": "Lyon 1 Université Claude Bernard",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6008352389": {
+  "titre": "Data Analyst F/H",
+  "entreprise": "Consort Group",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6008463324": {
+  "titre": "Gestionnaire ADV Export Europe H/F (Intérim)",
+  "entreprise": "Michael Page",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6008615187": {
+  "titre": "Gestionnaire approvisionnement (H/F) - CDD",
+  "entreprise": "Habitat et Humanisme Rhône",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6008919889": {
+  "titre": "Gestionnaire ADV Export Europe H/F (Intérim)",
+  "entreprise": "Michael Page",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6008935115": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-14",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6009050499": {
+  "titre": "ASSISTANT ADV ET SUPPLY CHAIN (F/H)",
+  "entreprise": "Expectra",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6009050507": {
+  "titre": "ASSISTANT ADV- ANGLAIS COURANT (F/H)",
+  "entreprise": "Expectra",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6009144020": {
+  "titre": "Assistant Commercial ADV (H/F)",
+  "entreprise": "ADEQUAT CIVRIEUX D'AZERGUES",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-18"
+ },
+ "adzuna-6009144282": {
+  "titre": "ADV F/H",
+  "entreprise": "ADEQUAT BRON",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-18"
  },
  "apec-126ccd10ce91": {
   "titre": "CDI - Data Analyst / Dataviz Senior – IA, Tableau & BigQuery - CDI F/H",
@@ -2979,11 +3083,23 @@
   "date": "2026-12-04",
   "vu_le": "2026-12-09"
  },
+ "hellowork-0d7d7e952cc0": {
+  "titre": "Data Analyst Sénior H/F",
+  "entreprise": "ALTEN",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
+ },
  "hellowork-1a78ec6c9d08": {
   "titre": "Senior Data Analyst - Deals M&A - Lyon H/F",
   "entreprise": "PwC France et Maghreb",
   "date": "2026-12-06",
   "vu_le": "2026-12-09"
+ },
+ "hellowork-28d9e8f4cbff": {
+  "titre": "Data Analyst FTH & Génie Civil F/H",
+  "entreprise": "RANDSTAD DIGITAL FRANCE",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-18"
  },
  "hellowork-300179fdae79": {
   "titre": "Data Analyst H/F (CDI)",
@@ -3010,6 +3126,12 @@
   "entreprise": "JEMS",
   "date": "2026-12-03",
   "vu_le": "2026-12-09"
+ },
+ "hellowork-8f92471e1156": {
+  "titre": "Data Analyst F/H",
+  "entreprise": "Consort Group",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-18"
  },
  "hellowork-a033d1e27e2a": {
   "titre": "Chargé de Pricing H/F",
