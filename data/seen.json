@@ -342,6 +342,12 @@
   "vu_le": "2026-12-17",
   "alerte": true
  },
+ "adzuna-5993299129": {
+  "titre": "Contrôleur de Gestion - CDI H/F",
+  "entreprise": "Azureva",
+  "date": "2026-12-07",
+  "vu_le": "2026-12-19"
+ },
  "adzuna-5993413844": {
   "titre": "Gestionnaire Sinistres Gestion de Loyers Impayés X/F/H",
   "entreprise": "EFFEKTIV",
@@ -1089,6 +1095,18 @@
   "entreprise": "Alliade Habitat",
   "date": "2026-12-11",
   "vu_le": "2026-12-17"
+ },
+ "adzuna-5998879088": {
+  "titre": "Gestionnaire de Formation H/F",
+  "entreprise": "Semcoda",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-5998898448": {
+  "titre": "Analyste Facturation H/F",
+  "entreprise": "MyLight150",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-19"
  },
  "adzuna-5998915375": {
   "titre": "Pricing - Tender Specialist - Transport Maritime & Aérien - Roissy en France 95 - CDI H/F",
@@ -2713,7 +2731,8 @@
   "titre": "Assistant Marketing Assurance Emprunteur H/F",
   "entreprise": "Hellowork",
   "date": "2026-12-17",
-  "vu_le": "2026-12-17"
+  "vu_le": "2026-12-17",
+  "alerte": true
  },
  "adzuna-6007641260": {
   "titre": "Assistant.e Tutélaire H/F (71)",
@@ -2999,6 +3018,169 @@
   "date": "2026-12-18",
   "vu_le": "2026-12-18"
  },
+ "adzuna-6009169520": {
+  "titre": "Chargé(e) d'Etudes",
+  "entreprise": "VINCI CONSTRUCTION",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009171092": {
+  "titre": "Assistant adv (H/F)",
+  "entreprise": "Actual Chassieu 478",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009175940": {
+  "titre": "Assistant Administratif (F/H)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009176136": {
+  "titre": "Assistant Commercial ADV (H/F)",
+  "entreprise": "Adéquat Intérim & Recrutement",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009176915": {
+  "titre": "ADV F/H",
+  "entreprise": "Adéquat Intérim & Recrutement",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009177162": {
+  "titre": "ADV F/H",
+  "entreprise": "France Travail",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009177875": {
+  "titre": "Technicien administratif et financier (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009177922": {
+  "titre": "Gestionnaire administratif et financier (H/F)",
+  "entreprise": "France Travail",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009728566": {
+  "titre": "Administrateur des ventes (adv) (F/H)",
+  "entreprise": "ACTUAL SAINT PRIEST",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009749805": {
+  "titre": "Responsable d'équipe Back Office - Flux Bancaires F/H",
+  "entreprise": "CEORIS",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009750196": {
+  "titre": "Gestionnaire Administratif F/H",
+  "entreprise": "SEYA",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009757669": {
+  "titre": "CHARGÉ D'ÉTUDES CATENAIRES CONFIRME (F/H/NG) F/H",
+  "entreprise": "SCE",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6009970443": {
+  "titre": "Assistant juridique droit des sociétés (H/F)",
+  "entreprise": "Talents Groupe",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010081120": {
+  "titre": "GESTIONNAIRE ASSURANCE Emprunteur H/F Senior",
+  "entreprise": "UTWIN",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010136832": {
+  "titre": "Assistant projet H/F",
+  "entreprise": "Lowit",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010511265": {
+  "titre": "Assistant de Gestion Proximité Parties Communes H/F",
+  "entreprise": "GrandLyon Habitat",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010511538": {
+  "titre": "Assistant de Gestion Proximité Parties Communes H/F",
+  "entreprise": "GrandLyon Habitat",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010518791": {
+  "titre": "Gestionnaire de Dossiers H/F",
+  "entreprise": "Cpam du Rhone",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010522924": {
+  "titre": "Gestionnaire back office flux bancaire H/F",
+  "entreprise": "Grafton Recruitment",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010597122": {
+  "titre": "Analyste Fonctionnel Éditique - Santé / Prévoyance (F/H) (IT)",
+  "entreprise": "Free-Work",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010597215": {
+  "titre": "Assistant administration des ventes (ADV) H/F",
+  "entreprise": "Manpower",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010597479": {
+  "titre": "Data Quality Manager / Référent Gouvernance des Données – Expert HASTUS - Freelance",
+  "entreprise": "Collective.work",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010597488": {
+  "titre": "Assistant administration des ventes (ADV) H/F",
+  "entreprise": "Manpower",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010617501": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-14",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010618058": {
+  "titre": "Assistant Administratif (F/H)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010619482": {
+  "titre": "Analyste Fonctionnel Éditique - Santé / Prévoyance (F/H) (IT)",
+  "entreprise": "Free-Work",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
+ "adzuna-6010620234": {
+  "titre": "Assistant / Assistante administration des ventes",
+  "entreprise": "France Travail",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19",
+  "alerte": true
+ },
  "apec-126ccd10ce91": {
   "titre": "CDI - Data Analyst / Dataviz Senior – IA, Tableau & BigQuery - CDI F/H",
   "entreprise": "Collective",
@@ -3083,6 +3265,12 @@
   "date": "2026-12-04",
   "vu_le": "2026-12-09"
  },
+ "hellowork-000dfd905c96": {
+  "titre": "Analyste Senior Consolidation & Reporting Groupe H/F",
+  "entreprise": "Robert Walters",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-19"
+ },
  "hellowork-0d7d7e952cc0": {
   "titre": "Data Analyst Sénior H/F",
   "entreprise": "ALTEN",
@@ -3094,6 +3282,12 @@
   "entreprise": "PwC France et Maghreb",
   "date": "2026-12-06",
   "vu_le": "2026-12-09"
+ },
+ "hellowork-2575ff075d85": {
+  "titre": "Business Analyst - Analyste Processus H/F",
+  "entreprise": "Alliade Habitat",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-19"
  },
  "hellowork-28d9e8f4cbff": {
   "titre": "Data Analyst FTH & Génie Civil F/H",
@@ -3107,6 +3301,12 @@
   "date": "2026-12-11",
   "vu_le": "2026-12-12",
   "alerte": true
+ },
+ "hellowork-40f395d17377": {
+  "titre": "Gestionnaire de Base de données financières H/F – CDI Lyon 7 (69)",
+  "entreprise": "Viatris",
+  "date": "2026-12-15",
+  "vu_le": "2026-12-19"
  },
  "hellowork-4cc5bdcc68f5": {
   "titre": "Data Manager SAGE X3 / Talend F/H",

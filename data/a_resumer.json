@@ -1,5 +1,22 @@
 [
  {
+  "id": "adzuna-6010620234",
+  "note": 95,
+  "titre": "Assistant / Assistante administration des ventes",
+  "entreprise": "France Travail",
+  "lieu": "1er-Arrondissement, Lyon",
+  "contrat": "",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6010620234",
+  "ids": [
+   "adzuna-6010620234"
+  ],
+  "extrait": true,
+  "texte": "Description du poste : Je vous demande d'ouvrir une position de recherche dans notre profil. Nous recherchons un(e) Assistant(e) ADV pour rejoindre notre équipe basée à Lyon, dans le 7e arrondissement. Ce poste requiert une vision globale des activités, un esprit d'initiative et une grande capacité d'adaptation, ainsi qu'une collaboration étroite et régulière avec les différents départements de l'entreprise. Missions principales Traiter les commandes clients et les ordres de fabrication reçus v…"
+ },
+ {
   "id": "adzuna-6003217803",
   "note": 95,
   "titre": "Assistant ADV/Litiges (H/F/D)",
@@ -17,21 +34,21 @@
   "texte": "Description du poste : Notre client, spécialisé dans le secteur d'installations électriques, recherche dans le cadre de son développement : Un Assistant ADV/Litiges (h/f/d).Vos missions :Contrôler et valider les devis validés en commande (vente produits, petits travaux, chantier et contrats) par le service commercial via le système d'information dédié pour déclencher les processus administratif et opérationnel afin de réaliser la prestation vendue au client.Contrôler et enregistrer les renouvel…"
  },
  {
-  "id": "adzuna-5989625129",
+  "id": "adzuna-6009757669",
   "note": 80,
-  "titre": "Analyste fonctionnel / Business Analyst – Processus métier et IA F/H",
-  "entreprise": "CEORIS",
-  "lieu": "Lyon, Rhône",
+  "titre": "CHARGÉ D'ÉTUDES CATENAIRES CONFIRME (F/H/NG) F/H",
+  "entreprise": "SCE",
+  "lieu": "Villeurbanne, Lyon",
   "contrat": "CDI",
   "teletravail": "hybride",
-  "salaire_min": 40000,
-  "salaire_max": 50000,
-  "url": "https://www.adzuna.fr/details/5989625129",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6009757669",
   "ids": [
-   "adzuna-5989625129"
+   "adzuna-6009757669"
   ],
   "extrait": true,
-  "texte": "Contexte de la mission Dans le cadre du développement des cas d'usage IA au sein de notre client basé à Lyon, nous cherchons un Business Analyst H/F ayant une expertise dans l'intelligence artificielle pour renforcer l'équipe de la plateforme IA. Cette fonction est rattachée au CSM Plateformes DATA - IA - RPA et suivie par un Product Owner. Missions principales - Animer et recueillir les besoins métiers auprès des parties prenantes (interviews, ateliers, questionnaires) - Identifier, clarifier …"
+  "texte": "L’activité Infrastructures, Mobilités & Systèmes compte nationalement 200 collaborateurs et collaboratrices qui s'engagent à répondre aux évolutions et aux attentes des citoyens et citoyennes pour la qualité de leur cadre de vie. Aujourd'hui bonne nouvelle : nous recherchons un nouveau collaborateur ou une nouvelle collaboratrice en caténaire ! Rattaché·e au Domaine Infrastructures Ferroviaires, vous participerez à des missions de Maîtrise d'Œuvre, en phases conception et réalisation, de remani…"
  },
  {
   "id": "adzuna-5997880695",
@@ -85,23 +102,6 @@
   ],
   "extrait": true,
   "texte": "Description du poste : DescriptionEn lien direct avec les clients, vous interviendrez sur un portefeuille varié et contribuerez au suivi de leurs enjeux juridiques au quotidien :Missions- Gérer un portefeuille d'environ 120 sociétés commerciales et 50 SCI.- Assurer le suivi des opérations courantes : approbations des comptes, créations de sociétés, modifications statutaires, dissolutions et liquidations.- Accompagner les opérations exceptionnelles : scissions, fusions et transmissions universel…"
- },
- {
-  "id": "adzuna-6007646026",
-  "note": 80,
-  "titre": "Assistant, Assistante Promotion et Recrutement (F/H)",
-  "entreprise": "ESSCA",
-  "lieu": "Lyon, Rhône",
-  "contrat": "CDI",
-  "teletravail": "hybride",
-  "salaire_min": 26000,
-  "salaire_max": 38000,
-  "url": "https://www.adzuna.fr/details/6007646026",
-  "ids": [
-   "adzuna-6007646026"
-  ],
-  "extrait": true,
-  "texte": "Dans le cadre d'un renfort au sein de notre campus de Strasbourg, nous recherchons un ou une Assistant, Assistante Promotion et Recrutement . Sous la responsabilité de la Directrice du campus, vous renforcerez l'équipe dans l'organisation du concours d'entrée et le recrutement de nos futurs étudiants à l'ESSCA. Vous serez impliqué dans la préparation des épreuves, l'accueil des candidats, ainsi que dans le suivi des candidats admis jusqu'à leur inscription. Missions Principales Participer à l’o…"
  },
  {
   "id": "adzuna-6007644599",
@@ -191,20 +191,72 @@
   "texte": "Partenaire actif et reconnu des pouvoirs publics et des familles, l’Udaf 71 conjugue l’engagement de militants bénévoles et le professionnalisme de ses salariés. Rejoignez-nous! Assistant.e Tutélaire Pour le service Protection Juridique des Majeurs (PJM) Descriptif du poste Au sein d’un service PJM et en collaboration avec les mandataires judiciaires vous assurez le suivi administratif des mesures de protection. Vos principales missions seront: Instruire les dossiers d’ouverture et de renouvell…"
  },
  {
-  "id": "adzuna-5993900420",
-  "note": 75,
-  "titre": "Chef(fe) de Projet Données Produits PIM DAM - CDI",
-  "entreprise": "La Rosée",
-  "lieu": "1er-Arrondissement, Lyon",
-  "contrat": "",
+  "id": "adzuna-6009750196",
+  "note": 80,
+  "titre": "Gestionnaire Administratif F/H",
+  "entreprise": "SEYA",
+  "lieu": "Villeurbanne, Lyon",
+  "contrat": "CDI",
   "teletravail": "hybride",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/5993900420",
+  "salaire_min": 32000,
+  "salaire_max": 35000,
+  "url": "https://www.adzuna.fr/details/6009750196",
   "ids": [
-   "adzuna-5993900420"
+   "adzuna-6009750196"
   ],
   "extrait": true,
-  "texte": "La Rosée est avant tout une aventure humaine, grâce à des équipes soudées, passionnées et investies, unies autour d'un objectif : inventer des produits cosmétiques naturels, efficaces et écoconçus. Pour cela, nous recherchons un(e) Chef(fe) de Projet Données Produits pour rejoindre la Direction Transformation dans un premier temps, avec une évolution prévue vers une direction métier, et piloter notre référentiel produit unique ✨ Votre mission En tant que Chef(fe) de projet Données produits, vo…"
+  "texte": "Pour faire suite au développement national du Groupe, nous recrutons un·e Gestionnaire Administratif.ve . Tu évolueras dans une structure d’une quarantaine de personnes et tu échangeras avec l’ensemble des entités du Groupe. Le Groupe étant dans une phase de développement soutenu, tu interviendras dans un environnement multi-sociétés en lien avec la croissance de l’entreprise. Le contenu des missions peut être amené à évoluer dans le cadre de l’évolution du Groupe mais aussi en tenant compte de…"
+ },
+ {
+  "id": "adzuna-5989625129",
+  "note": 80,
+  "titre": "Analyste fonctionnel / Business Analyst – Processus métier et IA F/H",
+  "entreprise": "CEORIS",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 40000,
+  "salaire_max": 50000,
+  "url": "https://www.adzuna.fr/details/5989625129",
+  "ids": [
+   "adzuna-5989625129"
+  ],
+  "extrait": true,
+  "texte": "Contexte de la mission Dans le cadre du développement des cas d'usage IA au sein de notre client basé à Lyon, nous cherchons un Business Analyst H/F ayant une expertise dans l'intelligence artificielle pour renforcer l'équipe de la plateforme IA. Cette fonction est rattachée au CSM Plateformes DATA…"
+ },
+ {
+  "id": "adzuna-6007646026",
+  "note": 80,
+  "titre": "Assistant, Assistante Promotion et Recrutement (F/H)",
+  "entreprise": "ESSCA",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 26000,
+  "salaire_max": 38000,
+  "url": "https://www.adzuna.fr/details/6007646026",
+  "ids": [
+   "adzuna-6007646026"
+  ],
+  "extrait": true,
+  "texte": "Dans le cadre d'un renfort au sein de notre campus de Strasbourg, nous recherchons un ou une Assistant, Assistante Promotion et Recrutement . Sous la responsabilité de la Directrice du campus, vous renforcerez l'équipe dans l'organisation du concours d'entrée et le recrutement de nos futurs…"
+ },
+ {
+  "id": "adzuna-6005264951",
+  "note": 75,
+  "titre": "Gestionnaire de Base de données financières H/F – CDI Lyon 7 (69)",
+  "entreprise": "Viatris",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6005264951",
+  "ids": [
+   "adzuna-6005264951",
+   "hellowork-40f395d17377"
+  ],
+  "extrait": true,
+  "texte": "Viatris Santé Viatris is a global healthcare company uniquely positioned to bridge the traditional divide between generics and brands, combining the best of both to more holistically address healthcare needs globally. With a mission to empower people worldwide to live healthier at every stage of life, we provide access at scale, currently supplying high-quality medicines to approximately 1 billion patients around the world annually and touching all of life's moments, from birth to the end of li…"
  }
 ]
