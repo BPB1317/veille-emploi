@@ -1096,6 +1096,12 @@
   "date": "2026-12-11",
   "vu_le": "2026-12-17"
  },
+ "adzuna-5998871364": {
+  "titre": "Controleur de Gestion Indutriel H/F",
+  "entreprise": "SIRIUS RECRUTEMENT",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-20"
+ },
  "adzuna-5998879088": {
   "titre": "Gestionnaire de Formation H/F",
   "entreprise": "Semcoda",
@@ -1203,6 +1209,12 @@
   "entreprise": "Freelance.com",
   "date": "2026-12-11",
   "vu_le": "2026-12-15"
+ },
+ "adzuna-5999527170": {
+  "titre": "Contrôleur de Gestion H/F",
+  "entreprise": "Gojob",
+  "date": "2026-12-11",
+  "vu_le": "2026-12-20"
  },
  "adzuna-5999660306": {
   "titre": "Data Analyst SQL BigQuery Sénior F/H",
@@ -3156,6 +3168,12 @@
   "date": "2026-12-19",
   "vu_le": "2026-12-19"
  },
+ "adzuna-6010611432": {
+  "titre": "Responsable adv",
+  "entreprise": "Advance Emploi Corbas",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-20"
+ },
  "adzuna-6010617501": {
   "titre": "Assistant ADV (h/f)",
   "entreprise": "Adecco",
@@ -3180,6 +3198,121 @@
   "date": "2026-12-19",
   "vu_le": "2026-12-19",
   "alerte": true
+ },
+ "adzuna-6011708174": {
+  "titre": "Assistant Administratif (F/H) (CDI)",
+  "entreprise": "Michael Page",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6011796967": {
+  "titre": "ASSISTANT CONTROLE DE GESTION (F/H)",
+  "entreprise": "Randstad professional",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20",
+  "alerte": true
+ },
+ "adzuna-6011800669": {
+  "titre": "Employé de transit (Pricing Analyst) (H/F)",
+  "entreprise": "MANPOWER",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6011813485": {
+  "titre": "Gestionnaire Back Office Retraite H/F",
+  "entreprise": "UAF Life Patrimoine",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20",
+  "alerte": true
+ },
+ "adzuna-6011813543": {
+  "titre": "Gestionnaire Back Office Retraite H/F",
+  "entreprise": "Crédit Agricole Assurances",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20",
+  "alerte": true
+ },
+ "adzuna-6011813573": {
+  "titre": "Gestionnaire Back Office Successions H/F",
+  "entreprise": "UAF LIFE Patrimoine",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6011817740": {
+  "titre": "Gestionnaire Clients Back Office CDD H/F",
+  "entreprise": "Candia",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6011818608": {
+  "titre": "ASSISTANT CONTROLE DE GESTION (F/H)",
+  "entreprise": "Randstad professional",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20",
+  "alerte": true
+ },
+ "adzuna-6011843240": {
+  "titre": "Assistant adv (H/F)",
+  "entreprise": "Team Actual",
+  "date": "2026-12-16",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6011843530": {
+  "titre": "Assistant ADV (F/H)",
+  "entreprise": "Bunzl",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20",
+  "alerte": true
+ },
+ "adzuna-6011914366": {
+  "titre": "ASSISTANT CONTROLE DE GESTION (F/H)",
+  "entreprise": "Randstad professional",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20",
+  "alerte": true
+ },
+ "adzuna-6011914462": {
+  "titre": "Assistant administration des ventes (ADV) export (H/F)",
+  "entreprise": "MANPOWER",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6011914521": {
+  "titre": "Employé de transit (Pricing Analyst) (H/F)",
+  "entreprise": "MANPOWER",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6011914547": {
+  "titre": "Assistant administration des ventes (ADV) à Vaulx en Velin (H/F)",
+  "entreprise": "MANPOWER",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6011915472": {
+  "titre": "ASSISTANT CONTROLE DE GESTION (F/H)",
+  "entreprise": "Randstad professional",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20",
+  "alerte": true
+ },
+ "adzuna-6012048479": {
+  "titre": "Gestionnaire Back Office Successions H/F",
+  "entreprise": "UAF LIFE Patrimoine",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6012056696": {
+  "titre": "Analyste Fonctionnel Éditique - Santé / Prévoyance (F/H)",
+  "entreprise": "CELAD-Lyon",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-20"
+ },
+ "adzuna-6012056805": {
+  "titre": "Assistant ADV H/F",
+  "entreprise": "EPITECH Industrie & Ingénierie",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20"
  },
  "apec-126ccd10ce91": {
   "titre": "CDI - Data Analyst / Dataviz Senior – IA, Tableau & BigQuery - CDI F/H",
@@ -3314,6 +3447,12 @@
   "date": "2026-12-08",
   "vu_le": "2026-12-15"
  },
+ "hellowork-505e6f3e37d0": {
+  "titre": "Gestionnaire Back-Office / conformité - Dossiers de financement",
+  "entreprise": "ACJ Services",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-20"
+ },
  "hellowork-513657588d63": {
   "titre": "Data Analyst Bi Power Bi H/F",
   "entreprise": "ASI",
@@ -3327,6 +3466,12 @@
   "date": "2026-12-03",
   "vu_le": "2026-12-09"
  },
+ "hellowork-811d75b35a19": {
+  "titre": "Gestionnaire Back-Office contrats - financement",
+  "entreprise": "ACJ Services",
+  "date": "2026-12-12",
+  "vu_le": "2026-12-20"
+ },
  "hellowork-8f92471e1156": {
   "titre": "Data Analyst F/H",
   "entreprise": "Consort Group",
@@ -3339,6 +3484,12 @@
   "date": "2026-12-11",
   "vu_le": "2026-12-12",
   "alerte": true
+ },
+ "hellowork-a8e1c5f7f4db": {
+  "titre": "Administrateur de Base de Données Mongodb H/F",
+  "entreprise": "Econocom",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-20"
  },
  "hellowork-abcd8aa19897": {
   "titre": "Data manager reprise des données - Sage X3/Talend F/H",
@@ -3357,6 +3508,12 @@
   "entreprise": "Draks",
   "date": "2026-12-11",
   "vu_le": "2026-12-15"
+ },
+ "hellowork-d336e3a39de1": {
+  "titre": "Responsable d'équipe Back Office - Flux Bancaires F/H",
+  "entreprise": "CEORIS",
+  "date": "2026-12-18",
+  "vu_le": "2026-12-20"
  },
  "hellowork-e714e0226a3a": {
   "titre": "Business Analyst - Migration de Données - Lyon H/F",
