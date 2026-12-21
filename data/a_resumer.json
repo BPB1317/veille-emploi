@@ -1,40 +1,5 @@
 [
  {
-  "id": "adzuna-6012642139",
-  "note": 100,
-  "titre": "Chargé de pilotage du développement IA F/H",
-  "entreprise": "Groupe APICIL",
-  "lieu": "1er-Arrondissement, Lyon",
-  "contrat": "",
-  "teletravail": "hybride",
-  "salaire_min": 45000,
-  "salaire_max": 50000,
-  "url": "https://www.adzuna.fr/details/6012642139",
-  "ids": [
-   "adzuna-6012642139"
-  ],
-  "extrait": true,
-  "texte": "Chargé de pilotage du développement IA F/H - req3391 RÉFÉRENCE : req3391 ENTITE : APICIL TRANSVERSE TYPE CONTRAT : CDI DURÉE (EN MOIS) : RÉMUNÉRATION : 45-50 k€ AVANTAGES : Vous évoluerez dans un cadre avec des conditions de travail favorables à votre épanouissement (télétravail, horaires avec plages fixes et variables, bienveillance et valeurs humaines : Groupe « Great place to work », évolution et plan de carrière) : - RTT - Prime d’intéressement et participation - Remboursement à 80% des fra…"
- },
- {
-  "id": "adzuna-6011915472",
-  "note": 95,
-  "titre": "ASSISTANT CONTROLE DE GESTION (F/H)",
-  "entreprise": "Randstad professional",
-  "lieu": "1er-Arrondissement, Lyon",
-  "contrat": "CDD",
-  "teletravail": "hybride",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/6011915472",
-  "ids": [
-   "adzuna-6011915472",
-   "adzuna-6011796967"
-  ],
-  "extrait": true,
-  "texte": "Description du poste : Notre client, situé à LYON 09 , offre des services d'activités administratives et autres activités de soutien aux entreprises. Comment vous rendre sur votre lieu de travail ? - En voiture, vous profitez d'un parking gratuit mis à disposition. - Accessible facilement avec les transports en commun à proximité du site. Pourquoi rejoindre cette entreprise ? Notre client est un leader du secteur, reconnu pour ses valeurs humaines et sa mentalité centrée sur le bien-être des sa…"
- },
- {
   "id": "adzuna-6011843530",
   "note": 95,
   "titre": "Assistant ADV (F/H)",
@@ -69,23 +34,6 @@
   "texte": "Description du poste : Je vous demande d'ouvrir une position de recherche dans notre profil. Nous recherchons un(e) Assistant(e) ADV pour rejoindre notre équipe basée à Lyon, dans le 7e arrondissement. Ce poste requiert une vision globale des activités, un esprit d'initiative et une grande capacité d'adaptation, ainsi qu'une collaboration étroite et régulière avec les différents départements de l'entreprise. Missions principales Traiter les commandes clients et les ordres de fabrication reçus v…"
  },
  {
-  "id": "adzuna-6011813543",
-  "note": 95,
-  "titre": "Gestionnaire Back Office Retraite H/F",
-  "entreprise": "Crédit Agricole Assurances",
-  "lieu": "Lyon, Rhône",
-  "contrat": "",
-  "teletravail": "hybride",
-  "salaire_min": 28000,
-  "salaire_max": 28000,
-  "url": "https://www.adzuna.fr/details/6011813543",
-  "ids": [
-   "adzuna-6011813543"
-  ],
-  "extrait": true,
-  "texte": "Société du groupe Crédit Agricole Assurances, UAF LIFE Patrimoine est une plateforme de distribution de produits financiers et d'assurance à destination de professionnels du patrimoine. UAF LIFE Patrimoine a réalisé en 2025, 1.7 milliard d'euros de collecte et détenait 8.4 milliards d'euros…"
- },
- {
   "id": "adzuna-6003217803",
   "note": 95,
   "titre": "Assistant ADV/Litiges (H/F/D)",
@@ -101,41 +49,6 @@
   ],
   "extrait": true,
   "texte": "Description du poste : Notre client, spécialisé dans le secteur d'installations électriques, recherche dans le cadre de son développement : Un Assistant ADV/Litiges (h/f/d).Vos missions :Contrôler et valider les devis validés en commande (vente produits, petits travaux, chantier et contrats) par le…"
- },
- {
-  "id": "adzuna-6011914366",
-  "note": 85,
-  "titre": "ASSISTANT CONTROLE DE GESTION (F/H)",
-  "entreprise": "Randstad professional",
-  "lieu": "1er-Arrondissement, Lyon",
-  "contrat": "CDD",
-  "teletravail": "hybride",
-  "salaire_min": 28395,
-  "salaire_max": 28395,
-  "url": "https://www.adzuna.fr/details/6011914366",
-  "ids": [
-   "adzuna-6011914366",
-   "adzuna-6011818608"
-  ],
-  "extrait": true,
-  "texte": "Entreprise : Chez Randstad professional, nous avons à cœur de vous accompagner tout au long de votre carrière de cadre ou d'agent de maîtrise. Nous en sommes convaincus, chaque individu a une contribution unique à apporter au monde du travail ! Notre équipe d'experts en Commercial & Marketing vous accompagne dans votre carrière. Notre client, situé à LYON 09 , offre des services d'activités administratives et autres activités de soutien aux entreprises. Comment vous rendre sur votre lieu de tra…"
- },
- {
-  "id": "adzuna-6011813485",
-  "note": 85,
-  "titre": "Gestionnaire Back Office Retraite H/F",
-  "entreprise": "UAF Life Patrimoine",
-  "lieu": "Lyon, Rhône",
-  "contrat": "",
-  "teletravail": "hybride",
-  "salaire_min": 28000,
-  "salaire_max": 28000,
-  "url": "https://www.adzuna.fr/details/6011813485",
-  "ids": [
-   "adzuna-6011813485"
-  ],
-  "extrait": true,
-  "texte": "Afin d'accompagner notre croissance, nous recherchons un(e) Gestionnaire Back Office au sein du service gestion retraite, en CDI à Lyon Part Dieu. A ce titre, rattaché(e) à la Direction des Opérations, vous aurez principalement les missions suivantes : - Gérer et enregistrer les transferts…"
  },
  {
   "id": "adzuna-6009757669",
@@ -222,23 +135,6 @@
   ],
   "extrait": true,
   "texte": "Description du poste et Missions Envie d'enrichir votre expérience professionnelle ? Rejoignez notre agence à Lyon ! L'équipe montage de Lyon recherche son/sa futur(e) collègue pour intégrer une équipe composée, d'un Directeur des Opérations, d'un Directrice de programmes, d'un Responsablede programmes. En véritable bras droit de l'équipe, votre mission principale est d'assurer la gestion des opérations immobilièressur la phasemontage : Assister l'équipe dans la gestion administrative des opéra…"
- },
- {
-  "id": "adzuna-6009750196",
-  "note": 80,
-  "titre": "Gestionnaire Administratif F/H",
-  "entreprise": "SEYA",
-  "lieu": "Villeurbanne, Lyon",
-  "contrat": "CDI",
-  "teletravail": "hybride",
-  "salaire_min": 32000,
-  "salaire_max": 35000,
-  "url": "https://www.adzuna.fr/details/6009750196",
-  "ids": [
-   "adzuna-6009750196"
-  ],
-  "extrait": true,
-  "texte": "Pour faire suite au développement national du Groupe, nous recrutons un·e Gestionnaire Administratif.ve . Tu évolueras dans une structure d’une quarantaine de personnes et tu échangeras avec l’ensemble des entités du Groupe. Le Groupe étant dans une phase de développement soutenu, tu interviendras dans un environnement multi-sociétés en lien avec la croissance de l’entreprise. Le contenu des missions peut être amené à évoluer dans le cadre de l’évolution du Groupe mais aussi en tenant compte de…"
  },
  {
   "id": "adzuna-6007642795",
