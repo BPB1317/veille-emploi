@@ -1,20 +1,20 @@
 [
  {
-  "id": "adzuna-6011843530",
-  "note": 95,
-  "titre": "Assistant ADV (F/H)",
-  "entreprise": "Bunzl",
-  "lieu": "Vénissieux, Lyon",
+  "id": "adzuna-6003217803",
+  "note": 100,
+  "titre": "Assistant ADV/Litiges (H/F/D)",
+  "entreprise": "Direct Emploi",
+  "lieu": "Champagne-au-Mont-d'Or, Lyon",
   "contrat": "CDI",
   "teletravail": "hybride",
-  "salaire_min": 2200,
-  "salaire_max": 2300,
-  "url": "https://www.adzuna.fr/details/6011843530",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6003217803",
   "ids": [
-   "adzuna-6011843530"
+   "adzuna-6003217803"
   ],
   "extrait": true,
-  "texte": "Auvergne-Rhône-Alpes> Rhône 69200> Vénissieux Assistant ADV Expérience requise : 1 à 7 ans Technicien/Employé Bac 2 Télétravail : Partiel Zone de déplacement : Pas de déplacement Salaire : 2200 - 2400 € / mois Description du poste Un client appelle pour connaître le statut de sa commande, un commercial passe pour valider un devis, et vous jonglez avec l’ERP pour tout suivre. Voilà votre quotidien au sein de l’équipe ADV de PLG à Blanquefort, dans le cadre d’un remplacement pour congé maternité,…"
+  "texte": "Description du poste : Notre client, spécialisé dans le secteur d'installations électriques, recherche dans le cadre de son développement : Un Assistant ADV/Litiges (h/f/d).Vos missions :Contrôler et valider les devis validés en commande (vente produits, petits travaux, chantier et contrats) par le service commercial via le système d'information dédié pour déclencher les processus administratif et opérationnel afin de réaliser la prestation vendue au client.Contrôler et enregistrer les renouvel…"
  },
  {
   "id": "adzuna-6010620234",
@@ -34,38 +34,126 @@
   "texte": "Description du poste : Je vous demande d'ouvrir une position de recherche dans notre profil. Nous recherchons un(e) Assistant(e) ADV pour rejoindre notre équipe basée à Lyon, dans le 7e arrondissement. Ce poste requiert une vision globale des activités, un esprit d'initiative et une grande capacité d'adaptation, ainsi qu'une collaboration étroite et régulière avec les différents départements de l'entreprise. Missions principales Traiter les commandes clients et les ordres de fabrication reçus v…"
  },
  {
-  "id": "adzuna-6003217803",
+  "id": "adzuna-6011843530",
   "note": 95,
-  "titre": "Assistant ADV/Litiges (H/F/D)",
-  "entreprise": "Direct Emploi",
+  "titre": "Assistant ADV (F/H)",
+  "entreprise": "Bunzl",
+  "lieu": "Vénissieux, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 2200,
+  "salaire_max": 2300,
+  "url": "https://www.adzuna.fr/details/6011843530",
+  "ids": [
+   "adzuna-6011843530"
+  ],
+  "extrait": true,
+  "texte": "Auvergne-Rhône-Alpes> Rhône 69200> Vénissieux Assistant ADV Expérience requise : 1 à 7 ans Technicien/Employé Bac 2 Télétravail : Partiel Zone de déplacement : Pas de déplacement Salaire : 2200 - 2400 € / mois Description du poste Un client appelle pour connaître le statut de sa commande, un…"
+ },
+ {
+  "id": "adzuna-6015910258",
+  "note": 80,
+  "titre": "Analyste fonctionnel F/H",
+  "entreprise": "VIVERIS",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6015910258",
+  "ids": [
+   "adzuna-6015910258"
+  ],
+  "extrait": true,
+  "texte": "Contexte et responsabilité : Viveris vous propose d'occuper un poste d'analyste fonctionnel auprès de ses clients grands comptes qui évoluent dans les secteurs assurance/banques et industriel. Intégré au sein de la division digitale, dans un environnement agile, vous aurez pour tâches : - Cadrage : participation aux ateliers métiers, transcrire leurs besoins en spécifications ; - Rédaction des spécifications ; - Préparation et exécution des recettes ; - Analyse de l'existant pour mise à niveau …"
+ },
+ {
+  "id": "adzuna-6015902713",
+  "note": 80,
+  "titre": "Analyste Fonctionnel Éditique - Santé / Prévoyance F/H",
+  "entreprise": "CELAD-Lyon",
+  "lieu": "Lyon, Rhône",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 40000,
+  "salaire_max": 45000,
+  "url": "https://www.adzuna.fr/details/6015902713",
+  "ids": [
+   "adzuna-6015902713",
+   "adzuna-6012056696",
+   "adzuna-6010619482",
+   "adzuna-6010597122"
+  ],
+  "extrait": true,
+  "texte": "A LIRE ATTENTIVEMENT AVANT DE POSTULER ⬇ 3 jours de télétravail - Lyon (03) - Expérience de 5 ans minimum Envie de faire évoluer sur Bdoc les modèles et courriers des métiers santé, prévoyance, épargne et banque, de la spécification jusqu'aux tests ? Cette opportunité est faite pour vous ! Nous poursuivons notre développement et recherchons actuellement un.e Analyste Fonctionnel Éditique - Santé / Prévoyance pour intervenir chez un de nos clients dont les métiers couvrent la santé, la prévoyanc…"
+ },
+ {
+  "id": "adzuna-6009169520",
+  "note": 80,
+  "titre": "Chargé(e) d'Etudes",
+  "entreprise": "VINCI CONSTRUCTION",
+  "lieu": "Villeurbanne, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 30000,
+  "salaire_max": 50000,
+  "url": "https://www.adzuna.fr/details/6009169520",
+  "ids": [
+   "adzuna-6009169520"
+  ],
+  "extrait": true,
+  "texte": "Entreprise : VINCI Construction est l'un des principaux acteurs mondiaux de la construction, dans le domaine des infrastructures de transport, des bâtiments, des réseaux et des aménagements urbains. Description du poste : Chez Sogea Environnement, on agit chaque jour pour préserver et valoriser l'eau, une ressource essentielle à tous. Grâce à nos 4 000 collaborateurs, nous réalisons un chiffre d'affaires d'environ 860 millions d'euros. Filiale de VINCI Construction, nous combinons la solidité d…"
+ },
+ {
+  "id": "adzuna-6016475654",
+  "note": 80,
+  "titre": "Gestionnaire Administratif Accueil du Jeune Enfant et PMI H/F",
+  "entreprise": "Département du Rhône",
+  "lieu": "1er-Arrondissement, Lyon",
+  "contrat": "CDD",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6016475654",
+  "ids": [
+   "adzuna-6016475654"
+  ],
+  "extrait": true,
+  "texte": "Entreprise : Description du poste à pourvoir Vous êtes à la recherche d'une opportunité pour mettre à profit vos compétences administratives au service d'une mission porteuse de sens, au sein d'une Collectivité Territoriale dynamique et innovante ? Rejoignez le Département du Rhône, nous avons l'offre d'emploi idéale pour vous ! Qui sommes-nous ? Le Département du Rhône est une collectivité locale composée de 1 800 collaborateurs, répartis sur tout le territoire. Nous accompagnons près de 470 0…"
+ },
+ {
+  "id": "adzuna-6016473830",
+  "note": 80,
+  "titre": "Souscripteur(trice)/Gestionnaire en Assurance RC Décennale H/F",
+  "entreprise": "ETIK Assurance",
   "lieu": "Champagne-au-Mont-d'Or, Lyon",
   "contrat": "",
   "teletravail": "hybride",
   "salaire_min": null,
   "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/6003217803",
+  "url": "https://www.adzuna.fr/details/6016473830",
   "ids": [
-   "adzuna-6003217803"
+   "adzuna-6016473830"
   ],
   "extrait": true,
-  "texte": "Description du poste : Notre client, spécialisé dans le secteur d'installations électriques, recherche dans le cadre de son développement : Un Assistant ADV/Litiges (h/f/d).Vos missions :Contrôler et valider les devis validés en commande (vente produits, petits travaux, chantier et contrats) par le…"
+  "texte": "ETIK ASSURANCE RECRUTE ! Localisation : Dardilly (69) Contrat : CDI Rémunération : 29 000 à 33 000 € brut annuel Prise de poste : Dès que possible Télétravail : Possible Le contexte Chez ETIK Assurance, nous accompagnons les professionnels avec une vision moderne, humaine et engagée de l’assurance. Dans le cadre du développement de nos activités, nous recherchons un(e) Souscripteur(trice) / Gestionnaire RC Décennale pour rejoindre notre pôle Souscription / Gestion Décennale. Au sein d’une struc…"
  },
  {
-  "id": "adzuna-6009757669",
+  "id": "adzuna-6004613795",
   "note": 80,
-  "titre": "CHARGÉ D'ÉTUDES CATENAIRES CONFIRME (F/H/NG) F/H",
-  "entreprise": "SCE",
-  "lieu": "Villeurbanne, Lyon",
+  "titre": "Gestionnaire précontentieux - contentieux (H/F)",
+  "entreprise": "France Travail",
+  "lieu": "Vaulx-en-Velin, Lyon",
   "contrat": "CDI",
   "teletravail": "hybride",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/6009757669",
+  "salaire_min": 32000,
+  "salaire_max": 35000,
+  "url": "https://www.adzuna.fr/details/6004613795",
   "ids": [
-   "adzuna-6009757669"
+   "adzuna-6004613795"
   ],
   "extrait": true,
-  "texte": "L’activité Infrastructures, Mobilités & Systèmes compte nationalement 200 collaborateurs et collaboratrices qui s'engagent à répondre aux évolutions et aux attentes des citoyens et citoyennes pour la qualité de leur cadre de vie. Aujourd'hui bonne nouvelle : nous recherchons un nouveau collaborateur ou une nouvelle collaboratrice en caténaire ! Rattaché·e au Domaine Infrastructures Ferroviaires, vous participerez à des missions de Maîtrise d'Œuvre, en phases conception et réalisation, de remani…"
+  "texte": "Description du poste : Vos missions Dans le cadre d'une création de poste, nous recherchons un-e gestionnaire pré-contentieux et contentieux (F/H). Rattaché-e à la Direction du Pôle Service Client et au sein du service Précontentieux/Contentieux de 4 personnes, vous assurerez en toute autonomie les principales missions suivantes : - Suivi des procédures collectives : vous assurerez la gestion et le suivi des dossiers en procédures ; de l'ouverture jusqu'à la mise en place du plan de continuatio…"
  },
  {
   "id": "adzuna-5997880695",
@@ -103,54 +191,71 @@
   "texte": "Sous la responsabilité du manager de proximité, l'Expert en gestion de contrats d'assurance assure la gestion complète des dossiers tout au long du cycle de vie du contrat, de la souscription à la résiliation. Il intervient auprès des assurés ou des courtiers, par téléphone, courrier ou email, en suivant les processus établis et en délivrant un service personnalisé. Vos missions : Relation client - Répondre avec réactivité et efficacité aux demandes des clients en recherchant les solutions les …"
  },
  {
-  "id": "adzuna-6007646026",
+  "id": "adzuna-6016536806",
   "note": 80,
-  "titre": "Assistant, Assistante Promotion et Recrutement (F/H)",
-  "entreprise": "ESSCA",
+  "titre": "Assistante de Présidence et Direction Générale H/F",
+  "entreprise": "CCI Lyon Métropole",
   "lieu": "Lyon, Rhône",
-  "contrat": "CDI",
+  "contrat": "",
   "teletravail": "hybride",
-  "salaire_min": 26000,
-  "salaire_max": 38000,
-  "url": "https://www.adzuna.fr/details/6007646026",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6016536806",
   "ids": [
-   "adzuna-6007646026"
+   "adzuna-6016536806"
   ],
   "extrait": true,
-  "texte": "Dans le cadre d'un renfort au sein de notre campus de Strasbourg, nous recherchons un ou une Assistant, Assistante Promotion et Recrutement . Sous la responsabilité de la Directrice du campus, vous renforcerez l'équipe dans l'organisation du concours d'entrée et le recrutement de nos futurs étudiants à l'ESSCA. Vous serez impliqué dans la préparation des épreuves, l'accueil des candidats, ainsi que dans le suivi des candidats admis jusqu'à leur inscription. Missions Principales Participer à l’o…"
+  "texte": "Collaborateur de confiance du Directeur général et du Président, vous assurez le bon fonctionnement et le suivi quotidien des activités courantes de la Direction Générale. Vous facilitez leur quotidien et coordonnez le circuit d'information. Vos challenges - Gérer et coordonner des agendas complexes en tenant compte des imprévus et en cohérence avec l'agenda de la CCI - Organiser et assister aux réunions opérationnelles et d'instances (Comex, bureaux) en assurer les comptes rendus ainsi que le …"
  },
  {
-  "id": "adzuna-6007644599",
+  "id": "adzuna-6016206697",
   "note": 80,
-  "titre": "Assistant(e) Programmes Immobiliers (H/F)",
-  "entreprise": "Lamotte",
-  "lieu": "Lyon, Rhône",
+  "titre": "Assistant Administratif Facturation LMNP Intermédiaire H/F",
+  "entreprise": "",
+  "lieu": "Villeurbanne, Lyon",
   "contrat": "CDI",
   "teletravail": "hybride",
-  "salaire_min": 28000,
-  "salaire_max": 38000,
-  "url": "https://www.adzuna.fr/details/6007644599",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6016206697",
   "ids": [
-   "adzuna-6007644599"
+   "adzuna-6016206697"
   ],
   "extrait": true,
-  "texte": "Description du poste et Missions Envie d'enrichir votre expérience professionnelle ? Rejoignez notre agence à Lyon ! L'équipe montage de Lyon recherche son/sa futur(e) collègue pour intégrer une équipe composée, d'un Directeur des Opérations, d'un Directrice de programmes, d'un Responsablede programmes. En véritable bras droit de l'équipe, votre mission principale est d'assurer la gestion des opérations immobilièressur la phasemontage : Assister l'équipe dans la gestion administrative des opéra…"
+  "texte": "Créé en 2009, INELYS s'est organisé par pôles de compétences afin d'accompagner les TPE/PME/PMI, groupes et filiales d'entreprises dans leur développement : Comptabilité | Audit | Fiscalité | Juridique | Sociale | Recrutement | Communication | RSE Si vous cherchez une entreprise engagée par son statut d’entreprise à mission, en pleine croissance et labélisée pour sa qualité de vie au travail (Great Place To Work)… Rejoignez nos collaborateurs en France entière et venez contribuer au succès d’IN…"
  },
  {
-  "id": "adzuna-6007642795",
+  "id": "adzuna-6016206707",
   "note": 80,
-  "titre": "Assistant équipe secrétariat (H/F)",
-  "entreprise": "Grand Lyon",
-  "lieu": "Lyon, Rhône",
+  "titre": "Assistant Administratif Polyvalent / Facturation Junior H/F",
+  "entreprise": "",
+  "lieu": "Caluire-et-Cuire, Lyon",
   "contrat": "CDI",
   "teletravail": "hybride",
-  "salaire_min": 32000,
-  "salaire_max": 44000,
-  "url": "https://www.adzuna.fr/details/6007642795",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6016206707",
   "ids": [
-   "adzuna-6007642795"
+   "adzuna-6016206707"
   ],
   "extrait": true,
-  "texte": "Assistant équipe secrétariat (H/F)Retour aux offresCandidater en ligne Sommaire* Informations* Description* Vos missions* Votre profil* Pourquoi rejoindre la Métropole ?* Conditions de travail* Candidater Informations Type d'offreEmploi Cadre(s) d'emploisADJOINTS ADMINISTRATIFS Référence2026-15864…"
+  "texte": "Créé en 2009, INELYS s'est organisé par pôles de compétences afin d'accompagner les TPE/PME/PMI, groupes et filiales d'entreprises dans leur développement : Comptabilité | Audit | Fiscalité | Juridique | Sociale | Recrutement | Communication | RSE Si vous cherchez une entreprise engagée par son statut d’entreprise à mission, en pleine croissance et labélisée pour sa qualité de vie au travail (Great Place To Work)… Rejoignez nos collaborateurs en France entière et venez contribuer au succès d’IN…"
+ },
+ {
+  "id": "adzuna-6007706537",
+  "note": 80,
+  "titre": "Assistant / Assistante Achats (H/F)",
+  "entreprise": "France Travail",
+  "lieu": "1er-Arrondissement, Lyon",
+  "contrat": "CDI",
+  "teletravail": "hybride",
+  "salaire_min": 27000,
+  "salaire_max": 31000,
+  "url": "https://www.adzuna.fr/details/6007706537",
+  "ids": [
+   "adzuna-6007706537"
+  ],
+  "extrait": true,
+  "texte": "Description du poste : Les fonctions du poste sont les suivantes : - Assistanat achats publics : Lors de la préparation des accords-cadres : aide à la rédaction de pièces, relecture, correction ; Lors de la passation des accords-cadres : gestion de toutes les étapes de la procédure : préparation, publicité, échanges avec les candidats, organisation de la commission d'appel d'offres, notification aux titulaires ; Au cours de l'exécution des accords-cadres : gestion administrative complète (suivi…"
  }
 ]
