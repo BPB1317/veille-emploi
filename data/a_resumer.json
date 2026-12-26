@@ -1,5 +1,22 @@
 [
  {
+  "id": "adzuna-6016533453",
+  "note": 100,
+  "titre": "Chargé(e) de pilotage partenaires & performance client H/F",
+  "entreprise": "Alptis",
+  "lieu": "Lyon, Rhône",
+  "contrat": "",
+  "teletravail": "hybride",
+  "salaire_min": 40000,
+  "salaire_max": 45000,
+  "url": "https://www.adzuna.fr/details/6016533453",
+  "ids": [
+   "adzuna-6016533453"
+  ],
+  "extrait": true,
+  "texte": "À propos de ce poste Votre rôle Au sein du Pôle Pilotage Transverse de la Direction Expérience Client, vous contribuez à améliorer la performance et à faire évoluer les activités de la Direction. Interlocuteur privilégié des partenaires de la Direction (prestataires et assureurs), vous accompagnez les différents services de la Direction Expérience Client dans l'identification de leurs pistes d'optimisation et pilotez leur mise en oeuvre, notamment par l'automatisation, en lien avec les métiers …"
+ },
+ {
   "id": "adzuna-6010620234",
   "note": 100,
   "titre": "Assistant / Assistante administration des ventes",
@@ -195,6 +212,23 @@
   "texte": "Description du poste : Vos missions Dans le cadre d'une création de poste, nous recherchons un-e gestionnaire pré-contentieux et contentieux (F/H). Rattaché-e à la Direction du Pôle Service Client et au sein du service Précontentieux/Contentieux de 4 personnes, vous assurerez en toute autonomie les principales missions suivantes : - Suivi des procédures collectives : vous assurerez la gestion et le suivi des dossiers en procédures ; de l'ouverture jusqu'à la mise en place du plan de continuatio…"
  },
  {
+  "id": "adzuna-6016536806",
+  "note": 80,
+  "titre": "Assistante de Présidence et Direction Générale H/F",
+  "entreprise": "CCI Lyon Métropole",
+  "lieu": "Lyon, Rhône",
+  "contrat": "",
+  "teletravail": "hybride",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.adzuna.fr/details/6016536806",
+  "ids": [
+   "adzuna-6016536806"
+  ],
+  "extrait": true,
+  "texte": "Collaborateur de confiance du Directeur général et du Président, vous assurez le bon fonctionnement et le suivi quotidien des activités courantes de la Direction Générale. Vous facilitez leur quotidien et coordonnez le circuit d'information. Vos challenges - Gérer et coordonner des agendas complexes en tenant compte des imprévus et en cohérence avec l'agenda de la CCI - Organiser et assister aux réunions opérationnelles et d'instances (Comex, bureaux) en assurer les comptes rendus ainsi que le …"
+ },
+ {
   "id": "adzuna-6016206697",
   "note": 80,
   "titre": "Assistant Administratif Facturation LMNP Intermédiaire H/F",
@@ -227,40 +261,5 @@
   ],
   "extrait": true,
   "texte": "Description du poste : Les fonctions du poste sont les suivantes : - Assistanat achats publics : Lors de la préparation des accords-cadres : aide à la rédaction de pièces, relecture, correction ; Lors de la passation des accords-cadres : gestion de toutes les étapes de la procédure : préparation, publicité, échanges avec les candidats, organisation de la commission d'appel d'offres, notification aux titulaires ; Au cours de l'exécution des accords-cadres : gestion administrative complète (suivi…"
- },
- {
-  "id": "adzuna-6007704683",
-  "note": 80,
-  "titre": "Assistant juridique en Droit des sociétés H/F/X",
-  "entreprise": "EFFEKTIV",
-  "lieu": "1er-Arrondissement, Lyon",
-  "contrat": "CDI",
-  "teletravail": "hybride",
-  "salaire_min": 35000,
-  "salaire_max": 35000,
-  "url": "https://www.adzuna.fr/details/6007704683",
-  "ids": [
-   "adzuna-6007704683",
-   "adzuna-6006474094"
-  ],
-  "extrait": true,
-  "texte": "Description du poste : DescriptionEn lien direct avec les clients, vous interviendrez sur un portefeuille varié et contribuerez au suivi de leurs enjeux juridiques au quotidien :Missions- Gérer un portefeuille d'environ 120 sociétés commerciales et 50 SCI.- Assurer le suivi des opérations courantes : approbations des comptes, créations de sociétés, modifications statutaires, dissolutions et liquidations.- Accompagner les opérations exceptionnelles : scissions, fusions et transmissions universel…"
- },
- {
-  "id": "adzuna-6005851075",
-  "note": 80,
-  "titre": "Assistant juridique en Droit des sociétés H/F/X",
-  "entreprise": "Jobposting",
-  "lieu": "1er-Arrondissement, Lyon",
-  "contrat": "CDI",
-  "teletravail": "hybride",
-  "salaire_min": 33000,
-  "salaire_max": 37000,
-  "url": "https://www.adzuna.fr/details/6005851075",
-  "ids": [
-   "adzuna-6005851075"
-  ],
-  "extrait": true,
-  "texte": "Entreprise : Vous souhaitez conjuguer des missions variées en droit des sociétés, une relation client de proximité et du temps pour vous ? Nous accompagnons un cabinet d'avocats spécialisé en droit des affaires, particulièrement tourné vers les professions libérales, qui recrute un assistant juridique pour accompagner son développement. Vous rejoindrez deux associés passionnés et une équipe soudée, dans un environnement bienveillant où l'entraide et la transmission des savoirs ont toute leur pl…"
  }
 ]

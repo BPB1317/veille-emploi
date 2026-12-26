@@ -3150,6 +3150,12 @@
   "date": "2026-12-18",
   "vu_le": "2026-12-19"
  },
+ "adzuna-6010097398": {
+  "titre": "Commercial - ADV Export H/F",
+  "entreprise": "IHL SQF",
+  "date": "2026-12-17",
+  "vu_le": "2026-12-26"
+ },
  "adzuna-6010136832": {
   "titre": "Assistant projet H/F",
   "entreprise": "Lowit",
@@ -3619,7 +3625,8 @@
   "titre": "Chargé de Pilotage Partenaires & Performance Client H/F",
   "entreprise": "Alptis",
   "date": "2026-12-08",
-  "vu_le": "2026-12-22"
+  "vu_le": "2026-12-22",
+  "alerte": true
  },
  "adzuna-6016536806": {
   "titre": "Assistante de Présidence et Direction Générale H/F",
@@ -3873,6 +3880,12 @@
   "date": "2026-12-24",
   "vu_le": "2026-12-24"
  },
+ "adzuna-6019563650": {
+  "titre": "Assistant ADV H/F",
+  "entreprise": "Epitech",
+  "date": "2026-12-24",
+  "vu_le": "2026-12-26"
+ },
  "adzuna-6019563944": {
   "titre": "Gestionnaire Back Office Retraite H/F",
   "entreprise": "UAF LIFE Patrimoine",
@@ -3964,6 +3977,36 @@
   "entreprise": "Fonction:Support",
   "date": "2026-12-25",
   "vu_le": "2026-12-25"
+ },
+ "adzuna-6020966247": {
+  "titre": "Gestionnaire en charge des pupilles de l'Etat",
+  "entreprise": "Choisir le Service Public",
+  "date": "2026-12-25",
+  "vu_le": "2026-12-26"
+ },
+ "adzuna-6021359352": {
+  "titre": "Assistant Administratif (F/H)",
+  "entreprise": "Direct Emploi",
+  "date": "2026-12-20",
+  "vu_le": "2026-12-26"
+ },
+ "adzuna-6021424432": {
+  "titre": "Assistant de Formation H/F",
+  "entreprise": "Voies Navigables de France",
+  "date": "2026-12-22",
+  "vu_le": "2026-12-26"
+ },
+ "adzuna-6021443988": {
+  "titre": "Assistant ADV H/F",
+  "entreprise": "Ainterim",
+  "date": "2026-12-26",
+  "vu_le": "2026-12-26"
+ },
+ "adzuna-6021444219": {
+  "titre": "Gestionnaire ADV Export H/F",
+  "entreprise": "Robert Walters",
+  "date": "2026-12-26",
+  "vu_le": "2026-12-26"
  },
  "apec-126ccd10ce91": {
   "titre": "CDI - Data Analyst / Dataviz Senior – IA, Tableau & BigQuery - CDI F/H",
