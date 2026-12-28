@@ -120,22 +120,38 @@
   "texte": "ASSISTANT(E) ADMINISTRATION DES VENTES (ADV) / SUIVI DE CHANTIERS H/F Vos missions Au sein d'une équipe de 2 personnes, vous êtes un véritable pilier administratif ; vous assurez le bon déroulement des dossiers clients et accompagnez les équipes dans le suivi des chantiers. Au quotidien, vous serez notamment chargé(e) de : - Assurer la gestion administrative des ventes et le suivi des dossiers clients. - Suivre l'avancement administratif des chantiers en lien avec les différents interlocuteurs.…"
  },
  {
-  "id": "adzuna-6022421738",
+  "id": "hellowork-337800ecde33",
+  "note": 85,
+  "titre": "Gestionnaire de Base de Données Techniques H/F",
+  "entreprise": "Groupe Atlantic",
+  "lieu": "Meyzieu - 69",
+  "contrat": "CDI",
+  "teletravail": "",
+  "salaire_min": null,
+  "salaire_max": null,
+  "url": "https://www.hellowork.com/fr-fr/emploi/recherche.html?k=Gestionnaire+de+Base+de+Donn%C3%A9es+Techniques+H%2FF+Groupe+Atlantic&l=Meyzieu",
+  "ids": [
+   "hellowork-337800ecde33"
+  ],
+  "extrait": true,
+  "texte": ""
+ },
+ {
+  "id": "adzuna-6019527705",
   "note": 80,
-  "titre": "Gestionnaire des données process H/F",
-  "entreprise": "Condat",
+  "titre": "Gestionnaire des données process - H/F",
+  "entreprise": "CONDAT",
   "lieu": "Chasse-sur-Rhône, Vienne",
   "contrat": "",
   "teletravail": "",
   "salaire_min": null,
   "salaire_max": null,
-  "url": "https://www.adzuna.fr/land/ad/6022421738?se=1OQ5SOgB8hG2b-p5ZLn6Ew&v=875CD37C267B007A988344324814381B17695E4A",
+  "url": "https://www.adzuna.fr/details/6019527705",
   "ids": [
-   "adzuna-6022421738",
    "adzuna-6019527705"
   ],
   "extrait": true,
-  "texte": "Rattaché(e) au Responsable Méthodes Industrialisation, vous avez en charge la mise à jour et la fiabilisation des données Process. Pour cela, vous êtes en interaction directe avec différents services de l'entreprise : production, gestion des données techniques, maintenance, projets, R&D, Marketing, planification, contrôle de gestion et achats. Principales activités : · Créer, mettre à jour les nomenclatures, modes opératoires et les recettes de fabrication · Mettre à jour et fiabiliser les gamm…"
+  "texte": "Rattaché(e) au Responsable Méthodes Industrialisation, vous avez en charge la mise à jour et la fiabilisation des données Process. Pour cela, vous êtes en interaction directe avec différents services de l’entreprise : production, gestion des données techniques, maintenance, projets, R&D, Marketing, planification, contrôle de gestion et achats. Principales activités : · Créer, mettre à jour les nomenclatures, modes opératoires et les recettes de fabrication · Mettre à jour et fiabiliser les gamm…"
  },
  {
   "id": "adzuna-6015902713",
@@ -245,22 +261,5 @@
   ],
   "extrait": true,
   "texte": "Créé en 2009, INELYS s'est organisé par pôles de compétences afin d'accompagner les TPE/PME/PMI, groupes et filiales d'entreprises dans leur développement : Comptabilité | Audit | Fiscalité | Juridique | Sociale | Recrutement | Communication | RSE Si vous cherchez une entreprise engagée par son statut d’entreprise à mission, en pleine croissance et labélisée pour sa qualité de vie au travail (Great Place To Work)… Rejoignez nos collaborateurs en France entière et venez contribuer au succès d’IN…"
- },
- {
-  "id": "adzuna-6022413319",
-  "note": 80,
-  "titre": "Chargé de Gestion Administrative H/F",
-  "entreprise": "Groupe Atlantic",
-  "lieu": "Meyzieu, Lyon",
-  "contrat": "",
-  "teletravail": "hybride",
-  "salaire_min": null,
-  "salaire_max": null,
-  "url": "https://www.adzuna.fr/details/6022413319",
-  "ids": [
-   "adzuna-6022413319"
-  ],
-  "extrait": true,
-  "texte": "Vous aimez allier relation client et gestion administrative ? Rigueur, écoute et sens du service font partie de votre ADN ? Vous recherchez un poste polyvalent, au sein d'une équipe conviviale et à taille humaine ? Alors, intégrez l'équipe de Cécile en tant que Chargé de gestion administrative (f/h). VOTRE CHALLENGE : Au sein d'une équipe de trois personnes, vous êtes un acteur clé de la satisfaction client. Vous traitez les demandes entrantes et assurez la gestion complète des contrats, de leu…"
  }
 ]

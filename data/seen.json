@@ -4147,6 +4147,18 @@
   "date": "2026-12-27",
   "vu_le": "2026-12-27"
  },
+ "adzuna-6023365359": {
+  "titre": "Assistant ADV (h/f)",
+  "entreprise": "Adecco",
+  "date": "2026-12-19",
+  "vu_le": "2026-12-28"
+ },
+ "adzuna-6023627357": {
+  "titre": "Contrôleur de gestion F/H",
+  "entreprise": "WINSEARCH - LYON AEC",
+  "date": "2026-12-28",
+  "vu_le": "2026-12-28"
+ },
  "apec-126ccd10ce91": {
   "titre": "CDI - Data Analyst / Dataviz Senior – IA, Tableau & BigQuery - CDI F/H",
   "entreprise": "Collective",
@@ -4279,6 +4291,12 @@
   "date": "2026-12-18",
   "vu_le": "2026-12-19"
  },
+ "hellowork-28653fe7cbab": {
+  "titre": "Trader Scommesse Sportive - Italia (M/F)",
+  "entreprise": "Winamax",
+  "date": "2025-08-06",
+  "vu_le": "2026-12-28"
+ },
  "hellowork-28d9e8f4cbff": {
   "titre": "Data Analyst FTH & Génie Civil F/H",
   "entreprise": "RANDSTAD DIGITAL FRANCE",
@@ -4290,6 +4308,13 @@
   "entreprise": "MICHAEL PAGE",
   "date": "2026-12-11",
   "vu_le": "2026-12-12",
+  "alerte": true
+ },
+ "hellowork-337800ecde33": {
+  "titre": "Gestionnaire de Base de Données Techniques H/F",
+  "entreprise": "Groupe Atlantic",
+  "date": "2026-12-28",
+  "vu_le": "2026-12-28",
   "alerte": true
  },
  "hellowork-40f395d17377": {
