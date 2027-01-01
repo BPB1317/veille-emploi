@@ -4436,6 +4436,36 @@
   "date": "2026-12-19",
   "vu_le": "2026-12-31"
  },
+ "adzuna-6026561849": {
+  "titre": "Analyste Revenue Management (H/F)/ Revenue Analyst – Tourisme – CDI F/H",
+  "entreprise": "Azureva",
+  "date": "2026-12-31",
+  "vu_le": "2027-01-01"
+ },
+ "adzuna-6026562421": {
+  "titre": "Administration des Ventes - ADV F/H",
+  "entreprise": "Selescope",
+  "date": "2026-12-31",
+  "vu_le": "2027-01-01"
+ },
+ "adzuna-6026632018": {
+  "titre": "DIPN69/SDSP-Agent polyvalent de soutien administratif et opérationnel au secrétariat",
+  "entreprise": "Choisir le Service Public",
+  "date": "2026-12-31",
+  "vu_le": "2027-01-01"
+ },
+ "adzuna-6026658879": {
+  "titre": "Dipn69/Sdomp-Gestionnaire Du Contentieux Contraventionnel",
+  "entreprise": "Choisir le Service Public",
+  "date": "2026-12-31",
+  "vu_le": "2027-01-01"
+ },
+ "adzuna-6027105985": {
+  "titre": "Chargé de facturation - ADV H/F",
+  "entreprise": "Exaltan RH - Maïdo",
+  "date": "2027-01-01",
+  "vu_le": "2027-01-01"
+ },
  "apec-126ccd10ce91": {
   "titre": "CDI - Data Analyst / Dataviz Senior – IA, Tableau & BigQuery - CDI F/H",
   "entreprise": "Collective",
@@ -4629,6 +4659,13 @@
   "entreprise": "ASI",
   "date": "2026-12-06",
   "vu_le": "2026-12-09",
+  "alerte": true
+ },
+ "hellowork-58fa06548eba": {
+  "titre": "Analyste Pricing & Market intelligence H/F",
+  "entreprise": "Sysco France",
+  "date": "2027-01-01",
+  "vu_le": "2027-01-01",
   "alerte": true
  },
  "hellowork-59f0577ba3d2": {
